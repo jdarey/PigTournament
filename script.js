@@ -204,6 +204,14 @@
     });
   }
 
+  // Krótki login bez @ zamienia się na e-mail z supabase-config.js (pole loginDomain).
+  function emailFromLogin(value) {
+    var v = String(value || "").trim();
+    if (!v || v.indexOf("@") > -1) return v;
+    var domain = String(cloudCfg.loginDomain || "");
+    return domain ? v.toLowerCase() + "@" + domain : v;
+  }
+
   function loginMessage(json, status) {
     var msg = (json && (json.error_description || json.msg || json.message)) || "";
     if (/invalid login credentials/i.test(msg)) return "Zły e-mail lub hasło.";
@@ -905,9 +913,9 @@
     if (loginForm) {
       loginForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        var email = String((loginEmail && loginEmail.value) || "").trim();
+        var email = emailFromLogin(loginEmail && loginEmail.value);
         var pass = String((loginPass && loginPass.value) || "");
-        if (!email || !pass) { showLoginError("Podaj e-mail i hasło."); return; }
+        if (!email || !pass) { showLoginError("Podaj login i hasło."); return; }
         hideLoginError();
         if (loginBtn) { loginBtn.disabled = true; loginBtn.textContent = "Logowanie…"; }
         signIn(email, pass).then(function () {
