@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PIG TOURNAMENT — turniej Counter-Strike 2</title>
+  <meta name="description" content="PIG TOURNAMENT — wesoły turniej Counter-Strike 2. Harmonogram, format, drużyny, nagrody i zapisy.">
+  <meta name="theme-color" content="#070709">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Przejdź do treści</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z"/></symbol>
+  <symbol id="i-twitch" viewBox="0 0 24 24"><path d="M4 3h16v11l-4 4h-4l-3 3H7v-3H4V3z"/><path d="M10 7v5M15 7v5"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="5"/><path d="M7 10.5v3M5.5 12h3M15.5 11h.01M18 13h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M16 6a3 3 0 0 1 0 6M18 20c0-2.2-1-4-2.6-5"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7h16v4a2 2 0 0 0 0 2v4H4v-4a2 2 0 0 0 0-2V7z"/><path d="M14 8v8"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 8.2a6 6 0 0 0 0 7.6M16.2 8.2a6 6 0 0 1 0 7.6M4.5 5a10 10 0 0 0 0 14M19.5 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 7.5 12 12l9-4.5L12 3z"/><path d="M3 12l9 4.5L21 12M3 16.5 12 21l9-4.5"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4zM8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3M12 12v4M9 20h6M10 16h4v4h-4z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10v4l14 5V5L3 10z"/><path d="M7 15v4h3v-3"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/></symbol>
+</svg>
+
+<!-- ===== NAWIGACJA ===== -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#start" aria-label="PIG TOURNAMENT — strona główna">
+      <img src="assets/logo.png" alt="" width="44" height="44">
+      <span class="brand-txt">PIG.</span>
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Nawigacja główna">
+      <a href="#harmonogram">Harmonogram</a>
+      <a href="#format">Format</a>
+      <a href="drabinka.html">Drabinka</a>
+      <a href="#druzyny">Drużyny</a>
+      <a href="#nagrody">Nagrody</a>
+      <a href="#historia">Historia</a>
+      <a href="#faq">FAQ</a>
+      <a href="#zapisy" class="nav-cta">Zapisy</a>
+    </nav>
+
+    <button class="nav-burger" id="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Otwórz menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===== PASEK LIVE (widoczny tylko, gdy trwa transmisja) ===== -->
+<div class="livebar" id="live-bar" role="region" aria-label="Transmisja na żywo" hidden>
+  <div class="wrap livebar-in">
+    <span class="livebar-tag"><i aria-hidden="true"></i>Live</span>
+    <span class="livebar-txt" id="live-bar-txt"></span>
+    <span class="livebar-links" id="live-bar-links"></span>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ===== START ===== -->
+  <section class="hero" id="start">
+    <div class="hero-glow" id="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <p class="badge" data-edit="badge">Turniej Counter-Strike 2 · 16 stycznia 2027</p>
+      <img class="hero-logo" src="assets/logo.png" alt="Logo PIG TOURNAMENT — różowa świnka z herbem CS2" width="512" height="512" fetchpriority="high">
+      <h1>PIG<br><span>TOURNAMENT.</span></h1>
+      <p class="lead" data-edit="lead">
+        PIG TOURNAMENT to jednodniowy turniej Counter-Strike 2 dla 8 drużyn.
+        Gramy online, a zgłoszenia i cała komunikacja są na naszym Discordzie.
+        Zbierz pięciu graczy, wejdź do drabinki i powalcz o tytuł.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="hero-primary" href="#zapisy" data-edit-href="hero.primaryHref">
+          <span data-edit="hero.primary">Zgłoś drużynę</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" id="hero-secondary" href="#harmonogram" data-edit-href="hero.secondaryHref" data-edit="hero.secondary">Zobacz harmonogram</a>
+      </div>
+
+      <dl class="facts">
+        <div><dt><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Data</dt><dd data-edit="facts.date">16 stycznia 2027</dd></div>
+        <div><dt><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Start</dt><dd data-edit="facts.start">18:00</dd></div>
+        <div><dt><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg>Format</dt><dd data-edit="facts.format">5 vs 5</dd></div>
+        <div><dt><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>Miejsca</dt><dd data-edit="facts.places">8 drużyn</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===== NAJWAŻNIEJSZE INFORMACJE ===== -->
+  <section class="section section--tight" aria-label="Najważniejsze informacje">
+    <div class="wrap">
+      <div class="info-panel">
+        <article>
+          <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-gamepad"/></svg></span>
+          <span class="label">Gra</span>
+          <h2 data-edit="info.0.title">Counter-Strike 2</h2>
+          <p data-edit="info.0.text">Mecze 5 na 5 na serwerach turniejowych. Gramy online, w jednym dniu — bez dojazdów i spiny.</p>
+        </article>
+        <article>
+          <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
+          <span class="label">Kto gra</span>
+          <h2 data-edit="info.1.title">Drużyny</h2>
+          <p data-edit="info.1.text">8 drużyn po 5 graczy. Możesz zgłosić jednego rezerwowego, jeśli nagła sprawa wyłączy kogoś ze składu.</p>
+        </article>
+        <article>
+          <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></span>
+          <span class="label">Wpisowe</span>
+          <h2 data-edit="info.2.title">Wstęp wolny</h2>
+          <p data-edit="info.2.text">Udział jest darmowy. Liczy się dobra gra, kultura i chęć do zabawy.</p>
+        </article>
+        <article>
+          <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg></span>
+          <span class="label">Transmisja</span>
+          <h2 data-edit="info.3.title">Stream i Discord</h2>
+          <p data-edit="info.3.text">Zgłoszenia i komunikacja są na Discordzie, a finał komentujemy na żywo na Twitchu i YouTube.</p>
+          <div class="live-links">
+            <a class="live-link" href="https://www.twitch.tv/pig_tournament" data-edit-href="live.twitch" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-twitch"/></svg>Twitch
+            </a>
+            <a class="live-link" href="https://www.youtube.com/@PIGTOURNAMENT" data-edit-href="live.youtube" target="_blank" rel="noopener">
+              <svg class="ico" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DROGA DO FINAŁU ===== -->
+  <section class="section" id="droga">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">Droga do finału</p>
+        <h2 class="sec-title">Od zgłoszenia do pucharu</h2>
+        <p class="sec-desc">Cztery kroki dzielą twoją ekipę od finału. Każdy następny przybliża was do tytułu.</p>
+      </header>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">01</span>
+          <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
+          <h3>Zbierz skład</h3>
+          <p>Ustal nazwę, tag i pełny skład. Zgłoszenie zajmie tylko chwilę.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">02</span>
+          <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></span>
+          <h3>Zapisz się na Discordzie</h3>
+          <p>Wejdź na serwer <a href="https://discord.gg/DtMWKqE5pa" target="_blank" rel="noopener">PIG Tournament CS2</a> i zgłoś skład na kanale #zapisy.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">03</span>
+          <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-branch"/></svg></span>
+          <h3>Graj rundę po rundzie</h3>
+          <p>Ćwierćfinał, a potem półfinał. Wygrywasz — idziesz dalej. Przegrywasz — odpadasz.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">04</span>
+          <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span>
+          <h3>Zagraj finał</h3>
+          <p>Jeden mecz o tytuł PIG TOURNAMENT i nagrody dla najlepszych.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== HARMONOGRAM ===== -->
+  <section class="section" id="harmonogram">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow" data-edit="sections.schedule.label">Plan dnia</p>
+        <h2 class="sec-title" data-edit="sections.schedule.title">Harmonogram</h2>
+        <p class="sec-desc" data-edit="sections.schedule.desc">
+          Cały turniej gramy jednego dnia — w sobotę 16 stycznia 2027.
+          Odprawa, ćwierćfinały, półfinały i finał. Terminy meczów ustalacie na Discordzie.
+        </p>
+      </header>
+
+      <ol class="timeline" id="timeline">
+        <li>
+          <div class="tl-time" data-edit="schedule.0.time">17:30</div>
+          <div class="tl-body">
+            <h3 data-edit="schedule.0.title">Odprawa kapitanów</h3>
+            <p data-edit="schedule.0.text">Wpadnij na kanał głosowy Turniej VC. Potwierdzamy składy i losujemy pary ćwierćfinałów.</p>
+          </div>
+          <span class="tl-tag" data-edit="schedule.0.tag">Przed grą</span>
+        </li>
+        <li>
+          <div class="tl-time" data-edit="schedule.1.time">18:00</div>
+          <div class="tl-body">
+            <h3 data-edit="schedule.1.title">Ćwierćfinały</h3>
+            <p data-edit="schedule.1.text">Cztery mecze do jednej wygranej mapy (BO1). Godzinę meczu ustalacie na kanale #umawianie-terminów.</p>
+          </div>
+          <span class="tl-tag" data-edit="schedule.1.tag">BO1</span>
+        </li>
+        <li>
+          <div class="tl-time" data-edit="schedule.2.time">19:30</div>
+          <div class="tl-body">
+            <h3 data-edit="schedule.2.title">Półfinały</h3>
+            <p data-edit="schedule.2.text">Zwycięzcy ćwierćfinałów grają do dwóch wygranych map (BO3).</p>
+          </div>
+          <span class="tl-tag" data-edit="schedule.2.tag">BO3</span>
+        </li>
+        <li>
+          <div class="tl-time" data-edit="schedule.3.time">21:00</div>
+          <div class="tl-body">
+            <h3 data-edit="schedule.3.title">Finał</h3>
+            <p data-edit="schedule.3.text">Mecz o tytuł i nagrody. Gramy BO3, a finał komentujemy na żywo na streamie.</p>
+          </div>
+          <span class="tl-tag tl-tag--final" data-edit="schedule.3.tag">Finał</span>
+        </li>
+      </ol>
+
+      <p class="note" data-edit="notes.schedule">Plan dnia znajdziesz też na kanale #ogłoszenia na Discordzie.</p>
+    </div>
+  </section>
+
+  <!-- ===== FORMAT ===== -->
+  <section class="section" id="format">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow" data-edit="sections.format.label">Zasady gry</p>
+        <h2 class="sec-title" data-edit="sections.format.title">Format rozgrywek</h2>
+        <p class="sec-desc" data-edit="sections.format.desc">
+          Osiem drużyn i drabinka pucharowa: ćwierćfinały, półfinały i finał.
+          Ćwierćfinały gramy do jednej wygranej mapy (BO1), półfinały i finał
+          do dwóch (BO3). Przed każdym meczem veto map.
+        </p>
+      </header>
+
+      <div class="format-grid">
+        <div class="format-main">
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-title">
+                <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span>
+                <h3 data-edit="format.0.title">Ćwierćfinały</h3>
+              </div>
+              <span class="chip" data-edit="format.0.bo">BO1</span>
+            </div>
+            <p data-edit="format.0.text">Osiem drużyn, cztery mecze. Wygrywasz mapę — idziesz do półfinału. Przegrywasz — kończysz przygodę z turniejem.</p>
+          </div>
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-title">
+                <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-branch"/></svg></span>
+                <h3 data-edit="format.1.title">Półfinały</h3>
+              </div>
+              <span class="chip" data-edit="format.1.bo">BO3</span>
+            </div>
+            <p data-edit="format.1.text">Zwycięzcy ćwierćfinałów grają o miejsce w finale. Mecz do dwóch wygranych map.</p>
+          </div>
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-title">
+                <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span>
+                <h3 data-edit="format.2.title">Finał</h3>
+              </div>
+              <span class="chip" data-edit="format.2.bo">BO3</span>
+            </div>
+            <p data-edit="format.2.text">Jeden mecz, jedno trofeum i tytuł PIG TOURNAMENT. Do dwóch wygranych map, na żywo ze streamem.</p>
+          </div>
+
+          <div class="mapbox">
+            <span class="label"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Pula map</span>
+            <ul class="maps" id="maps">
+              <li class="todo">Mapa 1</li>
+              <li class="todo">Mapa 2</li>
+              <li class="todo">Mapa 3</li>
+              <li class="todo">Mapa 4</li>
+              <li class="todo">Mapa 5</li>
+              <li class="todo">Mapa 6</li>
+              <li class="todo">Mapa 7</li>
+            </ul>
+            <p class="tiny" data-edit="notes.maps">W puli jest 7 map: Mirage, Inferno, Ancient, Nuke, Dust2, Anubis i Train. Veto odbywa się przed każdym meczem.</p>
+          </div>
+        </div>
+
+        <aside class="bracket-teaser" aria-label="Drabinka turnieju">
+          <p class="eyebrow">Drabinka</p>
+          <h3>Od ćwierćfinału do finału</h3>
+          <p class="tiny">Drabinka od ćwierćfinałów po finał: 8 drużyn i 7 meczów. Składy i wyniki uzupełniamy na bieżąco, a w symulatorze możesz wybrać własnych zwycięzców.</p>
+          <a class="btn btn-primary" href="drabinka.html">Zobacz drabinkę
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DISCORD ===== -->
+  <section class="section" id="discord">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">Discord</p>
+        <h2 class="sec-title">Wszystko dzieje się na Discordzie</h2>
+        <p class="sec-desc">Zapisy, regulamin, drabinka i terminy meczów są na serwerze PIG Tournament CS2. Oto kanały, które warto znać.</p>
+      </header>
+      <ul class="discord-grid">
+        <li class="dc-card">
+          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></span>
+          <div><b><span class="dc-hash">#</span>zapisy</b><p>Zgłoś drużynę i sprawdź wolne miejsca.</p></div>
+        </li>
+        <li class="dc-card">
+          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>
+          <div><b><span class="dc-hash">#</span>regulamin</b><p>Pełne zasady turnieju i fair play.</p></div>
+        </li>
+        <li class="dc-card">
+          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-branch"/></svg></span>
+          <div><b><span class="dc-hash">#</span>drabinka</b><p>Pary, wyniki i godziny meczów.</p></div>
+        </li>
+        <li class="dc-card">
+          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg></span>
+          <div><b><span class="dc-hash">#</span>ogłoszenia</b><p>Najważniejsze informacje od organizatora.</p></div>
+        </li>
+        <li class="dc-card">
+          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+          <div><b><span class="dc-hash">#</span>umawianie-terminów</b><p>Ustalacie tu godzinę swojego meczu.</p></div>
+        </li>
+        <li class="dc-card">
+          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg></span>
+          <div><b>Turniej VC</b><p>Kanał głosowy na odprawę i mecze.</p></div>
+        </li>
+        <li class="dc-card">
+          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg></span>
+          <div><b><span class="dc-hash">#</span>stremy</b><p>Transmisje na żywo z turnieju.</p></div>
+        </li>
+        <li class="dc-card">
+          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span>
+          <div><b><span class="dc-hash">#</span>chat</b><p>Pogaduchy, memy i szukanie ekipy do treningu.</p></div>
+        </li>
+      </ul>
+      <p class="note">Dołącz do serwera: <a href="https://discord.gg/DtMWKqE5pa" target="_blank" rel="noopener">discord.gg/DtMWKqE5pa</a> — tam czekają wszystkie kanały.</p>
+    </div>
+  </section>
+
+  <!-- ===== REGULAMIN W SKRÓCIE ===== -->
+  <section class="section" id="regulamin">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">Regulamin w skrócie</p>
+        <h2 class="sec-title">Pięć zasad fair play</h2>
+        <p class="sec-desc">Krótka lista rzeczy, o których warto pamiętać przed pierwszym gwizdkiem. Pełny regulamin jest na kanale #regulamin.</p>
+      </header>
+      <ol class="rules">
+        <li><span class="rule-num">01</span><p><b>Skład:</b> pięciu graczy i najwyżej jeden rezerwowy. Jeden gracz gra tylko w jednej drużynie.</p></li>
+        <li><span class="rule-num">02</span><p><b>Punktualność:</b> o 17:30 jesteś na kanale głosowym Turniej VC. Spóźnienie powyżej 10 minut może oznaczać walkower.</p></li>
+        <li><span class="rule-num">03</span><p><b>Veto map:</b> przed meczem kapitanowie banują mapy z puli 7 map. Ćwierćfinały gramy BO1, półfinały i finał BO3.</p></li>
+        <li><span class="rule-num">04</span><p><b>Wynik:</b> kapitan zwycięskiej drużyny wrzuca zrzut ekranu z wynikiem na kanał #drabinka.</p></li>
+        <li><span class="rule-num">05</span><p><b>Fair play:</b> zero cheatów, obrażania i spiny. Szacunek dla rywali obowiązuje od pierwszej rundy.</p></li>
+      </ol>
+      <p class="note">Gramy online na serwerach turniejowych. Jeśli coś się zmieni, organizator napisze o tym na kanale #ogłoszenia.</p>
+    </div>
+  </section>
+
+  <!-- ===== DRUŻYNY ===== -->
+  <section class="section" id="druzyny">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow" data-edit="sections.teams.label">Lista startowa</p>
+        <h2 class="sec-title" data-edit="sections.teams.title">Drużyny</h2>
+        <p class="sec-desc" data-edit="sections.teams.desc">
+          W turnieju zagra 8 drużyn. Zgłoszenia z kanału #zapisy trafiają
+          na listę po kolei — kto pierwszy, ten lepszy.
+        </p>
+      </header>
+
+      <div class="teams" id="teams"></div>
+      <p class="note" data-edit="notes.teams">Lista startowa ma 8 miejsc. Zgłoszenia przyjmujemy na kanale #zapisy.</p>
+    </div>
+  </section>
+
+  <!-- ===== NAGRODY ===== -->
+  <section class="section" id="nagrody">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow" data-edit="sections.prizes.label">Pula nagród</p>
+        <h2 class="sec-title" data-edit="sections.prizes.title">Nagrody</h2>
+        <p class="sec-desc" data-edit="sections.prizes.desc">
+          Na najlepsze drużyny czekają puchar, medale i upominki od partnerów.
+          Trzy miejsca na podium: mistrz, drugie i trzecie miejsce.
+        </p>
+      </header>
+
+      <div class="prizes">
+        <article class="prize prize--first">
+          <span class="prize-rank">01</span>
+          <div class="prize-body">
+            <h3>Mistrz turnieju</h3>
+            <span data-edit="prizes.0">Puchar PIG TOURNAMENT, złote medale i nagroda od partnerów</span>
+          </div>
+        </article>
+        <article class="prize">
+          <span class="prize-rank">02</span>
+          <div class="prize-body">
+            <h3>Drugie miejsce</h3>
+            <span data-edit="prizes.1">Srebrne medale i upominki od partnerów</span>
+          </div>
+        </article>
+        <article class="prize">
+          <span class="prize-rank">03</span>
+          <div class="prize-body">
+            <h3>Trzecie miejsce</h3>
+            <span data-edit="prizes.2">Brązowe medale</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HISTORIA ZWYCIĘZCÓW ===== -->
+  <section class="section" id="historia">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow" data-edit="sections.hall.label">Hall of Fame</p>
+        <h2 class="sec-title" data-edit="sections.hall.title">Historia zwycięzców</h2>
+        <p class="sec-desc" data-edit="sections.hall.desc">
+          Każda edycja zostawia po sobie mistrza. Zapisujemy tu zwycięzców,
+          składy i MVP — historia PIG TOURNAMENT rośnie z roku na rok.
+        </p>
+      </header>
+      <div class="hall" id="hall"></div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow" data-edit="sections.faq.label">Pytania</p>
+        <h2 class="sec-title" data-edit="sections.faq.title">Częste pytania</h2>
+        <p class="sec-desc" data-edit="sections.faq.desc">
+          Najważniejsze pytania o zapisy, wpisowe i przebieg turnieju.
+          Więcej znajdziesz na Discordzie na kanale #regulamin.
+        </p>
+      </header>
+      <div class="faq" id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== ZAPISY ===== -->
+  <section class="section" id="zapisy">
+    <div class="wrap">
+      <div class="signup">
+        <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg><span data-edit="sections.signup.label">Zapisy</span></p>
+        <h2 class="sec-title" data-edit="sections.signup.title">Zbierz skład i wejdź do gry</h2>
+        <p class="lead" data-edit="signup.lead">
+          Zgłoszenia przyjmujemy na naszym Discordzie. Wypełnij formularz,
+          skopiuj gotową wiadomość i wklej ją na kanale #zapisy.
+        </p>
+        <form class="signup-form" id="signup-form" novalidate>
+          <div class="sf-grid">
+            <label class="sf-field">Nazwa drużyny
+              <input type="text" name="team" maxlength="24" required autocomplete="off" placeholder="np. Chrumkowe Squad">
+            </label>
+            <label class="sf-field">Tag (do 5 znaków)
+              <input type="text" name="tag" maxlength="5" required autocomplete="off" placeholder="PIG">
+            </label>
+            <label class="sf-field sf-field--wide">Kapitan — nick na Discordzie
+              <input type="text" name="captain" maxlength="32" required autocomplete="off" placeholder="np. pigmaster">
+            </label>
+            <label class="sf-field sf-field--wide">Skład — nicki pięciu graczy (oddziel przecinkami)
+              <textarea name="players" rows="2" required spellcheck="false" placeholder="gracz1, gracz2, gracz3, gracz4, gracz5"></textarea>
+            </label>
+            <label class="sf-field sf-field--wide">Rezerwowy (opcjonalnie)
+              <input type="text" name="sub" maxlength="32" autocomplete="off" placeholder="nick rezerwowego">
+            </label>
+          </div>
+          <label class="sf-check"><input type="checkbox" name="rules" required> <span>Znam regulamin i gram fair.</span></label>
+          <p class="sf-error" id="sf-error" role="alert" hidden></p>
+          <div class="sf-actions">
+            <button class="btn btn-primary" type="submit">Przygotuj zgłoszenie</button>
+          </div>
+          <div class="sf-result" id="sf-result" hidden>
+            <p class="sf-result-label">Gotowe! Skopiuj wiadomość i wklej ją na kanale <b>#zapisy</b>:</p>
+            <pre id="sf-preview" tabindex="0"></pre>
+            <div class="sf-result-actions">
+              <button type="button" class="btn btn-primary" id="sf-copy">Kopiuj zgłoszenie</button>
+              <button type="button" class="btn btn-ghost" id="sf-edit">Edytuj</button>
+            </div>
+          </div>
+        </form>
+        <div class="signup-actions">
+          <a class="btn btn-ghost" id="signup-link" href="https://discord.gg/DtMWKqE5pa" target="_blank" rel="noopener" data-edit="signup.label">Otwórz Discord</a>
+          <span class="tiny" data-edit="signup.note">Zgłoszenie wklejasz na kanale #zapisy. Nie masz serwera? Dołącz: discord.gg/DtMWKqE5pa</span>
+        </div>
+        <p class="signup-note" data-edit="signup.foot">Gramy wesoło, ale fair. Szacunek dla rywali obowiązuje od pierwszej rundy.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== STOPKA ===== -->
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-top">
+      <p class="footer-brand" id="secret-brand">PIG<span>.</span></p>
+      <nav aria-label="Nawigacja w stopce">
+        <a href="#harmonogram">Harmonogram</a>
+        <a href="#format">Format</a>
+        <a href="drabinka.html">Drabinka</a>
+        <a href="#druzyny">Drużyny</a>
+        <a href="#nagrody">Nagrody</a>
+        <a href="#historia">Historia</a>
+        <a href="#faq">FAQ</a>
+        <a href="#zapisy">Zapisy</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>Turniej Counter-Strike 2. Nazwa i logo należą do organizatorów.</p>
+      <p>Kontakt: <a href="https://discord.gg/DtMWKqE5pa" target="_blank" rel="noopener" data-edit="contact">Discord: PIG Tournament CS2 — discord.gg/DtMWKqE5pa</a></p>
+      <p>© <span id="rok">2026</span> PIG TOURNAMENT</p>
+      <p class="footer-live">Live:
+        <a href="https://www.twitch.tv/pig_tournament" data-edit-href="live.twitch" target="_blank" rel="noopener">Twitch</a>
+        <a href="https://www.youtube.com/@PIGTOURNAMENT" data-edit-href="live.youtube" target="_blank" rel="noopener">YouTube</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== UKRYTY PANEL EDYCJI (Ctrl + Shift + E) ===== -->
+<div class="admin-backdrop" id="admin-backdrop" hidden></div>
+<aside class="admin" id="admin" aria-label="Panel edycji treści" aria-hidden="true" hidden>
+  <header class="admin-head">
+    <div>
+      <p class="admin-kicker">Panel edycji</p>
+      <p class="admin-title">PIG TOURNAMENT</p>
+    </div>
+    <span class="admin-status" id="admin-status"><i></i>Zapisano automatycznie</span>
+    <button class="admin-close" id="admin-close" type="button" aria-label="Zamknij panel edycji">✕</button>
+  </header>
+
+  <div class="admin-main">
+    <nav class="admin-tabs" id="admin-tabs" aria-label="Sekcje edycji"></nav>
+    <div class="admin-body" id="admin-body"></div>
+  </div>
+
+  <footer class="admin-foot">
+    <div class="admin-row">
+      <button class="admin-btn" id="admin-export" type="button">Eksportuj JSON</button>
+      <label class="admin-btn admin-btn--file">
+        Importuj JSON
+        <input type="file" id="admin-import" accept="application/json" hidden>
+      </label>
+      <button class="admin-btn" id="admin-copy-link" type="button">Kopiuj link do panelu</button>
+      <button class="admin-btn" id="admin-reset" type="button">Przywróć domyślne</button>
+    </div>
+    <p class="admin-hint">Zmiany zapisują się automatycznie w tej przeglądarce i widać je od razu na stronie.</p>
+    <button class="admin-btn admin-btn--primary" id="admin-close-2" type="button">Zamknij panel</button>
+  </footer>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
