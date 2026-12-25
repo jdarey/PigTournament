@@ -1174,26 +1174,25 @@
     updateBar();
   }
 
-  /* delikatna poświata, która płynnie idzie za kursorem w hero */
-  var hero = document.querySelector(".hero");
+  /* delikatna poświata, która płynnie idzie za kursorem na całej stronie */
   var glow = document.getElementById("hero-glow");
   if (glow) glow.style.transform = "translate(-9999px,-9999px)";
-  if (hero && glow && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+  if (glow && !reduceMotion && window.matchMedia("(pointer: fine)").matches) {
     var gx = 0, gy = 0, gcx = 0, gcy = 0, gRaf = null, gStarted = false;
     var gLoop = function () {
       gcx += (gx - gcx) * 0.12;
       gcy += (gy - gcy) * 0.12;
-      glow.style.transform = "translate(" + (gcx - 260).toFixed(1) + "px," + (gcy - 260).toFixed(1) + "px)";
+      glow.style.transform = "translate(" + (gcx - 360).toFixed(1) + "px," + (gcy - 360).toFixed(1) + "px)";
       if (Math.abs(gx - gcx) > 0.5 || Math.abs(gy - gcy) > 0.5) gRaf = window.requestAnimationFrame(gLoop);
       else gRaf = null;
     };
-    hero.addEventListener("pointermove", function (e) {
-      var r = hero.getBoundingClientRect();
-      gx = e.clientX - r.left;
-      gy = e.clientY - r.top;
+    // position: fixed, więc wystarczą współrzędne okna — poświata działa na każdej sekcji
+    document.addEventListener("pointermove", function (e) {
+      gx = e.clientX;
+      gy = e.clientY;
       if (!gStarted) { gStarted = true; gcx = gx; gcy = gy; }
       if (!gRaf) gRaf = window.requestAnimationFrame(gLoop);
-    });
+    }, { passive: true });
   }
 
   /* ================= PASEK LIVE (Twitch / YouTube) ================= */

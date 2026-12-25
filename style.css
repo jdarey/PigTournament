@@ -417,11 +417,12 @@ p { margin: 0; }
   pointer-events: none;
 }
 
+/* poświata za kursorem — na całej stronie, pod treścią */
 .hero-glow {
-  position: absolute; top: 0; left: 0; width: 520px; height: 520px; z-index: 1;
-  border-radius: 50%; pointer-events: none; opacity: .12;
-  background: radial-gradient(circle, rgba(255, 79, 168, .18) 0%, rgba(255, 79, 168, 0) 68%);
-  filter: blur(18px);
+  position: fixed; top: 0; left: 0; width: 720px; height: 720px; z-index: -1;
+  border-radius: 50%; pointer-events: none; opacity: .5;
+  background: radial-gradient(circle, rgba(255, 79, 168, .26) 0%, rgba(255, 79, 168, 0) 66%);
+  filter: blur(22px);
   transform: translate(-9999px, -9999px);
 }
 
