@@ -133,14 +133,18 @@
 
   var data = load();
 
+  function normalizeData(merged) {
+    if (!Array.isArray(merged.info) || !merged.info[3]) return merged;
+    if (!merged.info[3].title || /do uzupełnienia/i.test(merged.info[3].title)) merged.info[3].title = "Twitch i YouTube";
+    if (!merged.info[3].text || /link do streama/i.test(merged.info[3].text)) merged.info[3].text = "Dwie transmisje na żywo w dniu turnieju.";
+    return merged;
+  }
+
   function load() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return clone(DEFAULT_DATA);
-      var merged = merge(clone(DEFAULT_DATA), JSON.parse(raw));
-      if (!merged.info[3].title || /do uzupełnienia/i.test(merged.info[3].title)) merged.info[3].title = "Twitch i YouTube";
-      if (!merged.info[3].text || /link do streama/i.test(merged.info[3].text)) merged.info[3].text = "Dwie transmisje na żywo w dniu turnieju.";
-      return merged;
+      return normalizeData(merge(clone(DEFAULT_DATA), JSON.parse(raw)));
     } catch (e) {
       return clone(DEFAULT_DATA);
     }
@@ -148,6 +152,69 @@
 
   function persist() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) { /* brak miejsca */ }
+    saveCloud();
+  }
+
+  /* ================= CHMURA (SUPABASE) ================= */
+  // Adres i klucz są w pliku supabase-config.js. Bez nich strona działa jak dawniej,
+  // czyli zapisuje tylko w tej przeglądarce.
+  var cloudCfg = window.SUPABASE_CONFIG || {};
+  var cloudUrl = String(cloudCfg.url || "").replace(/\/+$/, "");
+  var cloudKey = String(cloudCfg.anonKey || "");
+  var cloudTable = cloudCfg.table || "site_content";
+  var cloudRow = cloudCfg.row || "main";
+  var cloudReady = !!(cloudUrl && cloudKey);
+  var cloudBusy = false;
+  var cloudDirty = false;
+
+  function cloudHeaders(extra) {
+    var h = { apikey: cloudKey, Authorization: "Bearer " + cloudKey };
+    if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
+    return h;
+  }
+
+  function setCloudStatus(text) {
+    if (!statusEl || !cloudReady) return;
+    statusEl.lastChild.textContent = text;
+  }
+
+  function saveCloud() {
+    if (!cloudReady) return;
+    if (cloudBusy) { cloudDirty = true; return; }
+    cloudBusy = true;
+    cloudDirty = false;
+    fetch(cloudUrl + "/rest/v1/" + cloudTable + "?on_conflict=id", {
+      method: "POST",
+      headers: cloudHeaders({ "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }),
+      body: JSON.stringify([{ id: cloudRow, data: data }])
+    }).then(function (res) {
+      cloudBusy = false;
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      setCloudStatus("Zapisano w chmurze");
+      if (cloudDirty) saveCloud();
+    }).catch(function () {
+      cloudBusy = false;
+      setCloudStatus("Chmura nie odpowiada — zapis lokalny");
+    });
+  }
+
+  function loadCloud() {
+    if (!cloudReady) return;
+    fetch(cloudUrl + "/rest/v1/" + cloudTable + "?id=eq." + encodeURIComponent(cloudRow) + "&select=data", {
+      headers: cloudHeaders(), cache: "no-store"
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (rows) {
+      if (!rows || !rows.length || !rows[0] || !rows[0].data) { saveCloud(); return; }
+      data = normalizeData(merge(clone(DEFAULT_DATA), rows[0].data));
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) { /* brak miejsca */ }
+      applyAll();
+      if (admin && !admin.hidden) buildPanel();
+      setCloudStatus("Wczytano z chmury");
+    }).catch(function () {
+      setCloudStatus("Chmura nie odpowiada — dane lokalne");
+    });
   }
 
   function merge(base, extra) {
@@ -741,6 +808,7 @@
       activeTab = "start";
       applyAll();
       buildPanel();
+      saveCloud();
       setStatus("Przywrócono domyślne", false);
       toast("Przywrócono domyślne");
     });
@@ -1233,4 +1301,5 @@
   }
 
   applyAll();
+  loadCloud();
 })();
