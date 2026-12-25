@@ -17,7 +17,7 @@
       schedule: { label: "Plan dnia", title: "Harmonogram", desc: "Cały turniej gramy jednego dnia — w sobotę 16 stycznia 2027. Odprawa, ćwierćfinały, półfinały i finał. Terminy meczów ustalacie na Discordzie." },
       format: { label: "Zasady gry", title: "Format rozgrywek", desc: "Osiem drużyn i drabinka pucharowa: ćwierćfinały, półfinały i finał. Ćwierćfinały gramy do jednej wygranej mapy (BO1), półfinały i finał do dwóch (BO3). Przed każdym meczem veto map." },
       teams: { label: "Lista startowa", title: "Drużyny", desc: "W turnieju zagra 8 drużyn. Zgłoszenia z kanału #zapisy trafiają na listę po kolei — kto pierwszy, ten lepszy." },
-      prizes: { label: "Pula nagród", title: "Nagrody", desc: "Na najlepsze drużyny czekają puchar, medale i upominki od partnerów. Trzy miejsca na podium: mistrz, drugie i trzecie miejsce." },
+      prizes: { label: "Bez nagród", title: "Nagrody", desc: "W PIG TOURNAMENT nie ma nagród. Nie ma pucharu, medali ani wpisowego. Gramy dla dobrej zabawy i tytułu." },
       hall: { label: "Hall of Fame", title: "Historia zwycięzców", desc: "Każda edycja zostawia po sobie mistrza. Zapisujemy tu zwycięzców, składy i MVP — historia PIG TOURNAMENT rośnie z roku na rok." },
       faq: { label: "Pytania", title: "Częste pytania", desc: "Najważniejsze pytania o zapisy, wpisowe i przebieg turnieju. Więcej znajdziesz na Discordzie na kanale #regulamin." },
       signup: { label: "Zapisy", title: "Zbierz skład i wejdź do gry" }
@@ -39,7 +39,7 @@
       { time: "17:30", title: "Odprawa kapitanów", text: "Wpadnij na kanał głosowy Turniej VC. Potwierdzamy składy i losujemy pary ćwierćfinałów.", tag: "Przed grą" },
       { time: "18:00", title: "Ćwierćfinały", text: "Cztery mecze do jednej wygranej mapy (BO1). Godzinę meczu ustalacie na kanale #umawianie-terminów.", tag: "BO1" },
       { time: "19:30", title: "Półfinały", text: "Zwycięzcy ćwierćfinałów grają do dwóch wygranych map (BO3).", tag: "BO3" },
-      { time: "21:00", title: "Finał", text: "Mecz o tytuł i nagrody. Gramy BO3, a finał komentujemy na żywo na streamie.", tag: "Finał" }
+      { time: "21:00", title: "Finał", text: "Mecz o tytuł. Nagród nie ma, gramy dla zabawy. Finał komentujemy na żywo na streamie.", tag: "Finał" }
     ],
     format: [
       { title: "Ćwierćfinały", text: "Osiem drużyn, cztery mecze. Wygrywasz mapę — idziesz do półfinału. Przegrywasz — kończysz przygodę z turniejem.", bo: "BO1" },
@@ -68,7 +68,7 @@
         { a: "Zwycięzca", b: "Zwycięzca", sa: "—", sb: "—" }
       ] }
     ],
-    prizes: ["Puchar PIG TOURNAMENT, złote medale i nagroda od partnerów", "Srebrne medale i upominki od partnerów", "Brązowe medale"],
+    prizes: ["Nic nie ma do wygrania — tylko tytuł i dobra zabawa", "Nic do wygrania — liczy się dobra gra", "Nic do wygrania — liczy się dobra zabawa"],
     hall: [
       { edition: "Edycja 01", date: "16 stycznia 2027", team: "", players: "", mvp: "" }
     ],
@@ -96,9 +96,9 @@
     "facts.places": "liczba drużyn",
     "info.2.title": "Do uzupełnienia",
     "info.3.title": "Do uzupełnienia",
-    "prizes.0": "nagroda główna do uzupełnienia",
-    "prizes.1": "nagroda do uzupełnienia",
-    "prizes.2": "nagroda do uzupełnienia",
+    "prizes.0": "nic do wygrania",
+    "prizes.1": "nic do wygrania",
+    "prizes.2": "nic do wygrania",
     "contact": "do uzupełnienia"
   };
 
@@ -167,10 +167,93 @@
   var cloudBusy = false;
   var cloudDirty = false;
 
-  function cloudHeaders(extra) {
-    var h = { apikey: cloudKey, Authorization: "Bearer " + cloudKey };
+  /* ---------- logowanie (Supabase Auth) ---------- */
+  var AUTH_KEY = "bigpig.auth";
+  var auth = readAuth();
+
+  function readAuth() {
+    try {
+      var raw = localStorage.getItem(AUTH_KEY);
+      if (!raw) return null;
+      var saved = JSON.parse(raw);
+      return saved && saved.access ? saved : null;
+    } catch (e) { return null; }
+  }
+
+  function writeAuth(value) {
+    auth = value;
+    try {
+      if (value) localStorage.setItem(AUTH_KEY, JSON.stringify(value));
+      else localStorage.removeItem(AUTH_KEY);
+    } catch (e) { /* brak miejsca */ }
+  }
+
+  function authToken() { return auth && auth.access ? auth.access : cloudKey; }
+
+  function cloudHeaders(extra, asAnon) {
+    var h = { apikey: cloudKey, Authorization: "Bearer " + (asAnon ? cloudKey : authToken()) };
     if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
     return h;
+  }
+
+  function authStore(json) {
+    writeAuth({
+      access: json.access_token,
+      refresh: json.refresh_token,
+      exp: Date.now() + (Number(json.expires_in) || 3600) * 1000
+    });
+  }
+
+  function loginMessage(json, status) {
+    var msg = (json && (json.error_description || json.msg || json.message)) || "";
+    if (/invalid login credentials/i.test(msg)) return "Zły e-mail lub hasło.";
+    if (/email not confirmed/i.test(msg)) return "Najpierw potwierdź e-mail w Supabase.";
+    if (status === 429) return "Za dużo prób logowania. Poczekaj chwilę.";
+    return msg || "Nie udało się zalogować.";
+  }
+
+  function signIn(email, password) {
+    if (!cloudReady) return Promise.reject(new Error("Uzupełnij adres i klucz w supabase-config.js."));
+    return fetch(cloudUrl + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { apikey: cloudKey, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function (res) {
+      return res.json().then(function (json) {
+        if (!res.ok) throw new Error(loginMessage(json, res.status));
+        authStore(json);
+        return true;
+      });
+    });
+  }
+
+  function signOut() {
+    var token = auth && auth.access;
+    writeAuth(null);
+    if (!cloudReady || !token) return;
+    fetch(cloudUrl + "/auth/v1/logout", {
+      method: "POST",
+      headers: { apikey: cloudKey, Authorization: "Bearer " + token }
+    }).catch(function () { /* sesja i tak wyczyszczona */ });
+  }
+
+  function refreshSession() {
+    if (!auth || !auth.refresh) return Promise.resolve(false);
+    return fetch(cloudUrl + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      headers: { apikey: cloudKey, "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: auth.refresh })
+    }).then(function (res) {
+      if (!res.ok) throw new Error("refresh");
+      return res.json();
+    }).then(function (json) { authStore(json); return true; })
+      .catch(function () { writeAuth(null); return false; });
+  }
+
+  function ensureSession() {
+    if (!auth) return Promise.resolve(false);
+    if (auth.exp && auth.exp > Date.now() + 60000) return Promise.resolve(true);
+    return refreshSession();
   }
 
   function setCloudStatus(text) {
@@ -180,6 +263,7 @@
 
   function saveCloud() {
     if (!cloudReady) return;
+    if (!auth) { setCloudStatus("Zaloguj się, aby zapisywać w chmurze"); return; }
     if (cloudBusy) { cloudDirty = true; return; }
     cloudBusy = true;
     cloudDirty = false;
@@ -189,11 +273,23 @@
       body: JSON.stringify([{ id: cloudRow, data: data }])
     }).then(function (res) {
       cloudBusy = false;
+      if (res.status === 401) throw new Error("auth");
+      if (res.status === 403) throw new Error("forbidden");
       if (!res.ok) throw new Error("HTTP " + res.status);
       setCloudStatus("Zapisano w chmurze");
       if (cloudDirty) saveCloud();
-    }).catch(function () {
+    }).catch(function (err) {
       cloudBusy = false;
+      var code = err && err.message;
+      if (code === "auth") {
+        refreshSession().then(function (ok) {
+          if (ok) { cloudDirty = true; saveCloud(); return; }
+          syncLock();
+          setCloudStatus("Sesja wygasła — zaloguj się ponownie");
+        });
+        return;
+      }
+      if (code === "forbidden") { setCloudStatus("Brak uprawnień do zapisu"); return; }
       setCloudStatus("Chmura nie odpowiada — zapis lokalny");
     });
   }
@@ -201,7 +297,7 @@
   function loadCloud() {
     if (!cloudReady) return;
     fetch(cloudUrl + "/rest/v1/" + cloudTable + "?id=eq." + encodeURIComponent(cloudRow) + "&select=data", {
-      headers: cloudHeaders(), cache: "no-store"
+      headers: cloudHeaders(null, true), cache: "no-store"
     }).then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -210,7 +306,7 @@
       data = normalizeData(merge(clone(DEFAULT_DATA), rows[0].data));
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) { /* brak miejsca */ }
       applyAll();
-      if (admin && !admin.hidden) buildPanel();
+      if (auth && admin && !admin.hidden) buildPanel();
       setCloudStatus("Wczytano z chmury");
     }).catch(function () {
       setCloudStatus("Chmura nie odpowiada — dane lokalne");
@@ -409,6 +505,11 @@
   var adminBody = document.getElementById("admin-body");
   var tabsNav = document.getElementById("admin-tabs");
   var statusEl = document.getElementById("admin-status");
+  var loginForm = document.getElementById("admin-login");
+  var loginEmail = document.getElementById("al-email");
+  var loginPass = document.getElementById("al-pass");
+  var loginError = document.getElementById("al-error");
+  var loginBtn = document.getElementById("al-submit");
   var lastFocus = null;
   var activeTab = "start";
 
@@ -642,7 +743,7 @@
   }
 
   function buildPrizes(sec) {
-    sec.appendChild(groupHead("Nagrody", "Trzy miejsca na nagrody."));
+    sec.appendChild(groupHead("Nagrody", "Trzy miejsca na podium. Wpisz, co dostaje drużyna."));
     ["Pierwsze miejsce", "Drugie miejsce", "Trzecie miejsce"].forEach(function (label, i) {
       sec.appendChild(field(label, "prizes." + i, "text"));
     });
@@ -801,6 +902,39 @@
     if (close2) close2.addEventListener("click", closeAdmin);
     backdrop.addEventListener("click", closeAdmin);
 
+    if (loginForm) {
+      loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var email = String((loginEmail && loginEmail.value) || "").trim();
+        var pass = String((loginPass && loginPass.value) || "");
+        if (!email || !pass) { showLoginError("Podaj e-mail i hasło."); return; }
+        hideLoginError();
+        if (loginBtn) { loginBtn.disabled = true; loginBtn.textContent = "Logowanie…"; }
+        signIn(email, pass).then(function () {
+          if (loginBtn) { loginBtn.disabled = false; loginBtn.textContent = "Zaloguj"; }
+          if (loginPass) loginPass.value = "";
+          syncLock();
+          buildPanel();
+          setStatus("Zalogowano", false);
+          toast("Zalogowano");
+        }).catch(function (err) {
+          if (loginBtn) { loginBtn.disabled = false; loginBtn.textContent = "Zaloguj"; }
+          showLoginError(err && err.message ? err.message : "Nie udało się zalogować.");
+        });
+      });
+    }
+
+    var logoutBtn = document.getElementById("admin-logout");
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", function () {
+        signOut();
+        syncLock();
+        setStatus("Wylogowany", false);
+        toast("Wylogowano");
+        if (loginEmail) loginEmail.focus();
+      });
+    }
+
     document.getElementById("admin-reset").addEventListener("click", function () {
       if (!confirm("Przywrócić domyślne treści? Twoje zmiany w tej przeglądarce zostaną usunięte.")) return;
       localStorage.removeItem(STORAGE_KEY);
@@ -892,10 +1026,31 @@
     }
   }
 
+  function syncLock() {
+    if (!admin) return;
+    var locked = !auth;
+    admin.classList.toggle("is-locked", locked);
+    if (loginForm) loginForm.hidden = !locked;
+    if (!locked) hideLoginError();
+  }
+
+  function showLoginError(msg) {
+    if (!loginError) return;
+    loginError.textContent = msg;
+    loginError.hidden = false;
+  }
+
+  function hideLoginError() {
+    if (!loginError) return;
+    loginError.hidden = true;
+    loginError.textContent = "";
+  }
+
   function openAdmin() {
     if (!admin || !admin.hidden) return;
     lastFocus = document.activeElement;
-    buildPanel();
+    syncLock();
+    if (auth) buildPanel();
     admin.hidden = false;
     backdrop.hidden = false;
     requestAnimationFrame(function () {
@@ -904,8 +1059,8 @@
     });
     admin.setAttribute("aria-hidden", "false");
     document.body.classList.add("no-scroll");
-    setStatus("Zapisano automatycznie", false);
-    var first = admin.querySelector("[data-key]");
+    setStatus(auth ? "Zalogowano" : "Wymagane logowanie", false);
+    var first = auth ? admin.querySelector("[data-key]") : loginEmail;
     if (first) setTimeout(function () { first.focus(); }, 260);
   }
 
@@ -1302,4 +1457,5 @@
 
   applyAll();
   loadCloud();
+  ensureSession().then(syncLock, syncLock);
 })();

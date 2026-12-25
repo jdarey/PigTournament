@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PIG TOURNAMENT — turniej Counter-Strike 2</title>
-  <meta name="description" content="PIG TOURNAMENT — wesoły turniej Counter-Strike 2. Harmonogram, format, drużyny, nagrody i zapisy.">
+  <meta name="description" content="PIG TOURNAMENT — wesoły turniej Counter-Strike 2. Harmonogram, format, drużyny, zasady i zapisy.">
   <meta name="theme-color" content="#070709">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -149,7 +149,7 @@
     <div class="wrap">
       <header class="sec-head">
         <p class="eyebrow">Droga do finału</p>
-        <h2 class="sec-title">Od zgłoszenia do pucharu</h2>
+        <h2 class="sec-title">Od zgłoszenia do finału</h2>
         <p class="sec-desc">Cztery kroki dzielą twoją ekipę od finału. Każdy następny przybliża was do tytułu.</p>
       </header>
       <ol class="steps">
@@ -175,7 +175,7 @@
           <span class="step-num">04</span>
           <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span>
           <h3>Zagraj finał</h3>
-          <p>Jeden mecz o tytuł PIG TOURNAMENT i nagrody dla najlepszych.</p>
+          <p>Jeden mecz o tytuł PIG TOURNAMENT. Nagród nie ma, gramy dla zabawy.</p>
         </li>
       </ol>
     </div>
@@ -222,7 +222,7 @@
           <div class="tl-time" data-edit="schedule.3.time">21:00</div>
           <div class="tl-body">
             <h3 data-edit="schedule.3.title">Finał</h3>
-            <p data-edit="schedule.3.text">Mecz o tytuł i nagrody. Gramy BO3, a finał komentujemy na żywo na streamie.</p>
+            <p data-edit="schedule.3.text">Mecz o tytuł. Nagród nie ma, gramy dla zabawy. Finał komentujemy na żywo na streamie.</p>
           </div>
           <span class="tl-tag tl-tag--final" data-edit="schedule.3.tag">Finał</span>
         </li>
@@ -391,11 +391,11 @@
   <section class="section" id="nagrody">
     <div class="wrap">
       <header class="sec-head">
-        <p class="eyebrow" data-edit="sections.prizes.label">Pula nagród</p>
+        <p class="eyebrow" data-edit="sections.prizes.label">Bez nagród</p>
         <h2 class="sec-title" data-edit="sections.prizes.title">Nagrody</h2>
         <p class="sec-desc" data-edit="sections.prizes.desc">
-          Na najlepsze drużyny czekają puchar, medale i upominki od partnerów.
-          Trzy miejsca na podium: mistrz, drugie i trzecie miejsce.
+          W PIG TOURNAMENT nie ma nagród. Nie ma pucharu, medali ani wpisowego.
+          Gramy dla dobrej zabawy i tytułu.
         </p>
       </header>
 
@@ -404,21 +404,21 @@
           <span class="prize-rank">01</span>
           <div class="prize-body">
             <h3>Mistrz turnieju</h3>
-            <span data-edit="prizes.0">Puchar PIG TOURNAMENT, złote medale i nagroda od partnerów</span>
+            <span data-edit="prizes.0">Nic nie ma do wygrania — tylko tytuł i dobra zabawa</span>
           </div>
         </article>
         <article class="prize">
           <span class="prize-rank">02</span>
           <div class="prize-body">
             <h3>Drugie miejsce</h3>
-            <span data-edit="prizes.1">Srebrne medale i upominki od partnerów</span>
+            <span data-edit="prizes.1">Nic do wygrania — liczy się dobra gra</span>
           </div>
         </article>
         <article class="prize">
           <span class="prize-rank">03</span>
           <div class="prize-body">
             <h3>Trzecie miejsce</h3>
-            <span data-edit="prizes.2">Brązowe medale</span>
+            <span data-edit="prizes.2">Nic do wygrania — liczy się dobra zabawa</span>
           </div>
         </article>
       </div>
@@ -548,6 +548,21 @@
     <button class="admin-close" id="admin-close" type="button" aria-label="Zamknij panel edycji">✕</button>
   </header>
 
+  <form class="admin-login" id="admin-login" novalidate>
+    <p class="admin-login-title">Logowanie do panelu</p>
+    <label class="af">
+      <span class="af-label">E-mail</span>
+      <input type="email" id="al-email" autocomplete="username" placeholder="twoj@email.pl">
+    </label>
+    <label class="af">
+      <span class="af-label">Hasło</span>
+      <input type="password" id="al-pass" autocomplete="current-password" placeholder="hasło z Supabase">
+    </label>
+    <p class="admin-login-error" id="al-error" role="alert" hidden></p>
+    <button class="admin-btn admin-btn--primary" id="al-submit" type="submit">Zaloguj</button>
+    <p class="admin-hint">Bez logowania nikt nie zmieni treści strony.</p>
+  </form>
+
   <div class="admin-main">
     <nav class="admin-tabs" id="admin-tabs" aria-label="Sekcje edycji"></nav>
     <div class="admin-body" id="admin-body"></div>
@@ -564,6 +579,7 @@
       <button class="admin-btn" id="admin-reset" type="button">Przywróć domyślne</button>
     </div>
     <p class="admin-hint">Zmiany zapisują się automatycznie — w tej przeglądarce i w chmurze (Supabase), jeśli jest podłączona.</p>
+    <button class="admin-btn" id="admin-logout" type="button">Wyloguj</button>
     <button class="admin-btn admin-btn--primary" id="admin-close-2" type="button">Zamknij panel</button>
   </footer>
 </aside>
