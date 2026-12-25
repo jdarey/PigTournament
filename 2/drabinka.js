@@ -399,6 +399,28 @@
 
   renderBracket();
 
+  /* ---------- chmura (Supabase) ---------- */
+  // Drabinka czyta dane z tej samej tabeli co panel na stronie głównej.
+  (function loadCloud() {
+    var cfg = window.SUPABASE_CONFIG || {};
+    var url = String(cfg.url || "").replace(/\/+$/, "");
+    var key = String(cfg.anonKey || "");
+    if (!url || !key) return;
+    var table = cfg.table || "site_content";
+    var row = cfg.row || "main";
+    fetch(url + "/rest/v1/" + table + "?id=eq." + encodeURIComponent(row) + "&select=data", {
+      headers: { apikey: key, Authorization: "Bearer " + key },
+      cache: "no-store"
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (rows) {
+      if (!rows || !rows.length || !rows[0] || !rows[0].data) return;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rows[0].data)); } catch (e) { /* brak miejsca */ }
+      renderBracket();
+    }).catch(function () { /* brak chmury — zostają dane z tej przeglądarki */ });
+  })();
+
   // Gdy panel edycji zapisze zmiany w innej karcie, drabinka odświeży się sama.
   window.addEventListener("storage", function (e) {
     if (e.key === STORAGE_KEY) renderBracket();

@@ -32,6 +32,18 @@ Amatorski turniej CS2 dla każdego — strona, grafiki, animacje i materiały na
 5. Po chwili strona będzie pod adresem:
    `https://TWOJ-NICK.github.io/pig-tournament/`
 
+## Baza danych (Supabase)
+
+Treści z panelu edycji (`Ctrl+Shift+E` albo adres z `#edit`) zapisują się w przeglądarce. Aby widzieli je wszyscy, podłącz darmowy Supabase:
+
+1. Załóż projekt na [supabase.com](https://supabase.com).
+2. Otwórz **SQL Editor**, wklej cały plik `supabase-setup.sql` i kliknij **Run**.
+3. W **Settings → API Keys** skopiuj `Project URL` i klucz `anon` (public).
+4. Wklej je do `2/supabase-config.js` w pola `url` i `anonKey`.
+5. Otwórz panel na stronie, zmień tekst i sprawdź status „Zapisano w chmurze”.
+
+Bez tych dwóch wartości strona działa jak wcześniej — zapisuje tylko w przeglądarce.
+
 ## Podgląd lokalny
 
 ```bash
