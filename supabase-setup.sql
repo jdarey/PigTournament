@@ -54,6 +54,7 @@ insert into public.site_content (id, data)
 values ('main', '{}'::jsonb)
 on conflict (id) do nothing;
 
--- 6. WPISZ SWÓJ E-MAIL ADMINISTRATORA (podmień adres poniżej).
-insert into public.admins (email) values ('TWOJ@EMAIL.PL')
+-- 6. Administratorzy. Konto "admin" w panelu to e-mail admin@pigtournament.com.
+-- Dopisz własny adres, jeśli chcesz logować się swoim e-mailem.
+insert into public.admins (email) values ('admin@pigtournament.com')
 on conflict (email) do nothing;

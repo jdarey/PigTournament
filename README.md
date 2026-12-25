@@ -37,12 +37,14 @@ Amatorski turniej CS2 dla każdego — strona, grafiki, animacje i materiały na
 Treści z panelu edycji (`Ctrl+Shift+E` albo adres z `#edit`) zapisują się w przeglądarce. Aby widzieli je wszyscy, podłącz darmowy Supabase:
 
 1. Załóż projekt na [supabase.com](https://supabase.com).
-2. Otwórz **SQL Editor**, wklej cały plik `supabase-setup.sql`, podmień `TWOJ@EMAIL.PL` na swój e-mail i kliknij **Run**.
-3. W **Settings → API Keys** skopiuj `Project URL` i klucz `anon` (public).
-4. Wklej je do `2/supabase-config.js` w pola `url` i `anonKey`.
-5. W **Authentication → Users → Add user** załóż konto administratora (e-mail i hasło).
+2. W **Settings → API Keys** skopiuj `Project URL` i klucz `anon` (public).
+3. Wklej je do `2/supabase-config.js` w pola `url` i `anonKey`.
+4. W **Authentication → Users → Add user** załóż konto: e-mail `admin@pigtournament.com`, hasło `PIGtournament123!`, zaznacz **Auto Confirm User**.
+5. Otwórz **SQL Editor**, wklej cały plik `supabase-setup.sql` i kliknij **Run**.
 6. Wyłącz publiczną rejestrację: **Authentication → Sign In / Providers → Allow new users to sign up** = off.
-7. Otwórz panel, zaloguj się swoim e-mailem i sprawdź status „Zapisano w chmurze”.
+7. Otwórz panel, wpisz login `admin` i hasło, sprawdź status „Zapisano w chmurze”.
+
+Krótki login bez `@` zamienia się na e-mail z pola `loginDomain` w `supabase-config.js`.
 
 Zapis w bazie działa tylko dla zalogowanego administratora z tabeli `admins`. Czytanie treści jest publiczne.
 
