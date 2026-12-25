@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drabinka — PIG TOURNAMENT</title>
+  <meta name="description" content="Drabinka turnieju PIG TOURNAMENT — od ćwierćfinału do finału, z symulatorem zwycięzców.">
+  <meta name="theme-color" content="#070709">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4zM8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3M12 12v4M9 20h6M10 16h4v4h-4z"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+</svg>
+
+<!-- ===== NAWIGACJA ===== -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html" aria-label="PIG TOURNAMENT — strona główna">
+      <img src="assets/logo.png" alt="" width="44" height="44">
+      <span class="brand-txt">PIG.</span>
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Nawigacja główna">
+      <a href="index.html#harmonogram">Harmonogram</a>
+      <a href="index.html#format">Format</a>
+      <a href="drabinka.html" class="is-active" aria-current="page">Drabinka</a>
+      <a href="index.html#druzyny">Drużyny</a>
+      <a href="index.html#nagrody">Nagrody</a>
+      <a href="index.html#historia">Historia</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#zapisy" class="nav-cta">Zapisy</a>
+    </nav>
+
+    <button class="nav-burger" id="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Otwórz menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== NAGŁÓWEK ===== -->
+  <section class="bp-hero">
+    <div class="wrap">
+      <p class="eyebrow">Format rozgrywek</p>
+      <h1 class="bp-title">Drabinka</h1>
+      <p class="bp-desc">8 drużyn, 7 meczów, jeden dzień — 16 stycznia 2027. Składy i wyniki uzupełniamy na bieżąco, a w symulatorze możesz wybrać własną drogę do tytułu.</p>
+    </div>
+  </section>
+
+  <!-- ===== DRABINKA ===== -->
+  <section class="bp-section" aria-label="Drabinka turnieju">
+    <div class="wrap">
+      <div class="bp-tools" id="bp-tools">
+        <div class="bp-simbar">
+          <span class="bp-simbar-ico" aria-hidden="true"><svg class="ico"><use href="#i-branch"/></svg></span>
+          <div class="bp-simbar-txt">
+            <strong>Symulator drabinki</strong>
+            <span id="bp-sim-status">Wyłączony — włącz i sprawdź, kto wygra turniej.</span>
+          </div>
+          <div class="bp-simbar-actions">
+            <button type="button" class="bp-chip-btn" id="bp-sim-random" hidden>Wylosuj</button>
+            <button type="button" class="bp-chip-btn" id="bp-sim-reset" hidden>Wyczyść</button>
+            <button type="button" class="bp-toggle" id="bp-sim-toggle" aria-pressed="false">
+              <span class="bp-switch" aria-hidden="true"></span>
+              <span id="bp-sim-label">Symulator</span>
+            </button>
+          </div>
+        </div>
+        <p class="bp-hint" id="bp-sim-hint" hidden>Kliknij drużynę, która wygrywa mecz — zwycięzca od razu wskakuje do następnej rundy. Kliknij ponownie, aby cofnąć wybór.</p>
+      </div>
+      <div class="bp-champion" id="bp-champion" hidden>
+        <span class="bp-champion-ico"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span>
+        <span class="bp-champion-text">
+          <span class="bp-champion-label">Mistrz turnieju</span>
+          <strong class="bp-champion-name" id="bp-champion-name"></strong>
+        </span>
+      </div>
+      <div id="bp-root"></div>
+      <p class="note" id="bp-note">Składy i wyniki uzupełniamy na bieżąco. Zmiany śledź też na kanale #drabinka na Discordzie.</p>
+      <p class="bp-back"><a class="btn btn-ghost" href="index.html#format">← Wróć do formatu</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== STOPKA ===== -->
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-top">
+      <p class="footer-brand">PIG<span>.</span></p>
+      <nav aria-label="Nawigacja w stopce">
+        <a href="index.html#harmonogram">Harmonogram</a>
+        <a href="index.html#format">Format</a>
+        <a href="drabinka.html">Drabinka</a>
+        <a href="index.html#druzyny">Drużyny</a>
+        <a href="index.html#nagrody">Nagrody</a>
+        <a href="index.html#historia">Historia</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#zapisy">Zapisy</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>Turniej Counter-Strike 2. Nazwa i logo należą do organizatorów.</p>
+      <p>Kontakt: Discord — <a href="https://discord.gg/DtMWKqE5pa" target="_blank" rel="noopener">discord.gg/DtMWKqE5pa</a></p>
+      <p>© <span id="rok">2026</span> PIG TOURNAMENT</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="drabinka.js"></script>
+</body>
+</html>

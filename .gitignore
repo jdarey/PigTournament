@@ -1,0 +1,6 @@
+# zależności narzędzi (można odtworzyć komendą: cd tools && bun install)
+tools/node_modules/
+
+# pliki tymczasowe
+.cloud-attachments/
+.freebuff/

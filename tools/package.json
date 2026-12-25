@@ -1,0 +1,9 @@
+{
+  "name": "pig-animacje",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "gifenc": "^1.0.3",
+    "sharp": "^0.33.5"
+  }
+}
