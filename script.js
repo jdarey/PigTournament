@@ -1470,7 +1470,7 @@
 
   function readSponsorLogo(file, done) {
     if (!file || !/^image\//i.test(file.type)) { done("To nie jest plik z obrazem"); return; }
-    if (file.size > 5 * 1024 * 1024) { done("Logo może mieć maks. 5 MB"); return; }
+    if (file.size > 10 * 1024 * 1024) { done("Logo może mieć maks. 10 MB"); return; }
     var reader = new FileReader();
     reader.onerror = function () { done("Nie udało się odczytać pliku"); };
     reader.onload = function () {
