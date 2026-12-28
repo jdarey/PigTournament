@@ -6,11 +6,13 @@
   <title>PIG TOURNAMENT — turniej Counter-Strike 2</title>
   <meta name="description" content="PIG TOURNAMENT — wesoły turniej Counter-Strike 2. Harmonogram, format, drużyny, zasady i zapisy.">
   <meta name="theme-color" content="#070709">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://vohszlffpwvnlvwmjglg.supabase.co; font-src https://fonts.gstatic.com; connect-src 'self' https://vohszlffpwvnlvwmjglg.supabase.co wss://vohszlffpwvnlvwmjglg.supabase.co https://gql.twitch.tv https://r.jina.ai; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261228g">
 </head>
 <body>
 
@@ -39,12 +41,11 @@
   <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6z"/><path d="M9 4v14M15 6v14"/></symbol>
 </svg>
 
-<!-- ===== NAWIGACJA ===== -->
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="brand" href="#start" aria-label="PIG TOURNAMENT — strona główna">
       <img src="assets/logo.png" alt="" width="44" height="44">
-      <span class="brand-txt">PIG.</span>
+      <span class="brand-txt">PIG TOURNAMENT.</span>
     </a>
 
     <nav class="nav-links" id="nav-links" aria-label="Nawigacja główna">
@@ -53,6 +54,7 @@
       <a href="drabinka.html">Drabinka</a>
       <a href="#druzyny">Drużyny</a>
       <a href="#nagrody">Nagrody</a>
+      <a href="#sponsorzy">Sponsorzy</a>
       <a href="#historia">Historia</a>
       <a href="#faq">FAQ</a>
       <a href="#zapisy" class="nav-cta">Zapisy</a>
@@ -64,7 +66,6 @@
   </div>
 </header>
 
-<!-- ===== PASEK LIVE (widoczny tylko, gdy trwa transmisja) ===== -->
 <div class="livebar" id="live-bar" role="region" aria-label="Transmisja na żywo" hidden>
   <div class="wrap livebar-in">
     <span class="livebar-tag"><i aria-hidden="true"></i>Live</span>
@@ -77,7 +78,6 @@
 
 <main id="main">
 
-  <!-- ===== START ===== -->
   <section class="hero" id="start">
     <div class="wrap hero-in">
       <p class="badge" data-edit="badge">Turniej Counter-Strike 2 · 16 stycznia 2027</p>
@@ -105,12 +105,11 @@
     </div>
   </section>
 
-  <!-- ===== NAJWAŻNIEJSZE INFORMACJE ===== -->
   <section class="section section--tight" aria-label="Najważniejsze informacje">
     <div class="wrap">
       <div class="info-panel">
         <article>
-          <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-gamepad"/></svg></span>
+          <span class="ico-tile ico-tile--cs2"><img src="assets/cs2-icon.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span>
           <span class="label">Gra</span>
           <h2 data-edit="info.0.title">Counter-Strike 2</h2>
           <p data-edit="info.0.text">Mecze 5 na 5 na serwerach turniejowych. Gramy online, w jednym dniu — bez dojazdów i spiny.</p>
@@ -119,7 +118,7 @@
           <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
           <span class="label">Kto gra</span>
           <h2 data-edit="info.1.title">Drużyny</h2>
-          <p data-edit="info.1.text">8 drużyn po 5 graczy. Możesz zgłosić jednego rezerwowego, jeśli nagła sprawa wyłączy kogoś ze składu.</p>
+          <p data-edit="info.1.text">8 drużyn po 5 graczy + 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2.</p>
         </article>
         <article>
           <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></span>
@@ -145,7 +144,6 @@
     </div>
   </section>
 
-  <!-- ===== DROGA DO FINAŁU ===== -->
   <section class="section" id="droga">
     <div class="wrap">
       <header class="sec-head">
@@ -158,13 +156,13 @@
           <span class="step-num">01</span>
           <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
           <h3>Zbierz skład</h3>
-          <p>Ustal nazwę, tag i pełny skład. Zgłoszenie zajmie tylko chwilę.</p>
+          <p>Pięciu graczy i 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 meczów CS2.</p>
         </li>
         <li class="step">
           <span class="step-num">02</span>
           <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></span>
           <h3>Zapisz się na Discordzie</h3>
-          <p>Wejdź na serwer <a href="https://discord.gg/DtMWKqE5pa" target="_blank" rel="noopener">PIG Tournament CS2</a> i zgłoś skład na kanale #zapisy.</p>
+          <p>Wejdź na serwer <a href="https://discord.gg/DtMWKqE5pa" target="_blank" rel="noopener">PIG Tournament CS2</a>, otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Bot poprowadzi cię krok po kroku.</p>
         </li>
         <li class="step">
           <span class="step-num">03</span>
@@ -182,7 +180,6 @@
     </div>
   </section>
 
-  <!-- ===== HARMONOGRAM ===== -->
   <section class="section" id="harmonogram">
     <div class="wrap">
       <header class="sec-head">
@@ -233,7 +230,6 @@
     </div>
   </section>
 
-  <!-- ===== FORMAT ===== -->
   <section class="section" id="format">
     <div class="wrap">
       <header class="sec-head">
@@ -290,7 +286,7 @@
               <li class="todo">Mapa 6</li>
               <li class="todo">Mapa 7</li>
             </ul>
-            <p class="tiny" data-edit="notes.maps">W puli jest 7 map: Mirage, Inferno, Ancient, Nuke, Dust2, Anubis i Train. Veto odbywa się przed każdym meczem.</p>
+            <p class="tiny" data-edit="notes.maps">W puli jest 8 map: Mirage, Inferno, Ancient, Nuke, Dust2, Anubis, Train i Cache. Veto odbywa się przed każdym meczem.</p>
           </div>
         </div>
 
@@ -306,7 +302,6 @@
     </div>
   </section>
 
-  <!-- ===== DISCORD ===== -->
   <section class="section" id="discord">
     <div class="wrap">
       <header class="sec-head">
@@ -317,7 +312,7 @@
       <ul class="discord-grid">
         <li class="dc-card">
           <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></span>
-          <div><b><span class="dc-hash">#</span>zapisy</b><p>Zgłoś drużynę i sprawdź wolne miejsca.</p></div>
+          <div><b><span class="dc-hash">#</span>zapisy</b><p>Kliknij „Zarejestruj drużynę” i wybierz skład.</p></div>
         </li>
         <li class="dc-card">
           <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>
@@ -352,7 +347,6 @@
     </div>
   </section>
 
-  <!-- ===== REGULAMIN W SKRÓCIE ===== -->
   <section class="section" id="regulamin">
     <div class="wrap">
       <header class="sec-head">
@@ -361,9 +355,9 @@
         <p class="sec-desc">Krótka lista rzeczy, o których warto pamiętać przed pierwszym gwizdkiem. Pełny regulamin jest na kanale #regulamin.</p>
       </header>
       <ol class="rules">
-        <li><span class="rule-num">01</span><p><b>Skład:</b> pięciu graczy i najwyżej jeden rezerwowy. Jeden gracz gra tylko w jednej drużynie.</p></li>
+        <li><span class="rule-num">01</span><p><b>Skład:</b> pięciu graczy i 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 meczów CS2. Jeden gracz gra tylko w jednej drużynie.</p></li>
         <li><span class="rule-num">02</span><p><b>Punktualność:</b> o 17:30 jesteś na kanale głosowym Turniej VC. Spóźnienie powyżej 10 minut może oznaczać walkower.</p></li>
-        <li><span class="rule-num">03</span><p><b>Veto map:</b> przed meczem kapitanowie banują mapy z puli 7 map. Ćwierćfinały gramy BO1, półfinały i finał BO3.</p></li>
+        <li><span class="rule-num">03</span><p><b>Veto map:</b> przed meczem kapitanowie banują mapy z puli. Ćwierćfinały gramy BO1, półfinały i finał BO3.</p></li>
         <li><span class="rule-num">04</span><p><b>Wynik:</b> kapitan zwycięskiej drużyny wrzuca zrzut ekranu z wynikiem na kanał #drabinka.</p></li>
         <li><span class="rule-num">05</span><p><b>Fair play:</b> zero cheatów, obrażania i spiny. Szacunek dla rywali obowiązuje od pierwszej rundy.</p></li>
       </ol>
@@ -371,24 +365,31 @@
     </div>
   </section>
 
-  <!-- ===== DRUŻYNY ===== -->
   <section class="section" id="druzyny">
     <div class="wrap">
       <header class="sec-head">
         <p class="eyebrow" data-edit="sections.teams.label">Lista startowa</p>
         <h2 class="sec-title" data-edit="sections.teams.title">Drużyny</h2>
         <p class="sec-desc" data-edit="sections.teams.desc">
-          W turnieju zagra 8 drużyn. Zgłoszenia z kanału #zapisy trafiają
-          na listę po kolei — kto pierwszy, ten lepszy.
+          W turnieju zagra 8 drużyn. Zgłoszenia przez bota na Discordzie trafiają
+          na listę po weryfikacji i zatwierdzeniu przez admina.
         </p>
       </header>
 
-      <div class="teams" id="teams"></div>
-      <p class="note" data-edit="notes.teams">Lista startowa ma 8 miejsc. Zgłoszenia przyjmujemy na kanale #zapisy.</p>
+      <div class="teams-bar">
+        <label class="teams-search" for="teams-search">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="teams-search" placeholder="Szukaj drużyny, tagu lub gracza…" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="teams-meta">
+          <span class="teams-count" id="teams-count">Zapisane drużyny: —</span>
+        </div>
+      </div>
+      <div class="teams-grid" id="teams" aria-live="polite"></div>
+      <p class="note" data-edit="notes.teams">Lista startowa ma 8 miejsc. Zgłoszenia: przycisk „Zarejestruj drużynę” na kanale #zapisy — wymagane min. 75 meczów FACEIT i akceptacja admina.</p>
     </div>
   </section>
 
-  <!-- ===== NAGRODY ===== -->
   <section class="section" id="nagrody">
     <div class="wrap">
       <header class="sec-head">
@@ -426,7 +427,41 @@
     </div>
   </section>
 
-  <!-- ===== HISTORIA ZWYCIĘZCÓW ===== -->
+  <section class="section" id="sponsorzy">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg>Sponsorzy i partnerzy</p>
+        <h2 class="sec-title">Wspierają PIG TOURNAMENT</h2>
+        <p class="sec-desc">
+          Turniej tworzymy społecznie. Szukamy firm i społeczności, które chcą pomóc
+          w organizacji, sprzęcie lub transmisji. Twoje logo może trafić na stronę,
+          stream i kanały Discord.
+        </p>
+      </header>
+      <div class="sponsors">
+        <article class="sponsor sponsor--main">
+          <span class="sponsor-tag">Sponsor główny</span>
+          <div class="sponsor-logo">Twoje logo tutaj</div>
+          <p>Główne wsparcie turnieju — miejsce na logo na stronie i podczas streamu.</p>
+        </article>
+        <article class="sponsor">
+          <span class="sponsor-tag">Partner</span>
+          <div class="sponsor-logo">Twoje logo tutaj</div>
+          <p>Wsparcie techniczne, sprzęt, serwery lub nagrody dla uczestników.</p>
+        </article>
+        <article class="sponsor">
+          <span class="sponsor-tag">Patronat medialny</span>
+          <div class="sponsor-logo">Twoje logo tutaj</div>
+          <p>Promocja turnieju w Twojej społeczności i relacja z rozgrywek.</p>
+        </article>
+      </div>
+      <div class="sponsors-cta">
+        <p><b>Chcesz zostać sponsorem lub partnerem?</b> Odezwij się na Discordzie — szczegóły współpracy ustalimy indywidualnie.</p>
+        <a class="btn btn-ghost" href="https://discord.gg/DtMWKqE5pa" target="_blank" rel="noopener">Napisz na Discordzie</a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="historia">
     <div class="wrap">
       <header class="sec-head">
@@ -441,7 +476,6 @@
     </div>
   </section>
 
-  <!-- ===== FAQ ===== -->
   <section class="section" id="faq">
     <div class="wrap">
       <header class="sec-head">
@@ -456,51 +490,41 @@
     </div>
   </section>
 
-  <!-- ===== ZAPISY ===== -->
   <section class="section" id="zapisy">
     <div class="wrap">
       <div class="signup">
         <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg><span data-edit="sections.signup.label">Zapisy</span></p>
         <h2 class="sec-title" data-edit="sections.signup.title">Zbierz skład i wejdź do gry</h2>
         <p class="lead" data-edit="signup.lead">
-          Zgłoszenia przyjmujemy na naszym Discordzie. Wypełnij formularz,
-          skopiuj gotową wiadomość i wklej ją na kanale #zapisy.
+          Zgłoszenia przyjmujemy przez bota na Discordzie. Wejdź na kanał #zapisy
+          i kliknij „Zarejestruj drużynę”. Bot poprowadzi cię przez wybór składu,
+          dane drużyny, linki Steam i weryfikację FACEIT.
         </p>
-        <form class="signup-form" id="signup-form" novalidate>
-          <div class="sf-grid">
-            <label class="sf-field">Nazwa drużyny
-              <input type="text" name="team" maxlength="24" required autocomplete="off" placeholder="np. Chrumkowe Squad">
-            </label>
-            <label class="sf-field">Tag (do 5 znaków)
-              <input type="text" name="tag" maxlength="5" required autocomplete="off" placeholder="PIG">
-            </label>
-            <label class="sf-field sf-field--wide">Kapitan — nick na Discordzie
-              <input type="text" name="captain" maxlength="32" required autocomplete="off" placeholder="np. pigmaster">
-            </label>
-            <label class="sf-field sf-field--wide">Skład — nicki pięciu graczy (oddziel przecinkami)
-              <textarea name="players" rows="2" required spellcheck="false" placeholder="gracz1, gracz2, gracz3, gracz4, gracz5"></textarea>
-            </label>
-            <label class="sf-field sf-field--wide">Rezerwowy (opcjonalnie)
-              <input type="text" name="sub" maxlength="32" autocomplete="off" placeholder="nick rezerwowego">
-            </label>
-          </div>
-          <label class="sf-check"><input type="checkbox" name="rules" required> <span>Znam regulamin i gram fair.</span></label>
-          <p class="sf-error" id="sf-error" role="alert" hidden></p>
-          <div class="sf-actions">
-            <button class="btn btn-primary" type="submit">Przygotuj zgłoszenie</button>
-          </div>
-          <div class="sf-result" id="sf-result" hidden>
-            <p class="sf-result-label">Gotowe! Skopiuj wiadomość i wklej ją na kanale <b>#zapisy</b>:</p>
-            <pre id="sf-preview" tabindex="0"></pre>
-            <div class="sf-result-actions">
-              <button type="button" class="btn btn-primary" id="sf-copy">Kopiuj zgłoszenie</button>
-              <button type="button" class="btn btn-ghost" id="sf-edit">Edytuj</button>
-            </div>
-          </div>
-        </form>
+        <ol class="signup-steps">
+          <li>
+            <span class="sg-num">01</span>
+            <div><b>Kliknij „Zarejestruj drużynę”</b><p>Wejdź na kanał <b>#zapisy</b> na Discordzie i kliknij przycisk. Osoba, która kliknie, zostaje kapitanem drużyny.</p></div>
+          </li>
+          <li>
+            <span class="sg-num">02</span>
+            <div><b>Wybierz skład z listy serwera</b><p>Kapitan wybiera 4 graczy (razem z nim jest 5) i opcjonalnie 1–2 rezerwowych.</p></div>
+          </li>
+          <li>
+            <span class="sg-num">03</span>
+            <div><b>Podaj nazwę, tag i linki Steam</b><p>Nazwa drużyny, tag (2–5 znaków) i linki do profili Steam każdego gracza. Bot sam znajdzie prawdziwe konta FACEIT.</p></div>
+          </li>
+          <li>
+            <span class="sg-num">04</span>
+            <div><b>Weryfikacja przez bota</b><p>Bot sprawdza nazwę, tag, unikalność graczy i kont oraz min. 75 rozegranych meczów CS2 na FACEIT dla każdego gracza.</p></div>
+          </li>
+          <li>
+            <span class="sg-num">05</span>
+            <div><b>Logo, akceptacja i kanały</b><p>Po weryfikacji bot poprosi o logo (DM). Admin zatwierdza drużynę — od razu pojawia się na stronie i na kanale #lista-drużyn, a drużyna dostaje własną rolę i kanały.</p></div>
+          </li>
+        </ol>
         <div class="signup-actions">
           <a class="btn btn-ghost" id="signup-link" href="https://discord.gg/DtMWKqE5pa" target="_blank" rel="noopener" data-edit="signup.label">Otwórz Discord</a>
-          <span class="tiny" data-edit="signup.note">Zgłoszenie wklejasz na kanale #zapisy. Nie masz serwera? Dołącz: discord.gg/DtMWKqE5pa</span>
+          <span class="tiny" data-edit="signup.note">Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie masz serwera? Dołącz: discord.gg/DtMWKqE5pa</span>
         </div>
         <p class="signup-note" data-edit="signup.foot">Gramy wesoło, ale fair. Szacunek dla rywali obowiązuje od pierwszej rundy.</p>
       </div>
@@ -509,17 +533,17 @@
 
 </main>
 
-<!-- ===== STOPKA ===== -->
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-top">
-      <p class="footer-brand" id="secret-brand">PIG<span>.</span></p>
+      <p class="footer-brand" id="secret-brand">PIG TOURNAMENT<span>.</span></p>
       <nav aria-label="Nawigacja w stopce">
         <a href="#harmonogram">Harmonogram</a>
         <a href="#format">Format</a>
         <a href="drabinka.html">Drabinka</a>
         <a href="#druzyny">Drużyny</a>
         <a href="#nagrody">Nagrody</a>
+        <a href="#sponsorzy">Sponsorzy</a>
         <a href="#historia">Historia</a>
         <a href="#faq">FAQ</a>
         <a href="#zapisy">Zapisy</a>
@@ -537,7 +561,6 @@
   </div>
 </footer>
 
-<!-- ===== UKRYTY PANEL EDYCJI (Ctrl + Shift + E) ===== -->
 <div class="admin-backdrop" id="admin-backdrop" hidden></div>
 <aside class="admin" id="admin" aria-label="Panel edycji treści" aria-hidden="true" hidden>
   <header class="admin-head">
@@ -588,6 +611,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="supabase-config.js"></script>
-<script src="script.js"></script>
+  <script src="script.js?v=20261228e"></script>
 </body>
 </html>
