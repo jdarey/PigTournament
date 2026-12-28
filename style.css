@@ -465,10 +465,18 @@ p { margin: 0; }
   transition: color .2s ease;
 }
 .sponsor-strip-link:hover { color: var(--text); }
+.sponsor-link { display: inline-flex; text-decoration: none; }
+.sponsor-logo--img { height: auto; padding: 0; border: 0; background: none; }
+.sponsor-logo--img img { display: block; width: auto; max-width: 180px; object-fit: contain; }
+.af-logo { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.af-logo-prev {
+  height: 44px; width: auto; max-width: 150px; object-fit: contain;
+  padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: #151517;
+}
 @media (max-width: 720px) {
   .sponsor-strip { flex-direction: column; align-items: flex-start; }
   .sponsor-strip-link { margin-left: 0; }
-  .sponsor-logo { height: 36px; padding: 0 16px; }
+  .sponsor-logo:not(.sponsor-logo--img) { height: 36px; padding: 0 16px; }
 }
 
 .hall {
