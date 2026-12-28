@@ -6,13 +6,13 @@
   <title>Drabinka — PIG TOURNAMENT</title>
   <meta name="description" content="Drabinka turnieju PIG TOURNAMENT — od ćwierćfinału do finału, z symulatorem zwycięzców.">
   <meta name="theme-color" content="#070709">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://vohszlffpwvnlvwmjglg.supabase.co; font-src https://fonts.gstatic.com; connect-src 'self' https://vohszlffpwvnlvwmjglg.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src https://fonts.gstatic.com; connect-src 'self' https://vohszlffpwvnlvwmjglg.supabase.co wss://vohszlffpwvnlvwmjglg.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" type="image/png" href="assets/logo.png?v=20261228n">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261228s">
+  <link rel="stylesheet" href="style.css?v=20261228t">
 </head>
 <body>
 
@@ -82,6 +82,7 @@
         <div class="bp-adminbar" id="bp-adminbar" hidden>
           <span class="bp-admin-status" id="bp-admin-status"><i></i>Gotowe</span>
           <div class="bp-admin-actions">
+            <a class="bp-chip-btn bp-chip-btn--accent" href="admin/losowanie/">Studio losowania ↗</a>
             <button type="button" class="bp-chip-btn" id="bp-edit-fill">Wstaw drużyny z listy</button>
             <button type="button" class="bp-chip-btn" id="bp-edit-shuffle">Losuj pary</button>
             <button type="button" class="bp-chip-btn" id="bp-edit-clear">Wyczyść</button>
@@ -177,6 +178,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="supabase-config.js"></script>
-  <script src="drabinka.js?v=20261228c"></script>
+  <script src="drabinka.js?v=20261228d"></script>
 </body>
 </html>

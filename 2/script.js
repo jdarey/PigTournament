@@ -1657,9 +1657,12 @@
   }
 
   function buildBracket(sec) {
-    sec.appendChild(groupHead("Drabinka", "Wpisz nazwy i wyniki albo otwórz edytor graficzny na stronie Drabinka."));
+    sec.appendChild(groupHead("Drabinka", "Wpisz nazwy i wyniki, otwórz edytor graficzny albo studio losowania na żywo."));
     var tools = el("div", "admin-tools");
-    var openVisual = el("a", "admin-tool admin-tool--primary", "Otwórz graficzną drabinkę (jak w symulatorze) →");
+    var openStudio = el("a", "admin-tool admin-tool--primary", "Studio losowania na żywo (/admin/losowanie) →");
+    openStudio.href = "admin/losowanie/";
+    tools.appendChild(openStudio);
+    var openVisual = el("a", "admin-tool", "Graficzna drabinka →");
     openVisual.href = "drabinka.html#edit";
     tools.appendChild(openVisual);
     tools.appendChild(toolButton("Uzupełnij z listy drużyn", function () {
