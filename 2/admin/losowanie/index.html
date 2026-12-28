@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="losowanie.css?v=20261228b">
+  <link rel="stylesheet" href="losowanie.css?v=20261228c">
 </head>
 <body>
 
@@ -57,6 +57,7 @@
     </div>
 
     <div class="studio-meta">
+      <span class="meta-badge meta-badge--demo" id="badge-demo" hidden>TRYB TESTOWY</span>
       <span class="meta-badge" id="badge-round">Ćwierćfinał</span>
       <span class="meta-badge meta-badge--alt" id="badge-mode">Pełne losowanie</span>
       <span class="meta-badge meta-badge--count" id="badge-count">0 drużyn</span>
@@ -82,6 +83,7 @@
       <header class="stage-head">
         <span class="stage-kicker" id="stage-kicker">Gotowe do losowania</span>
         <span class="stage-sub" id="stage-sub">Kliknij „Losuj kolejną parę” lub „Wylosuj całą drabinkę”</span>
+        <div class="stage-progress" aria-hidden="true"><span id="stage-bar"></span></div>
       </header>
 
       <div class="arena">
@@ -104,6 +106,7 @@
         </div>
       </div>
 
+      <div class="stage-matchup" id="stage-matchup" hidden></div>
       <div class="stage-banner" id="stage-banner" hidden></div>
     </section>
 
@@ -138,7 +141,8 @@
     </div>
 
     <div class="dock-actions">
-      <button type="button" class="btn btn-primary" id="btn-draw-pair">Losuj kolejną parę</button>
+      <button type="button" class="btn btn-demo" id="btn-demo" title="Podgląd działania studia na 8 przykładowych drużynach">Testowe drużyny</button>
+      <button type="button" class="btn btn-primary" id="btn-draw-pair" title="Skrót: Spacja">Losuj kolejną parę</button>
       <button type="button" class="btn btn-gold" id="btn-draw-all">Wylosuj całą drabinkę</button>
       <button type="button" class="btn btn-ghost" id="btn-reset">Resetuj losowanie</button>
       <button type="button" class="btn btn-save" id="btn-publish" disabled>Zapisz i wyślij na Discorda</button>
@@ -153,6 +157,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="../../supabase-config.js"></script>
-<script src="losowanie.js?v=20261228c"></script>
+<script src="losowanie.js?v=20261228d"></script>
 </body>
 </html>
