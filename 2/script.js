@@ -1608,7 +1608,7 @@
   }
 
   var revealEls = document.querySelectorAll(
-    ".sec-head, .info-panel, .facts, .steps, .timeline, .format-grid, .discord-grid, .rules, .teams, .prizes, .sponsors, .sponsors-cta, .hall, .faq, .signup, .bracket-teaser"
+    ".sec-head, .info-panel, .facts, .steps, .timeline, .format-grid, .discord-grid, .rules, .teams, .prizes, .hall, .faq, .signup, .bracket-teaser"
   );
   if (!reduceMotion && "IntersectionObserver" in window) {
     document.documentElement.classList.add("anim");
