@@ -834,7 +834,7 @@
     await spinSlot("a", candsA, pair.team1, 2800);
     if (cancelAnim) { isAnimating = false; syncControls(); return; }
 
-    await sleep(600);
+    await sleep(1100);
     if (cancelAnim) { isAnimating = false; syncControls(); return; }
 
     if (pair.team2) {
@@ -858,6 +858,7 @@
 
     revealedCount++;
     launchConfetti(revealedCount >= drawPlan.length ? 110 : 56);
+    await sleep(500);
     isAnimating = false;
     if (revealedCount >= drawPlan.length && stageKicker) {
       stageKicker.textContent = "Drabinka wylosowana!";
@@ -884,7 +885,7 @@
       renderPool(pair.team1.id);
       renderPairs();
       syncControls();
-      await sleep(950);
+      await sleep(1600);
     }
 
     isAnimating = false;
