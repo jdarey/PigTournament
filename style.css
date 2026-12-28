@@ -2621,3 +2621,14 @@ html.anim .teams.is-in .team:nth-child(8) { animation-delay: .49s; }
   .srv-card { flex-basis: 100%; }
   .srv-rules-title { font-size: 22px; }
 }
+
+.sponsor-link {
+  cursor: pointer;
+  border-radius: 8px;
+  transition: transform .18s ease, filter .18s ease, opacity .18s ease;
+}
+.sponsor-link:hover { transform: translateY(-1px); filter: brightness(1.12); }
+.sponsor-link:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-link { transition: none; }
+}

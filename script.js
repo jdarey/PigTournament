@@ -145,6 +145,14 @@
     if (/^[a-z0-9._~\/-]+(\?[^\s]*)?(#\S*)?$/i.test(url)) return url;
     return "";
   }
+  function sponsorHref(value) {
+    var raw = String(value == null ? "" : value).trim();
+    if (!raw) return "";
+    if (/^mailto:/i.test(raw)) return safeHref(raw);
+    if (/^https?:\/\//i.test(raw)) return safeHref(raw);
+    if (/^[a-z0-9-]+(\.[a-z0-9-]+)+([\/:?#][^\s]*)?$/i.test(raw)) return safeHref("https://" + raw);
+    return "";
+  }
 
   function isPlaceholderName(name) {
     return !name || /^(Drużyna|Zwycięzca|nazwa drużyny|Wolne miejsce)$/i.test(String(name).trim());
@@ -165,7 +173,7 @@
         return {
           name: String(s.name || "").slice(0, 80),
           logo: logo,
-          url: safeHref(s.url),
+          url: sponsorHref(s.url),
           size: size
         };
       });
@@ -741,7 +749,7 @@
       if (MAP_FILES[slug]) {
         var img = document.createElement("img");
         img.className = "map-ico";
-        img.src = "assets/maps/de_" + slug + ".png";
+        img.src = "assets/maps/de_" + slug + ".png?v=20261228n";
         img.alt = "";
         img.width = 22;
         img.height = 22;
@@ -789,6 +797,8 @@
       img.loading = "lazy";
       img.decoding = "async";
       img.referrerPolicy = "no-referrer";
+      if (/^https:\/\/[a-z0-9-]+\.supabase\.co\//i.test(team.logoUrl)) img.crossOrigin = "anonymous";
+      img.addEventListener("load", function () { enhanceLoadedImage(img, 66, false); }, { once: true });
       img.addEventListener("error", function () {
         if (img.parentNode === wrap) wrap.replaceChild(mono, img);
       }, { once: true });
@@ -864,6 +874,8 @@
       logo.loading = "lazy";
       logo.decoding = "async";
       logo.referrerPolicy = "no-referrer";
+      if (/^https:\/\/[a-z0-9-]+\.supabase\.co\//i.test(team.logoUrl)) logo.crossOrigin = "anonymous";
+      logo.addEventListener("load", function () { enhanceLoadedImage(logo, 40, true); }, { once: true });
       logo.addEventListener("error", function () {
         avatar.classList.remove("player-avatar--logo");
         avatar.textContent = initial;
@@ -1182,7 +1194,7 @@
   function trimLogoCanvas(img, maxW, maxH) {
     var w = img.naturalWidth || img.width || 1;
     var h = img.naturalHeight || img.height || 1;
-    var aScale = Math.min(1, 900 / w, 360 / h);
+    var aScale = Math.min(1, 1600 / Math.max(w, h));
     var aw = Math.max(1, Math.round(w * aScale));
     var ah = Math.max(1, Math.round(h * aScale));
     var c = document.createElement("canvas");
@@ -1226,9 +1238,152 @@
     return out;
   }
   function logoDataUrl(canvas) {
-    var out = canvas.toDataURL("image/webp", 0.9);
+    var out = canvas.toDataURL("image/webp", 0.92);
     if (out.indexOf("data:image/webp") !== 0) out = canvas.toDataURL("image/png");
     return out;
+  }
+
+  /* Powiększanie logo wysokiej jakości: filtr Lanczos 3 + wyostrzanie (unsharp mask) */
+  function lanczos3(x) {
+    if (x === 0) return 1;
+    if (x <= -3 || x >= 3) return 0;
+    var px = Math.PI * x;
+    return (Math.sin(px) / px) * (Math.sin(px / 3) / (px / 3));
+  }
+  function upscaleCanvas(srcCanvas, dw, dh) {
+    var sw = srcCanvas.width, sh = srcCanvas.height;
+    var sd = srcCanvas.getContext("2d").getImageData(0, 0, sw, sh).data;
+    var n = sw * sh;
+    var r0 = new Float32Array(n), g0 = new Float32Array(n), b0 = new Float32Array(n), a0 = new Float32Array(n);
+    for (var i = 0; i < n; i++) {
+      var al = sd[i * 4 + 3] / 255;
+      r0[i] = sd[i * 4] * al;
+      g0[i] = sd[i * 4 + 1] * al;
+      b0[i] = sd[i * 4 + 2] * al;
+      a0[i] = al;
+    }
+    var hR = new Float32Array(dw * sh), hG = new Float32Array(dw * sh), hB = new Float32Array(dw * sh), hA = new Float32Array(dw * sh);
+    var sx = sw / dw, kx = Math.max(1, sx), supX = 3 * kx;
+    for (var x = 0; x < dw; x++) {
+      var cx = (x + 0.5) * sx - 0.5;
+      var x0 = Math.max(0, Math.floor(cx - supX)), x1 = Math.min(sw - 1, Math.ceil(cx + supX));
+      var wxs = [], ixs = [], sumX = 0;
+      for (var xi = x0; xi <= x1; xi++) { var wx = lanczos3((xi - cx) / kx); wxs.push(wx); ixs.push(xi); sumX += wx; }
+      var invX = 1 / (sumX || 1);
+      for (var y = 0; y < sh; y++) {
+        var rr = 0, gg = 0, bb = 0, aa = 0, off = y * sw;
+        for (var k = 0; k < wxs.length; k++) {
+          var p = off + ixs[k], wgt = wxs[k];
+          rr += r0[p] * wgt; gg += g0[p] * wgt; bb += b0[p] * wgt; aa += a0[p] * wgt;
+        }
+        var o = y * dw + x;
+        hR[o] = rr * invX; hG[o] = gg * invX; hB[o] = bb * invX; hA[o] = aa * invX;
+      }
+    }
+    var sy = sh / dh, ky = Math.max(1, sy), supY = 3 * ky;
+    var oR = new Float32Array(dw * dh), oG = new Float32Array(dw * dh), oB = new Float32Array(dw * dh), oA = new Float32Array(dw * dh);
+    for (var oy = 0; oy < dh; oy++) {
+      var cy = (oy + 0.5) * sy - 0.5;
+      var y0 = Math.max(0, Math.floor(cy - supY)), y1 = Math.min(sh - 1, Math.ceil(cy + supY));
+      var wys = [], iys = [], sumY = 0;
+      for (var yi = y0; yi <= y1; yi++) { var wy = lanczos3((yi - cy) / ky); wys.push(wy); iys.push(yi); sumY += wy; }
+      var invY = 1 / (sumY || 1);
+      for (var ox = 0; ox < dw; ox++) {
+        var r2 = 0, g2 = 0, b2 = 0, a2 = 0;
+        for (var k2 = 0; k2 < wys.length; k2++) {
+          var p2 = iys[k2] * dw + ox, w2 = wys[k2];
+          r2 += hR[p2] * w2; g2 += hG[p2] * w2; b2 += hB[p2] * w2; a2 += hA[p2] * w2;
+        }
+        var o2 = oy * dw + ox, av = a2 * invY;
+        oA[o2] = av;
+        if (av > 0.002) {
+          oR[o2] = Math.max(0, Math.min(255, r2 * invY / av));
+          oG[o2] = Math.max(0, Math.min(255, g2 * invY / av));
+          oB[o2] = Math.max(0, Math.min(255, b2 * invY / av));
+        }
+      }
+    }
+    var m = dw * dh;
+    var pR = new Float32Array(m), pG = new Float32Array(m), pB = new Float32Array(m);
+    for (var q0 = 0; q0 < m; q0++) {
+      var aVal = oA[q0];
+      pR[q0] = oR[q0] * aVal;
+      pG[q0] = oG[q0] * aVal;
+      pB[q0] = oB[q0] * aVal;
+    }
+    var tR = new Float32Array(m), tG = new Float32Array(m), tB = new Float32Array(m), tA = new Float32Array(m);
+    var sR = new Float32Array(m), sG = new Float32Array(m), sB = new Float32Array(m), sA = new Float32Array(m);
+    for (var y3 = 0; y3 < dh; y3++) {
+      for (var x3 = 0; x3 < dw; x3++) {
+        var q = y3 * dw + x3;
+        var xl = x3 > 0 ? q - 1 : q, xr = x3 < dw - 1 ? q + 1 : q;
+        tR[q] = pR[xl] + 2 * pR[q] + pR[xr];
+        tG[q] = pG[xl] + 2 * pG[q] + pG[xr];
+        tB[q] = pB[xl] + 2 * pB[q] + pB[xr];
+        tA[q] = oA[xl] + 2 * oA[q] + oA[xr];
+      }
+    }
+    for (var y4 = 0; y4 < dh; y4++) {
+      for (var x4 = 0; x4 < dw; x4++) {
+        var q4 = y4 * dw + x4;
+        var yu = y4 > 0 ? q4 - dw : q4, yd = y4 < dh - 1 ? q4 + dw : q4;
+        sR[q4] = tR[yu] + 2 * tR[q4] + tR[yd];
+        sG[q4] = tG[yu] + 2 * tG[q4] + tG[yd];
+        sB[q4] = tB[yu] + 2 * tB[q4] + tB[yd];
+        sA[q4] = tA[yu] + 2 * tA[q4] + tA[yd];
+      }
+    }
+    var out = document.createElement("canvas");
+    out.width = dw;
+    out.height = dh;
+    var ctx = out.getContext("2d");
+    var imgData = ctx.createImageData(dw, dh);
+    var od = imgData.data;
+    var sharp = 0.65, sharpA = 0.45;
+    for (var q5 = 0; q5 < m; q5++) {
+      var wSum = sA[q5];
+      var avgR = wSum > 0.002 ? sR[q5] / wSum : oR[q5];
+      var avgG = wSum > 0.002 ? sG[q5] / wSum : oG[q5];
+      var avgB = wSum > 0.002 ? sB[q5] / wSum : oB[q5];
+      var avgA = wSum * 0.0625;
+      od[q5 * 4] = Math.max(0, Math.min(255, Math.round(oR[q5] + sharp * (oR[q5] - avgR))));
+      od[q5 * 4 + 1] = Math.max(0, Math.min(255, Math.round(oG[q5] + sharp * (oG[q5] - avgG))));
+      od[q5 * 4 + 2] = Math.max(0, Math.min(255, Math.round(oB[q5] + sharp * (oB[q5] - avgB))));
+      od[q5 * 4 + 3] = Math.max(0, Math.min(255, Math.round((oA[q5] + sharpA * (oA[q5] - avgA)) * 255)));
+    }
+    ctx.putImageData(imgData, 0, 0);
+    return out;
+  }
+  var enhanceCache = {};
+  function enhanceLoadedImage(img, targetCssW, isCover) {
+    if (!img || img.getAttribute("data-enh") === "1") return;
+    img.setAttribute("data-enh", "1");
+    var nw = img.naturalWidth || 0, nh = img.naturalHeight || 0;
+    if (!nw || !nh) return;
+    var rect = img.getBoundingClientRect();
+    var cssW = targetCssW || rect.width || 0;
+    if (!cssW) return;
+    var dpr = Math.min(3, window.devicePixelRatio || 1);
+    var needW = Math.round(cssW * dpr);
+    var refDim = isCover ? Math.min(nw, nh) : Math.max(nw, nh);
+    if (refDim >= needW * 0.98) return;
+    var f = Math.min(8, needW / refDim);
+    var dw = Math.min(2000, Math.round(nw * f));
+    var dh = Math.min(2000, Math.max(1, Math.round(nh * f)));
+    if (dw * dh > 4000000) return;
+    var ck = (img.currentSrc || img.src) + "|" + dw + "x" + dh;
+    if (enhanceCache[ck]) { img.src = enhanceCache[ck]; return; }
+    try {
+      var c = document.createElement("canvas");
+      c.width = nw;
+      c.height = nh;
+      c.getContext("2d").drawImage(img, 0, 0);
+      var up = upscaleCanvas(c, dw, dh);
+      var url = up.toDataURL("image/webp", 0.93);
+      if (url.indexOf("data:image/webp") !== 0) url = up.toDataURL("image/png");
+      enhanceCache[ck] = url;
+      img.src = url;
+    } catch (e) { /* obraz z innej domeny bez CORS — zostaje oryginał */ }
   }
 
   function renderSponsors() {
@@ -1237,7 +1392,14 @@
     box.innerHTML = "";
     var list = Array.isArray(data.sponsors) ? data.sponsors : [];
     if (!list.length) {
-      box.appendChild(el("span", "sponsor-logo", "Twoje logo"));
+      var emptyA = document.createElement("a");
+      emptyA.className = "sponsor-link";
+      emptyA.href = safeHref(data.signup && data.signup.url) || "https://discord.gg/fKummHSbfQ";
+      emptyA.target = "_blank";
+      emptyA.rel = "noopener noreferrer";
+      emptyA.title = "Zostań sponsorem na Discordzie";
+      emptyA.appendChild(el("span", "sponsor-logo", "Twoje logo"));
+      box.appendChild(emptyA);
       return;
     }
     list.forEach(function (item) {
@@ -1248,17 +1410,32 @@
       if (/^(data:image\/|https?:\/\/)/i.test(logo)) {
         node = el("span", "sponsor-logo sponsor-logo--img");
         var img = document.createElement("img");
-        img.src = logo;
         img.alt = name || "Logo sponsora";
         img.style.height = size + "px";
-        img.loading = "lazy";
         img.decoding = "async";
+        if (/^https:\/\/[a-z0-9-]+\.supabase\.co\//i.test(logo)) img.crossOrigin = "anonymous";
         img.addEventListener("load", function () {
           if (img.getAttribute("data-trim") === "1") return;
           img.setAttribute("data-trim", "1");
           try {
-            var trimmed = sponsorTrimCache[logo] || logoDataUrl(trimLogoCanvas(img, 1000, 400));
-            sponsorTrimCache[logo] = trimmed;
+            var dpr = Math.min(3, window.devicePixelRatio || 1);
+            var canvas = trimLogoCanvas(img, 1400, 560);
+            var sizeH = parseFloat(img.style.height) || 40;
+            var shownW = Math.min(520, sizeH * (canvas.width / Math.max(1, canvas.height)));
+            var needW = Math.round(shownW * dpr);
+            var nw = canvas.width;
+            if (nw > 0 && needW > nw * 1.02) {
+              var f = Math.min(8, needW / nw);
+              var dw = Math.min(1800, Math.round(nw * f));
+              var dh = Math.min(1800, Math.max(1, Math.round(canvas.height * f)));
+              if (dw * dh <= 3000000) canvas = upscaleCanvas(canvas, dw, dh);
+            }
+            var ck = logo + "|" + canvas.width + "x" + canvas.height;
+            var trimmed = sponsorTrimCache[ck];
+            if (!trimmed) {
+              trimmed = logoDataUrl(canvas);
+              sponsorTrimCache[ck] = trimmed;
+            }
             if (trimmed && trimmed !== img.src) img.src = trimmed;
           } catch (e) { /* bez przycinania */ }
         });
@@ -1267,17 +1444,20 @@
           fb.style.height = Math.max(36, size) + "px";
           if (node.parentNode) node.parentNode.replaceChild(fb, node);
         });
+        img.src = logo;
         node.appendChild(img);
       } else {
         node = el("span", "sponsor-logo", name || "Logo");
       }
-      var href = safeHref(item.url);
-      if (href && /^https?:\/\//i.test(href)) {
+      var href = sponsorHref(item.url);
+      if (href) {
         var a = document.createElement("a");
         a.className = "sponsor-link";
         a.href = href;
         a.target = "_blank";
-        a.rel = "noopener";
+        a.rel = "noopener noreferrer";
+        a.title = (name ? name + " — " : "") + href.replace(/^mailto:/i, "");
+        a.setAttribute("aria-label", name ? "Sponsor: " + name : "Otwórz stronę sponsora");
         a.appendChild(node);
         box.appendChild(a);
       } else {
@@ -1318,13 +1498,14 @@
     return node;
   }
 
-  function field(labelText, key, type) {
+  function field(labelText, key, type, placeholder) {
     var wrap = el("label", "af");
     var span = el("span", "af-label", labelText);
     wrap.appendChild(span);
     var input = type === "area" ? el("textarea") : el("input");
     if (type !== "area") input.type = type === "date" ? "date" : type === "time" ? "time" : type === "url" ? "url" : type === "number" ? "number" : type === "datetime" ? "datetime-local" : "text";
     if (type === "number") { input.min = "16"; input.max = "280"; input.step = "2"; }
+    if (placeholder) input.placeholder = placeholder;
     input.setAttribute("data-key", key);
     var value = getPath(data, key);
     if (type === "date") input.value = /^\d{4}-\d{2}-\d{2}$/.test(value || "") ? value : "";
@@ -1540,7 +1721,20 @@
       img.onerror = function () { done("Nie udało się odczytać obrazu"); };
       img.onload = function () {
         try {
-          done(null, logoDataUrl(trimLogoCanvas(img, 1000, 400)));
+          var canvas = trimLogoCanvas(img, 1400, 560);
+          var out = logoDataUrl(canvas);
+          if (canvas.width < 900 && canvas.height < 360) {
+            var sf = Math.min(4, 960 / canvas.width, 380 / canvas.height);
+            if (sf > 1.05) {
+              var sw = Math.max(1, Math.round(canvas.width * sf));
+              var sh = Math.max(1, Math.round(canvas.height * sf));
+              if (sw * sh <= 1200000) {
+                var upUrl = logoDataUrl(upscaleCanvas(canvas, sw, sh));
+                if (upUrl && upUrl.length <= 350000) out = upUrl;
+              }
+            }
+          }
+          done(null, out);
         } catch (e) {
           done("Nie udało się przetworzyć obrazu");
         }
@@ -1551,12 +1745,12 @@
   }
 
   function buildSponsors(sec) {
-    sec.appendChild(groupHead("Sponsorzy", "Loga na dole strony. Dodaj lub usuń sponsora, wgraj logo i ustaw jego wysokość w pikselach."));
+    sec.appendChild(groupHead("Sponsorzy", "Loga na dole strony. Dodaj lub usuń sponsora, wgraj logo, ustaw wysokość i podaj link, który otworzy się po kliknięciu w logo."));
     sec.appendChild(repeatList("sponsors", function (box, i) {
       var g = el("div", "af-grid");
       g.appendChild(field("Nazwa", "sponsors." + i + ".name", "text"));
       g.appendChild(field("Wysokość logo (px, 16–280)", "sponsors." + i + ".size", "number"));
-      g.appendChild(wide(field("Link (opcjonalnie)", "sponsors." + i + ".url", "url")));
+      g.appendChild(wide(field("Link po kliknięciu w logo (opcjonalnie)", "sponsors." + i + ".url", "url", "https://twojastrona.pl")));
       box.appendChild(g);
 
       var item = data.sponsors[i] || {};
