@@ -185,10 +185,17 @@
   }
 
   function initAuth() {
-    if (!auth) { showAuthGate(); return; }
-    if (authMsg) authMsg.textContent = "Sprawdzanie uprawnień administratora…";
+    if (!auth) {
+      if (authMsg) authMsg.hidden = true;
+      showAuthGate();
+      return;
+    }
+    if (authMsg) {
+      authMsg.textContent = "Sprawdzanie uprawnień administratora…";
+      authMsg.hidden = false;
+    }
     verifyAdminSession().then(function (res) {
-      if (authMsg) authMsg.textContent = "Zaloguj się kontem administratora, aby otworzyć studio losowania drabinki na żywo.";
+      if (authMsg) authMsg.hidden = true;
       if (res.ok) unlockStudio();
       else showAuthGate(res.error);
     });
@@ -210,14 +217,16 @@
         return res.json().then(function (json) {
           if (!res.ok) {
             var msg = (json && (json.error_description || json.msg || json.message)) || "Nie udało się zalogować.";
-            if (/invalid login credentials/i.test(msg)) msg = "Nieprawidłowy login lub hasło.";
+            if (/invalid login credentials/i.test(msg)) msg = "Zły e-mail lub hasło.";
+            else if (/email not confirmed/i.test(msg)) msg = "Najpierw potwierdź e-mail w Supabase.";
+            else if (res.status === 429) msg = "Za dużo prób logowania. Poczekaj chwilę.";
             throw new Error(msg);
           }
           storeSession(json);
           return verifyAdminSession();
         });
       }).then(function (check) {
-        if (loginSubmit) { loginSubmit.disabled = false; loginSubmit.textContent = "Zaloguj i wejdź"; }
+        if (loginSubmit) { loginSubmit.disabled = false; loginSubmit.textContent = "Zaloguj"; }
         if (loginPass) loginPass.value = "";
         if (!check.ok) {
           writeAuth(null);
@@ -226,8 +235,8 @@
         }
         unlockStudio();
       }).catch(function (err) {
-        if (loginSubmit) { loginSubmit.disabled = false; loginSubmit.textContent = "Zaloguj i wejdź"; }
-        showAuthGate((err && err.message) || "Błąd logowania.");
+        if (loginSubmit) { loginSubmit.disabled = false; loginSubmit.textContent = "Zaloguj"; }
+        showAuthGate((err && err.message) || "Nie udało się zalogować.");
       });
     });
   }

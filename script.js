@@ -516,6 +516,8 @@
           if (ok) { cloudDirty = true; saveCloud(); return; }
           syncLock();
           setCloudStatus("Sesja wygasła — zaloguj się ponownie");
+          toast("Sesja wygasła — zaloguj się ponownie");
+          openLoginModal();
         });
         return;
       }
@@ -1483,11 +1485,16 @@
   var adminBody = document.getElementById("admin-body");
   var tabsNav = document.getElementById("admin-tabs");
   var statusEl = document.getElementById("admin-status");
+  var loginModal = document.getElementById("al-modal");
+  var loginBackdrop = document.getElementById("al-backdrop");
   var loginForm = document.getElementById("admin-login");
   var loginEmail = document.getElementById("al-email");
   var loginPass = document.getElementById("al-pass");
   var loginError = document.getElementById("al-error");
   var loginBtn = document.getElementById("al-submit");
+  var loginClose = document.getElementById("al-close");
+  var loginCancel = document.getElementById("al-cancel");
+  var openAdminBtn = document.getElementById("open-admin-btn");
   var lastFocus = null;
   var activeTab = "start";
 
@@ -1953,6 +1960,10 @@
     if (close2) close2.addEventListener("click", closeAdmin);
     backdrop.addEventListener("click", closeAdmin);
 
+    if (loginClose) loginClose.addEventListener("click", closeLoginModal);
+    if (loginCancel) loginCancel.addEventListener("click", closeLoginModal);
+    if (loginBackdrop) loginBackdrop.addEventListener("click", closeLoginModal);
+
     if (loginForm) {
       loginForm.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -1964,8 +1975,8 @@
         signIn(email, pass).then(function () {
           if (loginBtn) { loginBtn.disabled = false; loginBtn.textContent = "Zaloguj"; }
           if (loginPass) loginPass.value = "";
-          syncLock();
-          buildPanel();
+          closeLoginModal(true);
+          openAdmin();
           setStatus("Zalogowano", false);
           toast("Zalogowano");
         }).catch(function (err) {
@@ -1980,9 +1991,9 @@
       logoutBtn.addEventListener("click", function () {
         signOut();
         syncLock();
+        closeAdmin();
         setStatus("Wylogowany", false);
         toast("Wylogowano");
-        if (loginEmail) loginEmail.focus();
       });
     }
 
@@ -2053,16 +2064,22 @@
     });
 
     document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (loginModal && !loginModal.hidden) { closeLoginModal(); return; }
+        if (!admin.hidden) { closeAdmin(); return; }
+      }
       if (e.ctrlKey && e.shiftKey && (e.key === "E" || e.key === "e")) {
         e.preventDefault();
-        if (admin.hidden) openAdmin(); else closeAdmin();
+        if (!auth && loginModal && !loginModal.hidden) closeLoginModal();
+        else if (admin.hidden) openAdmin();
+        else closeAdmin();
       }
-      if (e.key === "Escape" && !admin.hidden) closeAdmin();
     });
 
-    if (location.hash === "#edit" || location.hash === "#panel") {
-      activeTab = "start";
-      openAdmin();
+    if (openAdminBtn) {
+      openAdminBtn.addEventListener("click", function () {
+        if (admin.hidden) openAdmin(); else closeAdmin();
+      });
     }
 
     var clicks = 0, clickTimer;
@@ -2081,7 +2098,7 @@
     if (!admin) return;
     var locked = !auth;
     admin.classList.toggle("is-locked", locked);
-    if (loginForm) loginForm.hidden = !locked;
+    if (locked && !admin.hidden) closeAdmin();
     if (!locked) hideLoginError();
   }
 
@@ -2097,11 +2114,28 @@
     loginError.textContent = "";
   }
 
+  function openLoginModal() {
+    if (!loginModal || !loginBackdrop) return;
+    lastFocus = document.activeElement;
+    hideLoginError();
+    loginModal.hidden = false;
+    loginBackdrop.hidden = false;
+    if (loginEmail) setTimeout(function () { loginEmail.focus(); }, 30);
+  }
+
+  function closeLoginModal(keepFocus) {
+    if (loginModal) loginModal.hidden = true;
+    if (loginBackdrop) loginBackdrop.hidden = true;
+    if (!keepFocus && lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
   function openAdmin() {
-    if (!admin || !admin.hidden) return;
+    if (!admin) return;
+    if (!auth) { openLoginModal(); return; }
+    if (!admin.hidden) return;
     lastFocus = document.activeElement;
     syncLock();
-    if (auth) buildPanel();
+    buildPanel();
     admin.hidden = false;
     backdrop.hidden = false;
     requestAnimationFrame(function () {
@@ -2110,8 +2144,8 @@
     });
     admin.setAttribute("aria-hidden", "false");
     document.body.classList.add("no-scroll");
-    setStatus(auth ? "Zalogowano" : "Wymagane logowanie", false);
-    var first = auth ? admin.querySelector("[data-key]") : loginEmail;
+    setStatus("Zalogowano", false);
+    var first = admin.querySelector("[data-key]");
     if (first) setTimeout(function () { first.focus(); }, 260);
   }
 
@@ -2524,5 +2558,23 @@
     fetchCloudTeams();
     if (!realtimeWs) connectTeamsRealtime();
   });
-  ensureSession().then(syncLock, syncLock);
+  window.addEventListener("storage", function (e) {
+    if (e.key !== AUTH_KEY) return;
+    auth = readAuth();
+    syncLock();
+    if (auth && loginModal && !loginModal.hidden) {
+      closeLoginModal(true);
+      openAdmin();
+    }
+  });
+  ensureSession().then(function () {
+    syncLock();
+    if (location.hash === "#edit" || location.hash === "#panel") {
+      activeTab = "start";
+      openAdmin();
+    }
+  }, function () {
+    syncLock();
+    if (location.hash === "#edit" || location.hash === "#panel") openLoginModal();
+  });
 })();

@@ -439,9 +439,10 @@
       if (code === "auth") {
         refreshSession().then(function (ok) {
           if (ok) { cloudDirty = true; saveCloudBracket(); return; }
-          syncAdminUI();
+          setEditMode(false);
           setAdminStatus("Sesja wygasła — zaloguj się ponownie", false);
           toast("Sesja wygasła — zaloguj się ponownie");
+          openLoginModal();
         });
         return;
       }
@@ -1558,10 +1559,16 @@
   fetchLiveBracketData();
   connectBracketRealtime();
 
-  if (location.hash === "#edit" || location.hash === "#panel") {
-    if (auth) setEditMode(true);
-    else openLoginModal();
-  }
+  ensureSession().then(function () {
+    syncAdminUI();
+    if (location.hash === "#edit" || location.hash === "#panel") {
+      if (auth) setEditMode(true);
+      else openLoginModal();
+    }
+  }, function () {
+    syncAdminUI();
+    if (location.hash === "#edit" || location.hash === "#panel") openLoginModal();
+  });
 
   (function loadCloud() {
     if (!cloudReady) return;
