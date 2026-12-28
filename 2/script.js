@@ -1657,8 +1657,11 @@
   }
 
   function buildBracket(sec) {
-    sec.appendChild(groupHead("Drabinka", "Wpisz nazwy i wyniki. Listę możesz uzupełnić automatycznie z drużyn."));
+    sec.appendChild(groupHead("Drabinka", "Wpisz nazwy i wyniki albo otwórz edytor graficzny na stronie Drabinka."));
     var tools = el("div", "admin-tools");
+    var openVisual = el("a", "admin-tool admin-tool--primary", "Otwórz graficzną drabinkę (jak w symulatorze) →");
+    openVisual.href = "drabinka.html#edit";
+    tools.appendChild(openVisual);
     tools.appendChild(toolButton("Uzupełnij z listy drużyn", function () {
       var names = displayTeams()
         .map(function (t) { return t.name; })
