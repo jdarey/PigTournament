@@ -29,13 +29,13 @@
     facts: { date: "16 stycznia 2027", start: "18:00", format: "5 vs 5", places: "8 drużyn" },
     info: [
       { title: "Counter-Strike 2", text: "Mecze 5 na 5 na serwerach turniejowych. Gramy online, w jednym dniu — bez dojazdów i spiny." },
-      { title: "Drużyny", text: "8 drużyn po 5 graczy + 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2." },
+      { title: "Drużyny", text: "8 drużyn po 5 graczy i opcjonalnie 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2." },
       { title: "Wstęp wolny", text: "Udział jest darmowy. Liczy się dobra gra, kultura i chęć do zabawy." },
       { title: "Stream i Discord", text: "Zgłoszenia i komunikacja są na Discordzie, a finał komentujemy na żywo na Twitchu i YouTube." }
     ],
     schedule: [
-      { time: "17:30", title: "Odprawa kapitanów", text: "Wpadnij na kanał głosowy Turniej VC. Potwierdzamy składy i losujemy pary ćwierćfinałów.", tag: "Przed grą" },
-      { time: "18:00", title: "Ćwierćfinały", text: "Cztery mecze do jednej wygranej mapy (BO1). Godzinę meczu ustalacie na kanale #umawianie-terminów.", tag: "BO1" },
+      { time: "17:30", title: "Odprawa kapitanów", text: "Wpadnij na kanał głosowy Turniej VC. Potwierdzamy składy i sprawdzamy pary ćwierćfinałów — ustawiamy je według średniego ELO.", tag: "Przed grą" },
+      { time: "18:00", title: "Ćwierćfinały", text: "Cztery mecze do jednej wygranej mapy (BO1). Dokładną godzinę swojego meczu ustalacie na kanale #umawianie-terminów.", tag: "BO1" },
       { time: "19:30", title: "Półfinały", text: "Zwycięzcy ćwierćfinałów grają do dwóch wygranych map (BO3).", tag: "BO3" },
       { time: "21:00", title: "Finał", text: "Mecz o tytuł i miejsce w historii. Finał komentujemy na żywo na streamie.", tag: "Finał" }
     ],
@@ -82,7 +82,7 @@
       { q: "Jak przekazać wynik meczu?", a: "Kapitan zwycięskiej drużyny wrzuca zrzut ekranu z wynikiem na kanał #drabinka. Termin meczu ustalacie na #umawianie-terminów." }
     ],
     signup: {
-      url: "https://discord.gg/DtMWKqE5pa", label: "Otwórz Discord", note: "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie masz serwera? Dołącz: discord.gg/DtMWKqE5pa",
+      url: "https://discord.gg/DtMWKqE5pa", label: "Otwórz Discord", note: "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie ma cię jeszcze na serwerze? Dołącz: discord.gg/DtMWKqE5pa",
       lead: "Zgłoszenia przyjmujemy przez bota na Discordzie. Wejdź na kanał #zapisy i kliknij „Zarejestruj drużynę”. Bot poprowadzi cię przez wybór składu, dane drużyny, linki Steam i weryfikację FACEIT.",
       foot: "Gramy wesoło, ale fair. Szacunek dla rywali obowiązuje od pierwszej rundy."
     },
@@ -215,6 +215,19 @@
       swap(merged.info[1], "text",
         "8 drużyn po 5 graczy. Możesz zgłosić jednego rezerwowego, jeśli nagła sprawa wyłączy kogoś ze składu.",
         "8 drużyn po 5 graczy + 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2.");
+      swap(merged.info[1], "text",
+        "8 drużyn po 5 graczy + 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2.",
+        "8 drużyn po 5 graczy i opcjonalnie 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2.");
+    }
+    if (Array.isArray(merged.schedule) && merged.schedule[0]) {
+      swap(merged.schedule[0], "text",
+        "Wpadnij na kanał głosowy Turniej VC. Potwierdzamy składy i losujemy pary ćwierćfinałów.",
+        "Wpadnij na kanał głosowy Turniej VC. Potwierdzamy składy i sprawdzamy pary ćwierćfinałów — ustawiamy je według średniego ELO.");
+    }
+    if (Array.isArray(merged.schedule) && merged.schedule[1]) {
+      swap(merged.schedule[1], "text",
+        "Cztery mecze do jednej wygranej mapy (BO1). Godzinę meczu ustalacie na kanale #umawianie-terminów.",
+        "Cztery mecze do jednej wygranej mapy (BO1). Dokładną godzinę swojego meczu ustalacie na kanale #umawianie-terminów.");
     }
     if (merged.signup) {
       swap(merged.signup, "lead",
@@ -223,6 +236,9 @@
       swap(merged.signup, "note",
         "Zgłoszenie wklejasz na kanale #zapisy. Nie masz serwera? Dołącz: discord.gg/DtMWKqE5pa",
         "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie masz serwera? Dołącz: discord.gg/DtMWKqE5pa");
+      swap(merged.signup, "note",
+        "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie masz serwera? Dołącz: discord.gg/DtMWKqE5pa",
+        "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie ma cię jeszcze na serwerze? Dołącz: discord.gg/DtMWKqE5pa");
     }
     if (Array.isArray(merged.faq)) {
       merged.faq.forEach(function (item) {
