@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="losowanie.css?v=20261228a">
+  <link rel="stylesheet" href="losowanie.css?v=20261228b">
 </head>
 <body>
 
@@ -20,15 +20,15 @@
 
 <section class="auth-gate" id="auth-gate" aria-label="Logowanie administratora">
   <div class="auth-card">
-    <div class="auth-brand">
-      <img src="../../assets/logo.png?v=20261228n" alt="" width="48" height="48">
+    <div class="auth-head">
       <div>
-        <p class="auth-kicker">Chroniona strefa organizatora</p>
-        <h1>PIG TOURNAMENT<span>.</span></h1>
+        <p class="auth-kicker">Panel edycji</p>
+        <h1 class="auth-title">Logowanie do losowania</h1>
       </div>
+      <a class="auth-close" href="../../index.html" aria-label="Wróć na stronę główną">✕</a>
     </div>
-    <p class="auth-desc" id="auth-status-msg">Zaloguj się kontem administratora, aby otworzyć studio losowania drabinki na żywo.</p>
     <form class="auth-form" id="auth-form" novalidate>
+      <p class="auth-desc" id="auth-status-msg" hidden></p>
       <label class="field">
         <span>E-mail lub login</span>
         <input type="text" id="login-email" autocomplete="username" placeholder="admin">
@@ -39,8 +39,8 @@
       </label>
       <p class="auth-error" id="auth-error" role="alert" hidden></p>
       <div class="auth-actions">
-        <a class="btn btn-ghost" href="../../index.html">← Strona główna</a>
-        <button class="btn btn-primary" id="login-submit" type="submit">Zaloguj i wejdź</button>
+        <a class="btn auth-btn-cancel" href="../../index.html">Anuluj</a>
+        <button class="btn auth-btn-submit" id="login-submit" type="submit">Zaloguj</button>
       </div>
     </form>
   </div>
@@ -153,6 +153,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="../../supabase-config.js"></script>
-<script src="losowanie.js?v=20261228a"></script>
+<script src="losowanie.js?v=20261228b"></script>
 </body>
 </html>
