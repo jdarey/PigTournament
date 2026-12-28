@@ -67,6 +67,7 @@
   var btnPublish = document.getElementById("btn-publish");
   var btnObs = document.getElementById("btn-obs");
   var btnObsExit = document.getElementById("btn-obs-exit");
+  var btnFullscreen = document.getElementById("btn-fullscreen");
   var btnLogout = document.getElementById("btn-logout");
 
   /* Toast */
@@ -786,8 +787,8 @@
       function tick(now) {
         if (cancelAnim) { resolve(); return; }
         var t = Math.min(1, (now - start) / durationMs);
-        // Zwalniający odstęp: 50 ms na starcie -> 330 ms pod koniec
-        var interval = 50 + Math.pow(t, 2.2) * 280;
+        // Zwalniający odstęp: 55 ms na starcie -> 430 ms pod koniec
+        var interval = 55 + Math.pow(t, 2.2) * 380;
         if (now - lastStep >= interval) {
           lastStep = now;
           idx = (idx + 1) % candidates.length;
@@ -830,15 +831,15 @@
     setSlotCard("b", null, "", false);
 
     var candsA = remainingCandidates();
-    await spinSlot("a", candsA, pair.team1, 2200);
+    await spinSlot("a", candsA, pair.team1, 2800);
     if (cancelAnim) { isAnimating = false; syncControls(); return; }
 
-    await sleep(450);
+    await sleep(600);
     if (cancelAnim) { isAnimating = false; syncControls(); return; }
 
     if (pair.team2) {
       var candsB = remainingCandidates().filter(function (t) { return t.id !== pair.team1.id; });
-      await spinSlot("b", candsB.length ? candsB : candsA, pair.team2, 2400);
+      await spinSlot("b", candsB.length ? candsB : candsA, pair.team2, 3100);
       if (cancelAnim) { isAnimating = false; syncControls(); return; }
       var matchTitle = (pair.team1.tag ? "[" + pair.team1.tag + "] " : "") + pair.team1.name + "  VS  " + (pair.team2.tag ? "[" + pair.team2.tag + "] " : "") + pair.team2.name;
       if (stageSub) stageSub.textContent = "Mecz #" + matchNo + " · Best of 3";
@@ -856,7 +857,7 @@
     }
 
     revealedCount++;
-    launchConfetti(40);
+    launchConfetti(revealedCount >= drawPlan.length ? 110 : 56);
     isAnimating = false;
     if (revealedCount >= drawPlan.length && stageKicker) {
       stageKicker.textContent = "Drabinka wylosowana!";
@@ -883,7 +884,7 @@
       renderPool(pair.team1.id);
       renderPairs();
       syncControls();
-      await sleep(650);
+      await sleep(950);
     }
 
     isAnimating = false;
@@ -1008,12 +1009,32 @@
     if (controlDock) controlDock.hidden = next;
     if (obsRestore) obsRestore.hidden = !next;
   }
+
+  function syncFullscreenLabel() {
+    if (!btnFullscreen) return;
+    btnFullscreen.textContent = document.fullscreenElement ? "Wyjdź z pełnego ekranu [F]" : "Pełny ekran [F]";
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(function () { /* przeglądarka odmówiła */ });
+      }
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen().catch(function () { /* ignoruj */ });
+    }
+  }
+  if (btnFullscreen) btnFullscreen.addEventListener("click", toggleFullscreen);
+  document.addEventListener("fullscreenchange", syncFullscreenLabel);
+  syncFullscreenLabel();
+
   if (btnObs) btnObs.addEventListener("click", function () { toggleObsMode(true); });
   if (btnObsExit) btnObsExit.addEventListener("click", function () { toggleObsMode(false); });
   document.addEventListener("keydown", function (e) {
     var t = e.target;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
     if (e.key === "h" || e.key === "H") { toggleObsMode(); return; }
+    if ((e.key === "f" || e.key === "F") && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); toggleFullscreen(); return; }
     if (e.code === "Space" && (!studio || !studio.hidden) && !(t && t.tagName === "BUTTON")) {
       e.preventDefault();
       drawNextPair();
