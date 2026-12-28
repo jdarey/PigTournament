@@ -8,43 +8,132 @@
   var BP_G = 16;
   var SCORE_CYCLE = ["—", "0", "1", "2"];
 
-  var DEFAULT_BRACKET = [
-    { label: "Ćwierćfinały", matches: [
-      { a: "Drużyna", b: "Drużyna", sa: "—", sb: "—" },
-      { a: "Drużyna", b: "Drużyna", sa: "—", sb: "—" },
-      { a: "Drużyna", b: "Drużyna", sa: "—", sb: "—" },
-      { a: "Drużyna", b: "Drużyna", sa: "—", sb: "—" }
-    ] },
-    { label: "Półfinały", matches: [
-      { a: "Zwycięzca", b: "Zwycięzca", sa: "—", sb: "—" },
-      { a: "Zwycięzca", b: "Zwycięzca", sa: "—", sb: "—" }
-    ] },
-    { label: "Finał", matches: [
-      { a: "Zwycięzca", b: "Zwycięzca", sa: "—", sb: "—" }
-    ] }
-  ];
+  var TEAM_FALLBACK = "Drużyna";
+  var BYE_LABEL = "Wolny los (BYE)";
 
   function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
-  function normalizeRounds(raw) {
-    var out = clone(DEFAULT_BRACKET);
-    if (!Array.isArray(raw) || !raw.length) return out;
-    for (var r = 0; r < out.length; r++) {
-      var srcRound = raw[r];
-      if (!srcRound || !Array.isArray(srcRound.matches)) continue;
-      if (srcRound.label) out[r].label = String(srcRound.label);
-      for (var m = 0; m < out[r].matches.length; m++) {
-        var sm = srcRound.matches[m];
-        if (!sm) continue;
-        out[r].matches[m] = {
-          a: sm.a != null ? String(sm.a) : out[r].matches[m].a,
-          b: sm.b != null ? String(sm.b) : out[r].matches[m].b,
-          sa: sm.sa != null && sm.sa !== "" ? String(sm.sa) : "—",
-          sb: sm.sb != null && sm.sb !== "" ? String(sm.sb) : "—"
-        };
+  function nextPow2(n) {
+    var p = 1;
+    while (p < n) p *= 2;
+    return p;
+  }
+
+  function roundCountForSize(size) {
+    var count = 0;
+    for (var s = size; s > 1; s /= 2) count++;
+    return Math.max(1, count);
+  }
+
+  /* Szablon drabinki dopasowany do liczby drużyn (z wolnymi losami, gdy N nie jest potęgą 2).
+     Dla 0-1 drużyn zwraca planowy format 8 drużyn. */
+  function buildTemplateRounds(teamCount) {
+    var n = Math.max(0, Math.floor(Number(teamCount) || 0));
+    var size = n >= 2 ? nextPow2(n) : 8;
+    var byes = n >= 2 ? size - n : 0;
+    var matchSlots = size / 2;
+    var totalRounds = roundCountForSize(size);
+
+    var kinds = new Array(matchSlots);
+    if (byes > 0) {
+      var step = matchSlots / byes;
+      for (var b = 0; b < byes; b++) {
+        var pos = Math.min(matchSlots - 1, Math.round(b * step));
+        while (kinds[pos] && pos < matchSlots - 1) pos++;
+        kinds[pos] = "bye";
       }
     }
+    for (var k = 0; k < matchSlots; k++) {
+      if (!kinds[k]) kinds[k] = "real";
+    }
+
+    var rounds = [];
+    for (var r = 0; r < totalRounds; r++) {
+      var count = matchSlots / Math.pow(2, r);
+      var matches = [];
+      for (var m = 0; m < count; m++) {
+        if (r === 0 && kinds[m] === "bye") {
+          matches.push({ a: BYE_LABEL, b: BYE_LABEL, sa: "BYE", sb: "—", isBye: true });
+        } else if (r === 0) {
+          matches.push({ a: TEAM_FALLBACK, b: TEAM_FALLBACK, sa: "—", sb: "—" });
+        } else {
+          matches.push({ a: "Zwycięzca", b: "Zwycięzca", sa: "—", sb: "—" });
+        }
+      }
+      rounds.push({ label: roundTitleFor(r, totalRounds), matches: matches });
+    }
+    return rounds;
+  }
+
+  function normalizeRounds(raw) {
+    if (!Array.isArray(raw) || !raw.length || !raw[0] || !Array.isArray(raw[0].matches) || !raw[0].matches.length) {
+      return buildTemplateRounds(0);
+    }
+    var firstCount = raw[0].matches.length;
+    var totalRounds = Math.max(roundCountForSize(firstCount * 2), raw.length);
+    var out = [];
+    for (var r = 0; r < totalRounds; r++) {
+      var srcRound = raw[r] || null;
+      var count = r === 0 ? firstCount : Math.max(1, Math.round(out[r - 1].matches.length / 2));
+      var srcMatches = srcRound && Array.isArray(srcRound.matches) ? srcRound.matches : [];
+      var label = srcRound && srcRound.label ? String(srcRound.label) : roundTitleFor(r, totalRounds);
+      var matches = [];
+      for (var m = 0; m < count; m++) {
+        var sm = srcMatches[m] || null;
+        var isBye = !!(sm && sm.isBye);
+        matches.push({
+          a: sm && sm.a != null ? String(sm.a) : (r === 0 ? (isBye ? BYE_LABEL : TEAM_FALLBACK) : "Zwycięzca"),
+          b: sm && sm.b != null ? String(sm.b) : (r === 0 ? (isBye ? BYE_LABEL : TEAM_FALLBACK) : "Zwycięzca"),
+          sa: sm && sm.sa != null && sm.sa !== "" ? String(sm.sa) : (isBye ? "BYE" : "—"),
+          sb: sm && sm.sb != null && sm.sb !== "" ? String(sm.sb) : "—",
+          isBye: isBye
+        });
+      }
+      out.push({ label: label, matches: matches });
+    }
     return out;
+  }
+
+  function hasNamedTeams(rounds) {
+    if (!rounds || !rounds.length || !rounds[0]) return false;
+    var r0 = rounds[0].matches || [];
+    for (var i = 0; i < r0.length; i++) {
+      if (!r0[i].isBye && !isPlaceholder(r0[i].a)) return true;
+      if (!r0[i].isBye && !isPlaceholder(r0[i].b)) return true;
+      if (r0[i].isBye && !isPlaceholder(r0[i].a)) return true;
+    }
+    return false;
+  }
+
+  function buildRoundsForNames(names, doShuffle) {
+    var list = Array.isArray(names) ? names.slice() : [];
+    if (doShuffle) {
+      for (var i = list.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = list[i];
+        list[i] = list[j];
+        list[j] = tmp;
+      }
+    }
+    var rounds = buildTemplateRounds(list.length);
+    var r0 = rounds[0].matches;
+    var idx = 0;
+    r0.forEach(function (m) {
+      if (m.isBye) return;
+      m.a = list[idx++] || TEAM_FALLBACK;
+      m.b = list[idx++] || TEAM_FALLBACK;
+    });
+    r0.forEach(function (m) {
+      if (!m.isBye) return;
+      var t = list[idx++];
+      if (t) {
+        m.a = t;
+        m.sa = "BYE";
+      } else {
+        m.a = BYE_LABEL;
+      }
+    });
+    return rounds;
   }
 
   function loadData() {
@@ -210,6 +299,20 @@
     return "meczów";
   }
 
+  function pluralDruzyny(n) {
+    if (n === 1) return "drużyna";
+    var d = n % 10, h = n % 100;
+    if (d >= 2 && d <= 4 && !(h >= 12 && h <= 14)) return "drużyny";
+    return "drużyn";
+  }
+
+  function pluralBye(n) {
+    if (n === 1) return "1 wolny los";
+    var d = n % 10, h = n % 100;
+    if (d >= 2 && d <= 4 && !(h >= 12 && h <= 14)) return n + " wolne losy";
+    return n + " wolnych losów";
+  }
+
   function safeExternal(value) {
     var url = String(value == null ? "" : value).trim();
     return /^https:\/\//i.test(url) ? url : "";
@@ -276,13 +379,16 @@
   }
 
   function roundTitleFor(idx, totalRounds, explicitLabel) {
-    if (explicitLabel) return explicitLabel;
     var left = totalRounds - idx;
-    if (left === 1) return "Finał";
-    if (left === 2) return "Półfinały";
-    if (left === 3) return "Ćwierćfinały";
-    if (left === 4) return "1/8 finału";
-    return "Runda " + (idx + 1);
+    var auto = left === 1 ? "Finał" : left === 2 ? "Półfinały" : left === 3 ? "Ćwierćfinały" : left === 4 ? "1/8 finału" : "Runda " + (idx + 1);
+    if (explicitLabel) {
+      if (idx > 0 || totalRounds >= 3) return explicitLabel;
+      var norm = foldText(explicitLabel);
+      if (totalRounds === 2 && /(polfinal|polfin)/.test(norm)) return explicitLabel;
+      if (totalRounds === 1 && /final/.test(norm)) return explicitLabel;
+      return auto;
+    }
+    return auto;
   }
 
   function buildLiveRounds() {
@@ -381,11 +487,13 @@
     }
     var stored = loadData();
     if (!workingRounds) {
-      workingRounds = normalizeRounds(
-        Array.isArray(stored.bracket) && stored.bracket.length ? stored.bracket : DEFAULT_BRACKET
-      );
+      workingRounds = normalizeRounds(Array.isArray(stored.bracket) && stored.bracket.length ? stored.bracket : null);
     }
-    return { rounds: workingRounds, notes: stored.notes || {}, isLive: false };
+    var rounds = workingRounds;
+    if (!editOn && teamsLoaded && approvedTeams.length >= 2 && !hasNamedTeams(rounds)) {
+      rounds = buildTemplateRounds(approvedTeams.length);
+    }
+    return { rounds: rounds, notes: stored.notes || {}, isLive: false };
   }
 
   function saveLocalBracket() {
@@ -393,7 +501,7 @@
     if (cloudSiteData && typeof cloudSiteData === "object") {
       base = clone(cloudSiteData);
     }
-    base.bracket = clone(workingRounds || DEFAULT_BRACKET);
+    base.bracket = clone(workingRounds || buildTemplateRounds(0));
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(base)); } catch (e) { /* brak miejsca */ }
   }
 
@@ -522,6 +630,9 @@
       teamsError = false;
       liveMatches = matchesRows;
       liveResults = resultsRows;
+      if (editOn && workingRounds && !hasNamedTeams(workingRounds) && approvedTeams.length >= 2) {
+        workingRounds = buildTemplateRounds(approvedTeams.length);
+      }
       renderBracket();
       renderPickerList();
     });
@@ -609,6 +720,7 @@
     if (r === 0) {
       if (slot === "b" && match.isBye) return null;
       var raw = slot === "a" ? match.a : match.b;
+      if (match.isBye && slot === "a") return isPlaceholder(raw) ? BYE_LABEL : raw;
       if (isPlaceholder(raw)) return "Drużyna " + pad2(m * 2 + (slot === "a" ? 1 : 2));
       return raw || "Drużyna";
     }
@@ -627,7 +739,11 @@
     var round = rounds[r];
     var match = round && round.matches && round.matches[m];
     var raw = match ? (slot === "a" ? match.a : match.b) : "";
-    if (match && slot === "b" && match.isBye) return { name: "Wolny los (BYE)", todo: true };
+    if (match && match.isBye) {
+      if (slot === "b") return { name: isPlaceholder(match.a) ? "—" : BYE_LABEL, todo: true };
+      if (isPlaceholder(raw)) return { name: BYE_LABEL, todo: true };
+      return { name: raw, todo: false };
+    }
     if (isPlaceholder(raw)) return { name: slotPlaceholder(r, m, slot), todo: true };
     return { name: raw, todo: false };
   }
@@ -726,9 +842,10 @@
 
     if (curVal !== nextVal) {
       match[slot] = nextVal;
-      match.sa = "—";
+      match.sa = (r === 0 && match.isBye) ? "BYE" : "—";
       match.sb = "—";
-      propagateWinner(rounds, r, m, null);
+      if (r === 0 && match.isBye) propagateWinner(rounds, 0, m, clean || null);
+      else propagateWinner(rounds, r, m, null);
     }
     schedulePersist();
     renderBracket();
@@ -898,7 +1015,7 @@
 
     root.innerHTML = "";
     var list = document.createElement("ol");
-    list.className = "bp-rounds";
+    list.className = "bp-rounds" + (rounds.length === 1 ? " bp-rounds--single" : (rounds.length === 2 ? " bp-rounds--compact" : ""));
     list.style.gridTemplateColumns = "repeat(" + Math.max(rounds.length, 1) + ", minmax(0, 1fr))";
 
     var n0 = ((rounds[0] || {}).matches || []).length || 1;
@@ -929,7 +1046,13 @@
       title.appendChild(document.createTextNode(round.label || "Runda"));
       var sub = document.createElement("span");
       sub.className = "bp-round-sub";
-      sub.textContent = matchesData.length + " " + pluralMecze(matchesData.length) + (isFinal ? " · o tytuł" : "");
+      var byeCount = 0;
+      matchesData.forEach(function (mm) { if (mm && mm.isBye) byeCount++; });
+      var realCount = matchesData.length - byeCount;
+      var shownCount = byeCount ? realCount : matchesData.length;
+      sub.textContent = shownCount + " " + pluralMecze(shownCount) +
+        (byeCount ? " · " + pluralBye(byeCount) : "") +
+        (isFinal && realCount === 1 ? " · o tytuł" : "");
       box.appendChild(title);
       box.appendChild(sub);
       head.appendChild(num);
@@ -972,13 +1095,14 @@
         card.appendChild(mh);
 
         var seedA = r === 0 ? pad2(mi * 2 + 1) : "";
-        var seedB = r === 0 ? pad2(mi * 2 + 2) : "";
+        var seedB = r === 0 && !m.isBye ? pad2(mi * 2 + 2) : "";
         if (editOn) {
           var na0 = scoreNum(m.sa);
           var nb0 = scoreNum(m.sb);
           if (na0 !== null && nb0 !== null && na0 !== nb0) card.className += " is-decided";
           card.appendChild(editRow(r, mi, "a", rounds, seedA));
-          card.appendChild(editRow(r, mi, "b", rounds, seedB));
+          if (r === 0 && m.isBye) card.appendChild(staticRow(BYE_LABEL, "—", false, true, "", null));
+          else card.appendChild(editRow(r, mi, "b", rounds, seedB));
         } else if (simOn) {
           if (picks[pickKey(r, mi)]) card.className += " is-decided";
           card.appendChild(simRow(r, mi, "a", rounds, seedA));
@@ -1013,8 +1137,56 @@
     var note = document.getElementById("bp-note");
     if (note && info.notes && info.notes.bracket) note.textContent = info.notes.bracket;
 
+    updateHeroDesc(rounds, info.isLive);
     updateSimUI(rounds, info.isLive);
     syncAdminUI();
+  }
+
+  var heroDescBase = "";
+  function countPlayedMatches(rounds) {
+    var totalMatches = 0;
+    (rounds || []).forEach(function (round, r) {
+      (round.matches || []).forEach(function (m) {
+        if (!(r === 0 && m && m.isBye)) totalMatches++;
+      });
+    });
+    return totalMatches;
+  }
+
+  function updateHeroDesc(rounds, isLive) {
+    var desc = document.getElementById("bp-desc");
+    if (!desc) return;
+    if (!heroDescBase) heroDescBase = desc.textContent;
+    var teamCount = 0;
+    if (isLive && rounds && rounds[0]) {
+      (rounds[0].matches || []).forEach(function (m) {
+        if (!m) return;
+        teamCount += m.isBye ? 1 : 2;
+      });
+    } else if (teamsLoaded && approvedTeams.length >= 2) {
+      teamCount = approvedTeams.length;
+    }
+    if (teamCount < 2) {
+      desc.textContent = heroDescBase;
+      return;
+    }
+    var matchCount = countPlayedMatches(rounds);
+    var byes = 0;
+    if (rounds && rounds[0]) {
+      (rounds[0].matches || []).forEach(function (m) { if (m && m.isBye) byes++; });
+    }
+    var firstLabel = (rounds[0] && rounds[0].label) || "";
+    var phrase = "Pary 1. rundy";
+    if (/^finał/i.test(firstLabel)) phrase = "Mecz finałowy";
+    else if (/^półfinał/i.test(firstLabel)) phrase = "Pary półfinałów";
+    else if (/^ćwierćfinał/i.test(firstLabel)) phrase = "Pary ćwierćfinałów";
+    else if (/^1\/8/i.test(firstLabel)) phrase = "Pary 1/8 finału";
+
+    var text = teamCount + " " + pluralDruzyny(teamCount) + ", " + matchCount + " " + pluralMecze(matchCount) +
+      ", " + (matchCount === 1 ? "BO3" : "wszystkie BO3") + ", jeden dzień — 16 stycznia 2027.";
+    if (byes > 0) text += " " + pluralBye(byes) + " w 1. rundzie.";
+    text += " " + phrase + " losujemy na oficjalnym live, a w symulatorze możesz wybrać własną drogę do tytułu.";
+    desc.textContent = text;
   }
 
   function finalWinnerName(rounds) {
@@ -1096,6 +1268,10 @@
     if (editOn) {
       simOn = false;
       picks = {};
+      if (!workingRounds) workingRounds = normalizeRounds(null);
+      if (!hasNamedTeams(workingRounds) && approvedTeams.length >= 2) {
+        workingRounds = buildTemplateRounds(approvedTeams.length);
+      }
       fetchTeams();
     } else {
       closePicker();
@@ -1376,24 +1552,10 @@
         toast(teamsLoaded ? "Brak zatwierdzonych drużyn w bazie" : "Wczytywanie drużyn…");
         return;
       }
-      var rounds = workingRounds || normalizeRounds(null);
-      rounds[0].matches.forEach(function (m, i) {
-        m.a = names[i * 2] || "Drużyna";
-        m.b = names[i * 2 + 1] || "Drużyna";
-        m.sa = "—";
-        m.sb = "—";
-      });
-      rounds.slice(1).forEach(function (round) {
-        round.matches.forEach(function (m) {
-          m.a = "Zwycięzca";
-          m.b = "Zwycięzca";
-          m.sa = "—";
-          m.sb = "—";
-        });
-      });
+      workingRounds = buildRoundsForNames(names, false);
       schedulePersist();
       renderBracket();
-      toast("Wstawiono drużyny do ćwierćfinałów");
+      toast("Wstawiono " + names.length + " " + pluralDruzyny(names.length) + " do drabinki");
     });
   }
 
@@ -1403,46 +1565,26 @@
       var rounds = workingRounds || normalizeRounds(null);
       var pool = approvedTeams.length
         ? approvedTeams.map(function (t) { return t.name; })
-        : rounds[0].matches.reduce(function (acc, m) {
+        : (rounds[0] ? rounds[0].matches : []).reduce(function (acc, m) {
             if (!isPlaceholder(m.a)) acc.push(m.a);
-            if (!isPlaceholder(m.b)) acc.push(m.b);
+            if (!m.isBye && !isPlaceholder(m.b)) acc.push(m.b);
             return acc;
           }, []);
       if (pool.length < 2) {
         toast("Dodaj przynajmniej 2 drużyny, aby wylosować pary");
         return;
       }
-      var shuffled = pool.slice();
-      for (var i = shuffled.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var tmp = shuffled[i];
-        shuffled[i] = shuffled[j];
-        shuffled[j] = tmp;
-      }
-      rounds[0].matches.forEach(function (m, idx) {
-        m.a = shuffled[idx * 2] || "Drużyna";
-        m.b = shuffled[idx * 2 + 1] || "Drużyna";
-        m.sa = "—";
-        m.sb = "—";
-      });
-      rounds.slice(1).forEach(function (round) {
-        round.matches.forEach(function (m) {
-          m.a = "Zwycięzca";
-          m.b = "Zwycięzca";
-          m.sa = "—";
-          m.sb = "—";
-        });
-      });
+      workingRounds = buildRoundsForNames(pool, true);
       schedulePersist();
       renderBracket();
-      toast("Pary ćwierćfinałów wylosowane");
+      toast("Pary wylosowane");
     });
   }
 
   var editClear = document.getElementById("bp-edit-clear");
   if (editClear) {
     editClear.addEventListener("click", function () {
-      workingRounds = clone(DEFAULT_BRACKET);
+      workingRounds = buildTemplateRounds(approvedTeams.length >= 2 ? approvedTeams.length : 0);
       schedulePersist();
       renderBracket();
       toast("Drabinka wyczyszczona");
@@ -1583,9 +1725,7 @@
       cloudSiteData = clone(rows[0].data);
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rows[0].data)); } catch (e) { /* brak miejsca */ }
       if (!localDirty) {
-        workingRounds = normalizeRounds(
-          Array.isArray(rows[0].data.bracket) && rows[0].data.bracket.length ? rows[0].data.bracket : DEFAULT_BRACKET
-        );
+        workingRounds = normalizeRounds(Array.isArray(rows[0].data.bracket) && rows[0].data.bracket.length ? rows[0].data.bracket : null);
         renderBracket();
       }
     }).catch(function () { /* brak chmury — zostają dane z tej przeglądarki */ });
@@ -1600,7 +1740,7 @@
     }
     if (e.key === STORAGE_KEY) {
       var d = loadData();
-      workingRounds = normalizeRounds(Array.isArray(d.bracket) && d.bracket.length ? d.bracket : DEFAULT_BRACKET);
+      workingRounds = normalizeRounds(Array.isArray(d.bracket) && d.bracket.length ? d.bracket : null);
       renderBracket();
     }
   });
