@@ -67,6 +67,7 @@
       ] }
     ],
     prizes: ["Nic nie ma do wygrania — tylko tytuł i dobra zabawa", "Nic do wygrania — liczy się dobra gra", "Nic do wygrania — liczy się dobra zabawa"],
+    sponsors: [],
     hall: [
       { edition: "Edycja 01", date: "16 stycznia 2027", team: "", players: "", mvp: "" }
     ],
@@ -141,6 +142,21 @@
   var data = load();
 
   function normalizeData(merged) {
+    merged.sponsors = (Array.isArray(merged.sponsors) ? merged.sponsors : [])
+      .filter(function (s) { return s && typeof s === "object"; })
+      .map(function (s) {
+        var logo = String(s.logo || "").trim();
+        if (!/^(data:image\/|https?:\/\/)/i.test(logo)) logo = "";
+        var size = Number(s.size);
+        if (!isFinite(size) || size <= 0) size = 40;
+        size = Math.max(16, Math.min(96, Math.round(size)));
+        return {
+          name: String(s.name || "").slice(0, 80),
+          logo: logo,
+          url: safeHref(s.url),
+          size: size
+        };
+      });
     if (!Array.isArray(merged.maps)) merged.maps = MAP_POOL.slice();
     if (merged.maps.indexOf("Cache") === -1) merged.maps.push("Cache");
     merged.maps.sort(function (a, b) { return MAP_POOL.indexOf(a) - MAP_POOL.indexOf(b); });
@@ -994,12 +1010,59 @@
     });
   }
 
+  function renderSponsors() {
+    var box = document.getElementById("sponsor-logos");
+    if (!box) return;
+    box.innerHTML = "";
+    var list = Array.isArray(data.sponsors) ? data.sponsors : [];
+    if (!list.length) {
+      box.appendChild(el("span", "sponsor-logo", "Twoje logo"));
+      return;
+    }
+    list.forEach(function (item) {
+      var size = Math.max(16, Math.min(96, Number(item.size) || 40));
+      var name = String(item.name || "").trim();
+      var logo = String(item.logo || "").trim();
+      var node;
+      if (/^(data:image\/|https?:\/\/)/i.test(logo)) {
+        node = el("span", "sponsor-logo sponsor-logo--img");
+        var img = document.createElement("img");
+        img.src = logo;
+        img.alt = name || "Logo sponsora";
+        img.style.height = size + "px";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.addEventListener("error", function () {
+          var fb = el("span", "sponsor-logo", name || "Logo");
+          fb.style.height = Math.max(36, size) + "px";
+          if (node.parentNode) node.parentNode.replaceChild(fb, node);
+        });
+        node.appendChild(img);
+      } else {
+        node = el("span", "sponsor-logo", name || "Logo");
+      }
+      var href = safeHref(item.url);
+      if (href && /^https?:\/\//i.test(href)) {
+        var a = document.createElement("a");
+        a.className = "sponsor-link";
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.appendChild(node);
+        box.appendChild(a);
+      } else {
+        box.appendChild(node);
+      }
+    });
+  }
+
   function applyAll() {
     renderTexts();
     renderMaps();
     renderTeams();
     renderHall();
     renderFaq();
+    renderSponsors();
     markFilledValues();
     refreshLive();
   }
@@ -1029,7 +1092,8 @@
     var span = el("span", "af-label", labelText);
     wrap.appendChild(span);
     var input = type === "area" ? el("textarea") : el("input");
-    if (type !== "area") input.type = type === "date" ? "date" : type === "time" ? "time" : type === "url" ? "url" : "text";
+    if (type !== "area") input.type = type === "date" ? "date" : type === "time" ? "time" : type === "url" ? "url" : type === "number" ? "number" : "text";
+    if (type === "number") { input.min = "16"; input.max = "96"; input.step = "2"; }
     input.setAttribute("data-key", key);
     var value = getPath(data, key);
     if (type === "date") input.value = /^\d{4}-\d{2}-\d{2}$/.test(value || "") ? value : "";
@@ -1234,6 +1298,81 @@
     });
   }
 
+  function readSponsorLogo(file, done) {
+    if (!file || !/^image\//i.test(file.type)) { done("To nie jest plik z obrazem"); return; }
+    if (file.size > 5 * 1024 * 1024) { done("Logo może mieć maks. 5 MB"); return; }
+    var reader = new FileReader();
+    reader.onerror = function () { done("Nie udało się odczytać pliku"); };
+    reader.onload = function () {
+      var img = new Image();
+      img.onerror = function () { done("Nie udało się odczytać obrazu"); };
+      img.onload = function () {
+        var w = img.naturalWidth || img.width || 1;
+        var h = img.naturalHeight || img.height || 1;
+        var scale = Math.min(1, 640 / w, 240 / h);
+        var cw = Math.max(1, Math.round(w * scale));
+        var ch = Math.max(1, Math.round(h * scale));
+        var canvas = document.createElement("canvas");
+        canvas.width = cw;
+        canvas.height = ch;
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, cw, ch);
+        var out = canvas.toDataURL("image/webp", 0.9);
+        if (out.indexOf("data:image/webp") !== 0) out = canvas.toDataURL("image/png");
+        done(null, out);
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function buildSponsors(sec) {
+    sec.appendChild(groupHead("Sponsorzy", "Loga na dole strony. Dodaj lub usuń sponsora, wgraj logo i ustaw jego wysokość w pikselach."));
+    sec.appendChild(repeatList("sponsors", function (box, i) {
+      var g = el("div", "af-grid");
+      g.appendChild(field("Nazwa", "sponsors." + i + ".name", "text"));
+      g.appendChild(field("Wysokość logo (px, 16–96)", "sponsors." + i + ".size", "number"));
+      g.appendChild(wide(field("Link (opcjonalnie)", "sponsors." + i + ".url", "url")));
+      box.appendChild(g);
+
+      var item = data.sponsors[i] || {};
+      var row = el("div", "af-logo");
+      if (item.logo) {
+        var prev = document.createElement("img");
+        prev.className = "af-logo-prev";
+        prev.src = item.logo;
+        prev.alt = "";
+        row.appendChild(prev);
+      }
+      var fileLabel = el("label", "admin-btn admin-btn--file", item.logo ? "Zmień logo" : "Dodaj logo");
+      var file = document.createElement("input");
+      file.type = "file";
+      file.accept = "image/png,image/jpeg,image/webp,image/gif";
+      file.hidden = true;
+      file.addEventListener("change", function () {
+        var f = file.files && file.files[0];
+        if (!f) return;
+        readSponsorLogo(f, function (err, dataUrl) {
+          if (err) { toast(err); return; }
+          data.sponsors[i].logo = dataUrl;
+          structChange();
+          toast("Logo zapisane");
+        });
+      });
+      fileLabel.appendChild(file);
+      row.appendChild(fileLabel);
+      if (item.logo) {
+        row.appendChild(toolButton("Usuń logo", function () {
+          data.sponsors[i].logo = "";
+          structChange();
+        }));
+      }
+      box.appendChild(row);
+    }, function () {
+      return { name: "Sponsor", logo: "", url: "", size: 40 };
+    }, "+ Dodaj sponsora"));
+  }
+
   function buildHall(sec) {
     sec.appendChild(groupHead("Historia zwycięzców", "Kolejne edycje turnieju. Najnowsza edycja jest na górze."));
     sec.appendChild(repeatList("hall", function (box, i) {
@@ -1317,6 +1456,7 @@
     { id: "teams", label: "Drużyny", build: buildTeams },
     { id: "bracket", label: "Drabinka", build: buildBracket },
     { id: "prizes", label: "Nagrody", build: buildPrizes },
+    { id: "sponsors", label: "Sponsorzy", build: buildSponsors },
     { id: "hall", label: "Historia", build: buildHall },
     { id: "faq", label: "FAQ", build: buildFaq },
     { id: "signup", label: "Zapisy", build: buildSignup }
