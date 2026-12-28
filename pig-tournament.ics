@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//PIG TOURNAMENT//CS2//PL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:pig-tournament-2027@pigtournament.podu.dev
+DTSTAMP:20261228T000000Z
+DTSTART:20270116T163000Z
+DTEND:20270116T220000Z
+SUMMARY:PIG TOURNAMENT — turniej Counter-Strike 2
+DESCRIPTION:Turniej CS2 dla 8 drużyn — ćwierćfinały BO1, półfinały i finał BO3.\\nOdprawa kapitanów: 17:30. Start: 18:00.\\nDiscord: https://discord.gg/DtMWKqE5pa\\nStrona: https://pigtournament.podu.dev/
+LOCATION:Discord — PIG Tournament CS2
+URL:https://pigtournament.podu.dev/
+END:VEVENT
+END:VCALENDAR

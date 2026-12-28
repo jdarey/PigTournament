@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PIG TOURNAMENT — turniej Counter-Strike 2</title>
   <meta name="description" content="PIG TOURNAMENT — wesoły turniej Counter-Strike 2. Harmonogram, format, drużyny, zasady i zapisy.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PIG TOURNAMENT">
+  <meta property="og:title" content="PIG TOURNAMENT — turniej Counter-Strike 2">
+  <meta property="og:description" content="Jednodniowy turniej CS2 dla 8 drużyn — 16 stycznia 2027. Zapisy przez bota na Discordzie.">
+  <meta property="og:url" content="https://pigtournament.podu.dev/">
+  <meta property="og:image" content="https://pigtournament.podu.dev/assets/logo.png">
+  <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#070709">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://vohszlffpwvnlvwmjglg.supabase.co; font-src https://fonts.gstatic.com; connect-src 'self' https://vohszlffpwvnlvwmjglg.supabase.co wss://vohszlffpwvnlvwmjglg.supabase.co https://gql.twitch.tv https://r.jina.ai; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -12,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261228l">
+  <link rel="stylesheet" href="style.css?v=20261228m">
 </head>
 <body>
 
@@ -93,6 +100,16 @@
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <a class="btn btn-ghost" id="hero-secondary" href="#harmonogram" data-edit-href="hero.secondaryHref" data-edit="hero.secondary">Zobacz harmonogram</a>
+      </div>
+
+      <div class="countdown" id="countdown" hidden>
+        <span class="countdown-label">Do startu zostało</span>
+        <div class="countdown-grid" role="timer" aria-live="off">
+          <div><b id="cd-d">00</b><span>dni</span></div>
+          <div><b id="cd-h">00</b><span>godz.</span></div>
+          <div><b id="cd-m">00</b><span>min</span></div>
+          <div><b id="cd-s">00</b><span>sek.</span></div>
+        </div>
       </div>
 
       <dl class="facts">
@@ -225,6 +242,11 @@
         </li>
       </ol>
 
+      <p class="cal-row">
+        <a class="cal-link" href="pig-tournament.ics" download>
+          <svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Dodaj do kalendarza (.ics)
+        </a>
+      </p>
       <p class="note" data-edit="notes.schedule">Plan dnia znajdziesz też na kanale #ogłoszenia na Discordzie.</p>
     </div>
   </section>
@@ -583,9 +605,13 @@
   </footer>
 </aside>
 
+<button class="to-top" id="to-top" type="button" aria-label="Wróć na górę" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="supabase-config.js"></script>
-  <script src="script.js?v=20261228i"></script>
+  <script src="script.js?v=20261228j"></script>
 </body>
 </html>

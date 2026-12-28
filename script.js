@@ -27,6 +27,7 @@
       bracket: "Drabinka powstaje po zamknięciu zapisów. Wyniki i zmiany śledź na kanale #drabinka."
     },
     facts: { date: "16 stycznia 2027", start: "18:00", format: "5 vs 5", places: "8 drużyn" },
+    startAt: "2027-01-16T17:30",
     info: [
       { title: "Counter-Strike 2", text: "Mecze 5 na 5 na serwerach turniejowych. Gramy online, w jednym dniu — bez dojazdów i spiny." },
       { title: "Drużyny", text: "8 drużyn po 5 graczy i opcjonalnie 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2." },
@@ -146,6 +147,7 @@
   var data = load();
 
   function normalizeData(merged) {
+    if (typeof merged.startAt !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(merged.startAt)) merged.startAt = DEFAULT_DATA.startAt;
     merged.sponsors = (Array.isArray(merged.sponsors) ? merged.sponsors : [])
       .filter(function (s) { return s && typeof s === "object"; })
       .map(function (s) {
@@ -954,6 +956,35 @@
     return list.filter(function (t) { return t.search.indexOf(q) > -1; });
   }
 
+  var cdTimer = null;
+  function countdownTarget() {
+    var raw = String(data.startAt || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(raw)) return NaN;
+    return new Date(raw).getTime();
+  }
+  function renderCountdown() {
+    var box = document.getElementById("countdown");
+    if (!box) return;
+    function tick() {
+      var target = countdownTarget();
+      var diff = isNaN(target) ? -1 : target - Date.now();
+      if (diff <= 0) {
+        box.hidden = true;
+        if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+        return;
+      }
+      box.hidden = false;
+      var s = Math.floor(diff / 1000);
+      var d = Math.floor(s / 86400); s -= d * 86400;
+      var h = Math.floor(s / 3600); s -= h * 3600;
+      var m = Math.floor(s / 60); s -= m * 60;
+      var set = function (id, v) { var n = document.getElementById(id); if (n) n.textContent = String(v).padStart(2, "0"); };
+      set("cd-d", d); set("cd-h", h); set("cd-m", m); set("cd-s", s);
+    }
+    tick();
+    if (!cdTimer) cdTimer = setInterval(tick, 1000);
+  }
+
   function renderTeams() {
     var box = document.getElementById("teams");
     if (!box) return;
@@ -964,7 +995,7 @@
     var shown = visibleCloudTeams();
     var q = String(teamsQuery || "").trim();
     if (countEl) {
-      var label = "Zapisane drużyny: " + (cloudTeamsLoaded ? all.length : "—");
+      var label = "Zapisane drużyny: " + (cloudTeamsLoaded ? all.length + " / 8" : "—");
       if (cloudTeamsLoaded && q) label += " · pasujące: " + shown.length;
       countEl.textContent = label;
     }
@@ -1103,6 +1134,7 @@
   function applyAll() {
     renderTexts();
     renderMaps();
+    renderCountdown();
     renderTeams();
     renderHall();
     renderFaq();
@@ -1136,7 +1168,7 @@
     var span = el("span", "af-label", labelText);
     wrap.appendChild(span);
     var input = type === "area" ? el("textarea") : el("input");
-    if (type !== "area") input.type = type === "date" ? "date" : type === "time" ? "time" : type === "url" ? "url" : type === "number" ? "number" : "text";
+    if (type !== "area") input.type = type === "date" ? "date" : type === "time" ? "time" : type === "url" ? "url" : type === "number" ? "number" : type === "datetime" ? "datetime-local" : "text";
     if (type === "number") { input.min = "16"; input.max = "96"; input.step = "2"; }
     input.setAttribute("data-key", key);
     var value = getPath(data, key);
@@ -1198,6 +1230,7 @@
     g.appendChild(field("Data turnieju", "facts.date", "date"));
     g.appendChild(field("Godzina startu", "facts.start", "time"));
     g.appendChild(field("Liczba miejsc", "facts.places", "text"));
+    g.appendChild(field("Start turnieju (odliczanie)", "startAt", "datetime"));
     g.appendChild(wide(field("Krótki opis", "lead", "area")));
     sec.appendChild(g);
 
@@ -1818,6 +1851,16 @@
     };
     if (window.requestAnimationFrame) window.requestAnimationFrame(revealNow); else revealNow();
     window.addEventListener("load", revealNow);
+  }
+
+  var toTop = document.getElementById("to-top");
+  if (toTop) {
+    var updateToTop = function () { toTop.hidden = window.scrollY < 600; };
+    window.addEventListener("scroll", updateToTop, { passive: true });
+    updateToTop();
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
   }
 
   var progress = document.getElementById("progress");
