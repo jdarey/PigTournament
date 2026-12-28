@@ -9,9 +9,12 @@
 
   var auth = readAuth();
   var approvedTeams = [];
+  var realApprovedTeams = [];
+  var demoMode = false;
   var drawPlan = [];       // [{ team1, team2 | null }]
   var revealedCount = 0;   // ile par zostało już wylosowanych i odkrytych
   var roundLabel = "Ćwierćfinał";
+  var roundAuto = true;    // automatyczna nazwa rundy dopasowana do liczby drużyn
   var drawMode = "random"; // "random" | "seeded"
   var isAnimating = false;
   var cancelAnim = false;
@@ -34,6 +37,8 @@
   var pairsCounter = document.getElementById("pairs-counter");
   var stageKicker = document.getElementById("stage-kicker");
   var stageSub = document.getElementById("stage-sub");
+  var stageBar = document.getElementById("stage-bar");
+  var stageMatchup = document.getElementById("stage-matchup");
   var stageBanner = document.getElementById("stage-banner");
 
   var slotA = document.getElementById("slot-a");
@@ -48,12 +53,14 @@
   var slotBName = document.getElementById("slot-b-name");
   var slotBElo = document.getElementById("slot-b-elo");
 
+  var badgeDemo = document.getElementById("badge-demo");
   var badgeRound = document.getElementById("badge-round");
   var badgeMode = document.getElementById("badge-mode");
   var badgeCount = document.getElementById("badge-count");
 
   var roundInput = document.getElementById("round-input");
   var replaceRoundCheck = document.getElementById("replace-round");
+  var btnDemo = document.getElementById("btn-demo");
   var btnDrawPair = document.getElementById("btn-draw-pair");
   var btnDrawAll = document.getElementById("btn-draw-all");
   var btnReset = document.getElementById("btn-reset");
@@ -275,6 +282,66 @@
     return /^https:\/\//i.test(u) ? u : "";
   }
 
+  function makeDemoEmblem(tag, c1, c2) {
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'>" +
+      "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>" +
+      "<stop offset='0%' stop-color='" + c1 + "'/><stop offset='100%' stop-color='" + c2 + "'/>" +
+      "</linearGradient></defs>" +
+      "<rect x='4' y='4' width='88' height='88' rx='22' fill='#111018' stroke='url(#g)' stroke-width='3'/>" +
+      "<path d='M48 14L76 26v24c0 17-12 28-28 33C32 78 20 67 20 50V26z' fill='url(#g)' fill-opacity='.18' stroke='url(#g)' stroke-width='2'/>" +
+      "<text x='48' y='56' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='22' fill='#ffffff'>" + tag + "</text>" +
+      "</svg>";
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  var DEMO_TEAMS = [
+    { id: -9001, name: "Pig Squad", tag: "PIG", logoUrl: "../../assets/logo.png?v=20261228n", avgElo: 2140, monogram: "PIG" },
+    { id: -9002, name: "Oksy Team", tag: "OKSY", logoUrl: "../../assets/logo-oksy.png", avgElo: 2065, monogram: "OKSY" },
+    { id: -9003, name: "Vortex Five", tag: "VRTX", logoUrl: makeDemoEmblem("VRX", "#ef8fb8", "#9c56f6"), avgElo: 1990, monogram: "VRTX" },
+    { id: -9004, name: "Nova Strike", tag: "NOVA", logoUrl: makeDemoEmblem("NVA", "#e6c391", "#d97757"), avgElo: 1935, monogram: "NOVA" },
+    { id: -9005, name: "Wenth Team", tag: "WNTH", logoUrl: makeDemoEmblem("WTH", "#58c98a", "#2d9cdb"), avgElo: 1875, monogram: "WNTH" },
+    { id: -9006, name: "Razor Clutch", tag: "RZR", logoUrl: makeDemoEmblem("RZR", "#ff5c77", "#ff9e5e"), avgElo: 1810, monogram: "RZR" },
+    { id: -9007, name: "Apex Rush", tag: "APEX", logoUrl: makeDemoEmblem("APX", "#6ee7b7", "#3b82f6"), avgElo: 1745, monogram: "APEX" },
+    { id: -9008, name: "Zero Ping", tag: "ZERO", logoUrl: makeDemoEmblem("ZRO", "#f472b6", "#e6c391"), avgElo: 1660, monogram: "ZERO" }
+  ];
+
+  function defaultRoundLabelFor(n) {
+    if (n <= 2) return "Finał";
+    if (n <= 4) return "Półfinał";
+    if (n <= 8) return "Ćwierćfinał";
+    if (n <= 16) return "1/8 finału";
+    return "Runda 1";
+  }
+
+  function pluralDruzyny(n) {
+    if (n === 1) return "drużyna";
+    var d = n % 10, h = n % 100;
+    if (d >= 2 && d <= 4 && !(h >= 12 && h <= 14)) return "drużyny";
+    return "drużyn";
+  }
+
+  function syncRoundPresets() {
+    document.querySelectorAll(".preset-btn").forEach(function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-round") === roundLabel);
+    });
+  }
+
+  function applyAutoRoundLabel() {
+    if (!roundAuto || !approvedTeams.length) return;
+    roundLabel = defaultRoundLabelFor(approvedTeams.length);
+    if (roundInput) roundInput.value = roundLabel;
+    syncRoundPresets();
+  }
+
+  function toggleDemoMode(force) {
+    if (isAnimating) return;
+    var next = typeof force === "boolean" ? force : !demoMode;
+    demoMode = next;
+    approvedTeams = demoMode ? DEMO_TEAMS.slice() : realApprovedTeams.slice();
+    resetDraw(true);
+    toast(demoMode ? "Załadowano 8 testowych drużyn (podgląd na żywo)" : "Przywrócono listę drużyn z Supabase");
+  }
+
   function loadApprovedTeams() {
     if (!supaUrl || !supaKey) return;
     fetch(
@@ -284,7 +351,7 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
     }).then(function (rows) {
-      approvedTeams = (Array.isArray(rows) ? rows : []).map(function (row) {
+      realApprovedTeams = (Array.isArray(rows) ? rows : []).map(function (row) {
         var players = Array.isArray(row.players) ? row.players : [];
         var elos = players
           .filter(function (p) { return p && !p.is_sub && p.faceit_elo != null && !isNaN(Number(p.faceit_elo)); })
@@ -299,7 +366,10 @@
           monogram: teamMonogram(row)
         };
       });
-      resetDraw(true);
+      if (!demoMode) {
+        approvedTeams = realApprovedTeams.slice();
+        resetDraw(true);
+      }
     }).catch(function () {
       toast("Nie udało się pobrać zatwierdzonych drużyn z Supabase");
       renderAll();
@@ -509,9 +579,17 @@
     });
 
     if (!displayList.length) {
-      var empty = document.createElement("p");
-      empty.style.cssText = "color:var(--muted);text-align:center;margin:20px 10px;font-size:13px";
-      empty.textContent = "Brak zatwierdzonych drużyn (status = 'approved') w Supabase.";
+      var empty = document.createElement("div");
+      empty.className = "pool-empty";
+      var msg = document.createElement("p");
+      msg.textContent = "Brak zatwierdzonych drużyn (status = 'approved') w Supabase.";
+      empty.appendChild(msg);
+      var demoBtn = document.createElement("button");
+      demoBtn.type = "button";
+      demoBtn.className = "pool-empty-btn";
+      demoBtn.textContent = "Załaduj 8 testowych drużyn";
+      demoBtn.addEventListener("click", function () { toggleDemoMode(true); });
+      empty.appendChild(demoBtn);
       poolList.appendChild(empty);
     }
     if (poolCounter) poolCounter.textContent = "Pozostało " + remaining + " / " + displayList.length;
@@ -524,7 +602,8 @@
     for (var i = 0; i < total; i++) {
       var card = document.createElement("article");
       var isRevealed = i < revealedCount;
-      card.className = "pair-card" + (isRevealed ? "" : " is-empty");
+      var isLatest = isRevealed && i === revealedCount - 1;
+      card.className = "pair-card" + (isRevealed ? "" : " is-empty") + (isLatest ? " is-latest" : "");
 
       var head = document.createElement("div");
       head.className = "pair-head";
@@ -578,19 +657,35 @@
       card.appendChild(row);
       pairsList.appendChild(card);
     }
+    var latestEl = pairsList.querySelector(".pair-card.is-latest");
+    if (latestEl && latestEl.scrollIntoView) {
+      try { latestEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) { /* starsze przeglądarki */ }
+    }
     if (pairsCounter) pairsCounter.textContent = revealedCount + " / " + total;
   }
 
   function syncControls() {
     var total = drawPlan.length;
     var done = total > 0 && revealedCount >= total;
+    var pct = total > 0 ? Math.round((revealedCount / total) * 100) : 0;
+    document.body.classList.toggle("is-drawing", isAnimating);
+    if (stageBar) stageBar.style.width = pct + "%";
+    if (badgeDemo) badgeDemo.hidden = !demoMode;
     if (badgeRound) badgeRound.textContent = roundLabel;
     if (badgeMode) badgeMode.textContent = drawMode === "seeded" ? "Koszyki ELO" : "Pełne losowanie";
-    if (badgeCount) badgeCount.textContent = approvedTeams.length + " drużyn";
+    if (badgeCount) badgeCount.textContent = approvedTeams.length + " " + pluralDruzyny(approvedTeams.length);
+    if (btnDemo) {
+      btnDemo.disabled = isAnimating;
+      btnDemo.classList.toggle("is-active", demoMode);
+      btnDemo.textContent = demoMode ? ("Wróć do bazy (" + realApprovedTeams.length + ")") : "Testowe drużyny";
+    }
     if (btnDrawPair) btnDrawPair.disabled = isAnimating || total === 0 || done;
     if (btnDrawAll) btnDrawAll.disabled = isAnimating || total === 0 || done;
     if (btnReset) btnReset.disabled = isAnimating || (revealedCount === 0 && stageBanner.hidden);
-    if (btnPublish) btnPublish.disabled = isAnimating || !done;
+    if (btnPublish) {
+      btnPublish.disabled = isAnimating || !done || demoMode;
+      btnPublish.textContent = demoMode ? "Tryb testowy (bez zapisu)" : "Zapisz i wyślij na Discorda";
+    }
   }
 
   function renderAll() {
@@ -602,16 +697,22 @@
   function resetDraw(quiet) {
     cancelAnim = true;
     isAnimating = false;
+    applyAutoRoundLabel();
     drawPlan = buildDrawPlan(approvedTeams, drawMode);
     revealedCount = 0;
     setSlotCard("a", null, "", false);
     setSlotCard("b", null, "", false);
-    if (stageKicker) stageKicker.textContent = approvedTeams.length ? "Gotowe do losowania" : "Brak drużyn";
+    if (stageKicker) {
+      stageKicker.textContent = approvedTeams.length
+        ? (demoMode ? "Tryb testowy · Gotowe do losowania" : "Gotowe do losowania")
+        : "Brak drużyn";
+    }
     if (stageSub) {
       stageSub.textContent = approvedTeams.length
-        ? "Kliknij „Losuj kolejną parę” lub „Wylosuj całą drabinkę”"
-        : "Zatwierdź drużyny przez bota na Discordzie, aby rozpocząć losowanie.";
+        ? "Kliknij „Losuj kolejną parę” (Spacja) lub „Wylosuj całą drabinkę”"
+        : "Zatwierdź drużyny w Supabase albo włącz „Testowe drużyny”, aby zobaczyć podgląd.";
     }
+    if (stageMatchup) stageMatchup.hidden = true;
     if (stageBanner) stageBanner.hidden = true;
     renderAll();
     if (!quiet) toast("Losowanie zresetowane");
@@ -717,12 +818,13 @@
     isAnimating = true;
     cancelAnim = false;
     if (stageBanner) stageBanner.hidden = true;
+    if (stageMatchup) stageMatchup.hidden = true;
     syncControls();
 
     var pair = drawPlan[revealedCount];
     var matchNo = revealedCount + 1;
-    if (stageKicker) stageKicker.textContent = "Losowanie meczu " + matchNo + " z " + drawPlan.length;
-    if (stageSub) stageSub.textContent = roundLabel + " · losowanie w toku…";
+    if (stageKicker) stageKicker.textContent = roundLabel + " · Mecz " + matchNo + " z " + drawPlan.length;
+    if (stageSub) stageSub.textContent = "Losowanie pary na żywo…";
 
     setSlotCard("a", null, "", false);
     setSlotCard("b", null, "", false);
@@ -738,10 +840,19 @@
       var candsB = remainingCandidates().filter(function (t) { return t.id !== pair.team1.id; });
       await spinSlot("b", candsB.length ? candsB : candsA, pair.team2, 1450);
       if (cancelAnim) { isAnimating = false; syncControls(); return; }
-      if (stageSub) stageSub.textContent = (pair.team1.tag ? "[" + pair.team1.tag + "] " : "") + pair.team1.name + " vs " + (pair.team2.tag ? "[" + pair.team2.tag + "] " : "") + pair.team2.name;
+      var matchTitle = (pair.team1.tag ? "[" + pair.team1.tag + "] " : "") + pair.team1.name + "  VS  " + (pair.team2.tag ? "[" + pair.team2.tag + "] " : "") + pair.team2.name;
+      if (stageSub) stageSub.textContent = "Mecz #" + matchNo + " · Best of 3";
+      if (stageMatchup) {
+        stageMatchup.textContent = matchTitle;
+        stageMatchup.hidden = false;
+      }
     } else {
       setSlotCard("b", null, "is-locked", true);
       if (stageSub) stageSub.textContent = pair.team1.name + " otrzymuje wolny los (BYE) i przechodzi dalej!";
+      if (stageMatchup) {
+        stageMatchup.textContent = (pair.team1.tag ? "[" + pair.team1.tag + "] " : "") + pair.team1.name + "  →  WOLNY LOS";
+        stageMatchup.hidden = false;
+      }
     }
 
     revealedCount++;
@@ -758,9 +869,10 @@
     isAnimating = true;
     cancelAnim = false;
     if (stageBanner) stageBanner.hidden = true;
+    if (stageMatchup) stageMatchup.hidden = true;
     syncControls();
 
-    if (stageKicker) stageKicker.textContent = "Automatyczne losowanie drabinki";
+    if (stageKicker) stageKicker.textContent = roundLabel + " · Losowanie drabinki";
     while (revealedCount < drawPlan.length && !cancelAnim) {
       var pair = drawPlan[revealedCount];
       if (stageSub) stageSub.textContent = "Mecz " + (revealedCount + 1) + " z " + drawPlan.length;
@@ -770,6 +882,7 @@
       revealedCount++;
       renderPool(pair.team1.id);
       renderPairs();
+      syncControls();
       await sleep(360);
     }
 
@@ -777,13 +890,21 @@
     if (!cancelAnim) {
       launchConfetti(85);
       if (stageKicker) stageKicker.textContent = "Wszystkie pary wylosowane!";
-      if (stageSub) stageSub.textContent = "Gotowe do zapisu i publikacji na Discordzie.";
+      if (stageSub) {
+        stageSub.textContent = demoMode
+          ? "Podgląd trybu testowego gotowy — wciśnij H dla pełnego kadru OBS."
+          : "Gotowe do zapisu i publikacji na Discordzie.";
+      }
     }
     renderAll();
   }
 
   /* Zapis przez bezpieczną Edge Function (service_role + DISCORD_WEBHOOK_URL tylko po stronie serwera) */
   function publishDraw() {
+    if (demoMode) {
+      toast("Tryb testowy — wróć do bazy, aby zapisać prawdziwe losowanie");
+      return;
+    }
     if (isAnimating || revealedCount < drawPlan.length || !drawPlan.length) return;
     if (!auth) { showAuthGate("Sesja wygasła — zaloguj się ponownie."); return; }
 
@@ -842,6 +963,7 @@
   }
 
   /* Obsługa przycisków */
+  if (btnDemo) btnDemo.addEventListener("click", function () { toggleDemoMode(); });
   if (btnDrawPair) btnDrawPair.addEventListener("click", drawNextPair);
   if (btnDrawAll) btnDrawAll.addEventListener("click", drawAllPairs);
   if (btnReset) btnReset.addEventListener("click", function () { resetDraw(false); });
@@ -849,21 +971,19 @@
 
   if (roundInput) {
     roundInput.addEventListener("input", function () {
+      roundAuto = false;
       roundLabel = roundInput.value.trim() || "Ćwierćfinał";
-      document.querySelectorAll(".preset-btn").forEach(function (b) {
-        b.classList.toggle("is-active", b.getAttribute("data-round") === roundLabel);
-      });
+      syncRoundPresets();
       renderPairs();
       syncControls();
     });
   }
   document.querySelectorAll(".preset-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
+      roundAuto = false;
       roundLabel = btn.getAttribute("data-round") || "Ćwierćfinał";
       if (roundInput) roundInput.value = roundLabel;
-      document.querySelectorAll(".preset-btn").forEach(function (b) {
-        b.classList.toggle("is-active", b === btn);
-      });
+      syncRoundPresets();
       renderPairs();
       syncControls();
     });
@@ -893,7 +1013,11 @@
   document.addEventListener("keydown", function (e) {
     var t = e.target;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
-    if (e.key === "h" || e.key === "H") toggleObsMode();
+    if (e.key === "h" || e.key === "H") { toggleObsMode(); return; }
+    if (e.code === "Space" && (!studio || !studio.hidden) && !(t && t.tagName === "BUTTON")) {
+      e.preventDefault();
+      drawNextPair();
+    }
   });
 
   initAuth();
