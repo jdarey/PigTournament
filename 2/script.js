@@ -161,7 +161,7 @@
         if (!/^(data:image\/|https?:\/\/)/i.test(logo)) logo = "";
         var size = Number(s.size);
         if (!isFinite(size) || size <= 0) size = 40;
-        size = Math.max(16, Math.min(96, Math.round(size)));
+        size = Math.max(16, Math.min(280, Math.round(size)));
         return {
           name: String(s.name || "").slice(0, 80),
           logo: logo,
@@ -1178,6 +1178,59 @@
     });
   }
 
+  var sponsorTrimCache = {};
+  function trimLogoCanvas(img, maxW, maxH) {
+    var w = img.naturalWidth || img.width || 1;
+    var h = img.naturalHeight || img.height || 1;
+    var aScale = Math.min(1, 900 / w, 360 / h);
+    var aw = Math.max(1, Math.round(w * aScale));
+    var ah = Math.max(1, Math.round(h * aScale));
+    var c = document.createElement("canvas");
+    c.width = aw;
+    c.height = ah;
+    var ctx = c.getContext("2d");
+    ctx.drawImage(img, 0, 0, aw, ah);
+    var sx = 0, sy = 0, sw = aw, sh = ah;
+    try {
+      var px = ctx.getImageData(0, 0, aw, ah).data;
+      var minX = aw, minY = ah, maxX = -1, maxY = -1;
+      for (var y = 0; y < ah; y++) {
+        for (var x = 0; x < aw; x++) {
+          var i = (y * aw + x) * 4;
+          if (px[i + 3] <= 12) continue;
+          if (px[i] > 242 && px[i + 1] > 242 && px[i + 2] > 242) continue;
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+      if (maxX >= minX && maxY >= minY) {
+        var padX = Math.round((maxX - minX + 1) * 0.05);
+        var padY = Math.round((maxY - minY + 1) * 0.1);
+        var nx = Math.max(0, minX - padX);
+        var ny = Math.max(0, minY - padY);
+        var ex = Math.min(aw - 1, maxX + padX);
+        var ey = Math.min(ah - 1, maxY + padY);
+        var nw = ex - nx + 1, nh = ey - ny + 1;
+        if (nw < aw * 0.98 || nh < ah * 0.98) { sx = nx; sy = ny; sw = nw; sh = nh; }
+      }
+    } catch (e) { /* brak dostępu do canvas — zostaje całe logo */ }
+    var outScale = Math.min(1, maxW / sw, maxH / sh);
+    var cw = Math.max(1, Math.round(sw * outScale));
+    var ch = Math.max(1, Math.round(sh * outScale));
+    var out = document.createElement("canvas");
+    out.width = cw;
+    out.height = ch;
+    out.getContext("2d").drawImage(c, sx, sy, sw, sh, 0, 0, cw, ch);
+    return out;
+  }
+  function logoDataUrl(canvas) {
+    var out = canvas.toDataURL("image/webp", 0.9);
+    if (out.indexOf("data:image/webp") !== 0) out = canvas.toDataURL("image/png");
+    return out;
+  }
+
   function renderSponsors() {
     var box = document.getElementById("sponsor-logos");
     if (!box) return;
@@ -1188,7 +1241,7 @@
       return;
     }
     list.forEach(function (item) {
-      var size = Math.max(16, Math.min(96, Number(item.size) || 40));
+      var size = Math.max(16, Math.min(280, Number(item.size) || 40));
       var name = String(item.name || "").trim();
       var logo = String(item.logo || "").trim();
       var node;
@@ -1200,6 +1253,15 @@
         img.style.height = size + "px";
         img.loading = "lazy";
         img.decoding = "async";
+        img.addEventListener("load", function () {
+          if (img.getAttribute("data-trim") === "1") return;
+          img.setAttribute("data-trim", "1");
+          try {
+            var trimmed = sponsorTrimCache[logo] || logoDataUrl(trimLogoCanvas(img, 1000, 400));
+            sponsorTrimCache[logo] = trimmed;
+            if (trimmed && trimmed !== img.src) img.src = trimmed;
+          } catch (e) { /* bez przycinania */ }
+        });
         img.addEventListener("error", function () {
           var fb = el("span", "sponsor-logo", name || "Logo");
           fb.style.height = Math.max(36, size) + "px";
@@ -1262,7 +1324,7 @@
     wrap.appendChild(span);
     var input = type === "area" ? el("textarea") : el("input");
     if (type !== "area") input.type = type === "date" ? "date" : type === "time" ? "time" : type === "url" ? "url" : type === "number" ? "number" : type === "datetime" ? "datetime-local" : "text";
-    if (type === "number") { input.min = "16"; input.max = "96"; input.step = "2"; }
+    if (type === "number") { input.min = "16"; input.max = "280"; input.step = "2"; }
     input.setAttribute("data-key", key);
     var value = getPath(data, key);
     if (type === "date") input.value = /^\d{4}-\d{2}-\d{2}$/.test(value || "") ? value : "";
@@ -1477,19 +1539,11 @@
       var img = new Image();
       img.onerror = function () { done("Nie udało się odczytać obrazu"); };
       img.onload = function () {
-        var w = img.naturalWidth || img.width || 1;
-        var h = img.naturalHeight || img.height || 1;
-        var scale = Math.min(1, 640 / w, 240 / h);
-        var cw = Math.max(1, Math.round(w * scale));
-        var ch = Math.max(1, Math.round(h * scale));
-        var canvas = document.createElement("canvas");
-        canvas.width = cw;
-        canvas.height = ch;
-        var ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, cw, ch);
-        var out = canvas.toDataURL("image/webp", 0.9);
-        if (out.indexOf("data:image/webp") !== 0) out = canvas.toDataURL("image/png");
-        done(null, out);
+        try {
+          done(null, logoDataUrl(trimLogoCanvas(img, 1000, 400)));
+        } catch (e) {
+          done("Nie udało się przetworzyć obrazu");
+        }
       };
       img.src = String(reader.result);
     };
@@ -1501,7 +1555,7 @@
     sec.appendChild(repeatList("sponsors", function (box, i) {
       var g = el("div", "af-grid");
       g.appendChild(field("Nazwa", "sponsors." + i + ".name", "text"));
-      g.appendChild(field("Wysokość logo (px, 16–96)", "sponsors." + i + ".size", "number"));
+      g.appendChild(field("Wysokość logo (px, 16–280)", "sponsors." + i + ".size", "number"));
       g.appendChild(wide(field("Link (opcjonalnie)", "sponsors." + i + ".url", "url")));
       box.appendChild(g);
 
