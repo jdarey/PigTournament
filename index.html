@@ -117,7 +117,7 @@
           <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
           <span class="label">Kto gra</span>
           <h2 data-edit="info.1.title">Drużyny</h2>
-          <p data-edit="info.1.text">8 drużyn po 5 graczy + 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2.</p>
+          <p data-edit="info.1.text">8 drużyn po 5 graczy i opcjonalnie 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2.</p>
         </article>
         <article>
           <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></span>
@@ -148,14 +148,14 @@
       <header class="sec-head">
         <p class="eyebrow">Droga do finału</p>
         <h2 class="sec-title">Od zgłoszenia do finału</h2>
-        <p class="sec-desc">Cztery kroki dzielą twoją ekipę od finału. Każdy następny przybliża was do tytułu.</p>
+        <p class="sec-desc">Od zebrania składu do meczu o tytuł. Każdy krok przybliża was do finału.</p>
       </header>
       <ol class="steps">
         <li class="step">
           <span class="step-num">01</span>
           <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
           <h3>Zbierz skład</h3>
-          <p>Pięciu graczy i 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 meczów CS2.</p>
+          <p>Pięciu graczy i 1–2 rezerwowych (opcjonalnie). Każdy gracz musi mieć konto FACEIT i min. 75 meczów CS2.</p>
         </li>
         <li class="step">
           <span class="step-num">02</span>
@@ -195,7 +195,7 @@
           <div class="tl-time" data-edit="schedule.0.time">17:30</div>
           <div class="tl-body">
             <h3 data-edit="schedule.0.title">Odprawa kapitanów</h3>
-            <p data-edit="schedule.0.text">Wpadnij na kanał głosowy Turniej VC. Potwierdzamy składy i losujemy pary ćwierćfinałów.</p>
+            <p data-edit="schedule.0.text">Wpadnij na kanał głosowy Turniej VC. Potwierdzamy składy i sprawdzamy pary ćwierćfinałów — ustawiamy je według średniego ELO.</p>
           </div>
           <span class="tl-tag" data-edit="schedule.0.tag">Przed grą</span>
         </li>
@@ -203,7 +203,7 @@
           <div class="tl-time" data-edit="schedule.1.time">18:00</div>
           <div class="tl-body">
             <h3 data-edit="schedule.1.title">Ćwierćfinały</h3>
-            <p data-edit="schedule.1.text">Cztery mecze do jednej wygranej mapy (BO1). Godzinę meczu ustalacie na kanale #umawianie-terminów.</p>
+            <p data-edit="schedule.1.text">Cztery mecze do jednej wygranej mapy (BO1). Dokładną godzinę swojego meczu ustalacie na kanale #umawianie-terminów.</p>
           </div>
           <span class="tl-tag" data-edit="schedule.1.tag">BO1</span>
         </li>
@@ -292,7 +292,7 @@
         <aside class="bracket-teaser" aria-label="Drabinka turnieju">
           <p class="eyebrow">Drabinka</p>
           <h3>Od ćwierćfinału do finału</h3>
-          <p class="tiny">Drabinka od ćwierćfinałów po finał: 8 drużyn i 7 meczów. Składy i wyniki uzupełniamy na bieżąco, a w symulatorze możesz wybrać własnych zwycięzców.</p>
+          <p class="tiny">Drabinka od ćwierćfinałów po finał: 8 drużyn i 7 meczów. Zatwierdzone drużyny trafiają do par według średniego ELO, a składy i wyniki uzupełniamy na bieżąco. W symulatorze możesz wybrać własnych zwycięzców.</p>
           <a class="btn btn-primary" href="drabinka.html">Zobacz drabinkę
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
@@ -322,6 +322,10 @@
           <div><b><span class="dc-hash">#</span>drabinka</b><p>Pary, wyniki i godziny meczów.</p></div>
         </li>
         <li class="dc-card">
+          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
+          <div><b><span class="dc-hash">#</span>lista-drużyn</b><p>Zatwierdzone drużyny i ich składy.</p></div>
+        </li>
+        <li class="dc-card">
           <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg></span>
           <div><b><span class="dc-hash">#</span>ogłoszenia</b><p>Najważniejsze informacje od organizatora.</p></div>
         </li>
@@ -335,7 +339,7 @@
         </li>
         <li class="dc-card">
           <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg></span>
-          <div><b><span class="dc-hash">#</span>stremy</b><p>Transmisje na żywo z turnieju.</p></div>
+          <div><b><span class="dc-hash">#</span>stremy</b><p>Linki do streama na Twitchu i YouTube.</p></div>
         </li>
         <li class="dc-card">
           <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span>
@@ -350,11 +354,11 @@
     <div class="wrap">
       <header class="sec-head">
         <p class="eyebrow">Regulamin w skrócie</p>
-        <h2 class="sec-title">Pięć zasad fair play</h2>
-        <p class="sec-desc">Krótka lista rzeczy, o których warto pamiętać przed pierwszym gwizdkiem. Pełny regulamin jest na kanale #regulamin.</p>
+        <h2 class="sec-title">Pięć zasad turnieju</h2>
+        <p class="sec-desc">Krótka lista rzeczy, o których warto pamiętać przed pierwszym meczem. Pełny regulamin jest na kanale #regulamin.</p>
       </header>
       <ol class="rules">
-        <li><span class="rule-num">01</span><p><b>Skład:</b> pięciu graczy i 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 meczów CS2. Jeden gracz gra tylko w jednej drużynie.</p></li>
+        <li><span class="rule-num">01</span><p><b>Skład:</b> pięciu graczy i 1–2 rezerwowych (opcjonalnie). Każdy gracz musi mieć konto FACEIT i min. 75 meczów CS2. Jeden gracz gra tylko w jednej drużynie.</p></li>
         <li><span class="rule-num">02</span><p><b>Punktualność:</b> o 17:30 jesteś na kanale głosowym Turniej VC. Spóźnienie powyżej 10 minut może oznaczać walkower.</p></li>
         <li><span class="rule-num">03</span><p><b>Veto map:</b> przed meczem kapitanowie banują mapy z puli. Ćwierćfinały gramy BO1, półfinały i finał BO3.</p></li>
         <li><span class="rule-num">04</span><p><b>Wynik:</b> kapitan zwycięskiej drużyny wrzuca zrzut ekranu z wynikiem na kanał #drabinka.</p></li>
@@ -489,7 +493,7 @@
         </ol>
         <div class="signup-actions">
           <a class="btn btn-ghost" id="signup-link" href="https://discord.gg/DtMWKqE5pa" target="_blank" rel="noopener" data-edit="signup.label">Otwórz Discord</a>
-          <span class="tiny" data-edit="signup.note">Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie masz serwera? Dołącz: discord.gg/DtMWKqE5pa</span>
+          <span class="tiny" data-edit="signup.note">Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie ma cię jeszcze na serwerze? Dołącz: discord.gg/DtMWKqE5pa</span>
         </div>
         <p class="signup-note" data-edit="signup.foot">Gramy wesoło, ale fair. Szacunek dla rywali obowiązuje od pierwszej rundy.</p>
       </div>
@@ -582,6 +586,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="supabase-config.js"></script>
-  <script src="script.js?v=20261228h"></script>
+  <script src="script.js?v=20261228i"></script>
 </body>
 </html>
