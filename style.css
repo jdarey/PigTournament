@@ -2579,3 +2579,22 @@ html.anim .teams.is-in .team:nth-child(8) { animation-delay: .49s; }
   .nav-links { gap: 0; }
   .nav-links a { font-size: 14px; letter-spacing: 0; }
 }
+
+/* Wyśrodkowane kafelki: pula map, linki społeczności, siatka Discord */
+.mapbox .label { display: flex; justify-content: center; }
+.mapbox .tiny { text-align: center; }
+.maps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.maps li { flex: 0 0 116px; width: 116px; }
+@media (max-width: 560px) {
+  .maps li { flex-basis: 100px; width: 100px; }
+}
+.live-links { display: grid; grid-template-columns: repeat(2, max-content); gap: 8px; }
+.sponsor-logos { justify-content: center; }
+.discord-grid { display: flex; flex-wrap: wrap; justify-content: center; }
+.dc-card { flex: 0 1 calc(25% - 10.5px); }
+@media (max-width: 900px) {
+  .dc-card { flex-basis: calc(50% - 7px); }
+}
+@media (max-width: 560px) {
+  .dc-card { flex-basis: 100%; }
+}
