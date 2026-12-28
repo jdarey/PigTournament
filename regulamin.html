@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regulamin turnieju i polityka prywatności (RODO) — PIG TOURNAMENT</title>
+  <meta name="description" content="Regulamin turnieju CS2 PIG TOURNAMENT oraz polityka prywatności i klauzula informacyjna RODO. Wersja do czytania i wydruku.">
+  <meta name="theme-color" content="#070709">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 28px 16px 48px; background: #060606; color: #111;
+      font: 400 14px/1.6 "Segoe UI", Arial, sans-serif;
+    }
+    .bar {
+      max-width: 210mm; margin: 0 auto 18px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .back { color: #b7b7bb; font-size: 13px; text-decoration: none; }
+    .back:hover { color: #fff; }
+    .bar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      padding: 11px 18px; border-radius: 999px; border: 1px solid #2a2a2d;
+      background: transparent; color: #f2f2f2; font: 500 13px/1 "Segoe UI", Arial, sans-serif;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: #4a4a4f; }
+    .btn-primary { background: #ff4fa8; border-color: #ff4fa8; color: #12060c; font-weight: 600; }
+    .btn-primary:hover { background: #ff6db7; }
+
+    .paper {
+      max-width: 210mm; margin: 0 auto; background: #fff; color: #111;
+      padding: 18mm 18mm 16mm; border-radius: 4px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .5);
+    }
+    .doc-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding-bottom: 10px; border-bottom: 1.5px solid #111; margin-bottom: 18px;
+    }
+    .doc-brand { font: 700 15px/1 "Segoe UI", Arial, sans-serif; letter-spacing: .04em; }
+    .doc-brand span { color: #c2185b; }
+    .doc-meta { font-size: 11px; color: #444; text-align: right; line-height: 1.5; }
+    h1 {
+      margin: 0 0 4px; font: 700 19px/1.3 "Segoe UI", Arial, sans-serif;
+      letter-spacing: .02em; text-align: center; text-transform: uppercase;
+    }
+    .subtitle { margin: 0 0 14px; text-align: center; font-size: 13px; color: #222; }
+    .intro { margin: 0 0 16px; font-size: 12.5px; color: #222; }
+    h2 {
+      margin: 24px 0 10px; padding: 7px 10px; font: 700 13px/1.3 "Segoe UI", Arial, sans-serif;
+      letter-spacing: .06em; text-transform: uppercase; color: #111;
+      background: #f1f1f3; border-left: 3px solid #c2185b;
+    }
+    h3 {
+      margin: 16px 0 6px; font: 700 12.5px/1.35 "Segoe UI", Arial, sans-serif;
+      letter-spacing: .04em; text-transform: uppercase; color: #111;
+      border-bottom: 1px solid #ccc; padding-bottom: 3px;
+    }
+    .pt { margin: 0 0 7px; padding-left: 38px; text-indent: -38px; font-size: 12.5px; line-height: 1.58; color: #1b1b1b; }
+    .pt b { font-weight: 700; color: #111; }
+    .pt ul { margin: 4px 0 0; padding-left: 18px; text-indent: 0; }
+    .pt li { margin: 0 0 3px; }
+    .box {
+      margin: 14px 0 0; padding: 11px 13px; border: 1px solid #999; border-radius: 4px;
+      font-size: 11.5px; line-height: 1.55; color: #222; background: #fafafa;
+    }
+    .doc-foot { margin-top: 20px; padding-top: 8px; border-top: 1px solid #bbb; font-size: 10.5px; color: #555; text-align: center; }
+
+    @media (max-width: 640px) {
+      body { padding: 14px 8px 32px; }
+      .paper { padding: 20px 16px; }
+      .doc-head { flex-direction: column; align-items: flex-start; }
+      .doc-meta { text-align: left; }
+      .pt { padding-left: 0; text-indent: 0; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 14mm 15mm; }
+      body { background: #fff; padding: 0; font-size: 11px; }
+      .bar { display: none !important; }
+      .paper { max-width: none; padding: 0; box-shadow: none; border-radius: 0; }
+      h2, h3 { break-after: avoid; }
+      .pt { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bar">
+  <a class="back" href="index.html#regulamin">← Wróć do zasad turnieju</a>
+  <div class="bar-actions">
+    <button class="btn btn-primary" id="print-btn" type="button">Wydrukuj regulamin</button>
+    <a class="btn" href="index.html#zapisy">Zapisy</a>
+  </div>
+</div>
+
+<main class="paper" id="doc">
+  <header class="doc-head">
+    <div class="doc-brand">PIG TOURNAMENT<span>.</span></div>
+    <div class="doc-meta">
+      Turniej Counter-Strike 2<br>
+      Strona: pigtournament.podu.dev<br>
+      Discord: discord.gg/fKummHSbfQ
+    </div>
+  </header>
+
+  <h1>Regulamin Turnieju CS2 i Polityka Prywatności (RODO)</h1>
+  <p class="subtitle">„Pig TOURNAMENT” — wersja z 28 grudnia 2026 r.</p>
+
+  <p class="intro">
+    Zgłoszenie drużyny i udział w turnieju oznaczają akceptację Części I regulaminu.
+    Zasady przetwarzania danych osobowych opisuje Część II (klauzula informacyjna RODO).
+    Regulamin jest dostępny bezpłatnie na stronie pigtournament.podu.dev przez cały czas trwania turnieju.
+  </p>
+
+  <h2>Część I — Regulamin Turnieju</h2>
+
+  <h3>1. Postanowienia ogólne</h3>
+  <p class="pt"><b>1.1.</b> Organizatorem turnieju <b>„Pig TOURNAMENT”</b> (CS2) jest <b>Bartłomiej Pieróg</b>, kontakt: <b>pigtournament@gmail.com</b>.</p>
+  <p class="pt"><b>1.2.</b> Turniej <b>„Pig TOURNAMENT”</b> nie jest oficjalnie sponsorowany, wspierany ani powiązany z firmami <b>Valve Corporation</b> ani <b>FACEIT</b>.</p>
+  <p class="pt"><b>1.3.</b> Wszystkie mecze turniejowe rozgrywane są na platformie <b>FACEIT</b>. Każdy uczestnik musi posiadać aktywne konto FACEIT powiązane ze zgłoszonym profilem Steam.</p>
+  <p class="pt"><b>1.4.</b> Przed każdym meczem uczestnik zobowiązany jest uruchomić <b>FACEIT Anti-Cheata</b>. Gra bez aktywnego Anti-Cheata jest niedozwolona.</p>
+  <p class="pt"><b>1.5.</b> Kapitan, zgłaszając drużynę, oświadcza, że zapoznał z regulaminem wszystkich członków drużyny (w tym rezerwowych) i przekazał im jego treść.</p>
+
+  <h3>2. Warunki uczestnictwa i rejestracja drużyn</h3>
+  <p class="pt"><b>2.1.</b> Rejestracja odbywa się poprzez bota turniejowego na serwerze Discord <b>Pig TOURNAMENT</b> (kanał <code>#╠🎯︱zapisy</code>) i podlega końcowej akceptacji administracji.</p>
+  <p class="pt"><b>2.2.</b> Drużyna składa się z <b>5 podstawowych graczy</b> (w tym 1 kapitana) oraz opcjonalnie <b>do 2 rezerwowych</b>.</p>
+  <p class="pt"><b>2.3.</b> Każdy gracz musi posiadać <b>minimum 75 rozegranych meczów CS2 na FACEIT</b> w momencie zgłoszenia. Weryfikacja odbywa się automatycznie na podstawie podanego linku Steam (<code>SteamID64</code>).</p>
+  <p class="pt"><b>2.4.</b> Zabrania się zgłaszania tego samego gracza, konta Steam lub konta FACEIT w więcej niż jednej drużynie.</p>
+  <p class="pt"><b>2.5.</b> Zmiany w składzie lub dodanie rezerwowego po zatwierdzeniu drużyny wymagają zgody administracji.</p>
+  <p class="pt"><b>2.6.</b> Osoby poniżej 18. roku życia biorą udział w turnieju za wiedzą i zgodą rodzica lub opiekuna prawnego. Wobec osób poniżej 16. roku życia zgoda rodzica lub opiekuna jest wymagana także na przetwarzanie danych osobowych związanych z korzystaniem z usług internetowych (art. 8 RODO), w tym na udział w transmisjach z kamerą. Wzór oświadczenia jest dostępny na stronie (Zasady turnieju → „Oświadczenie o zgodzie rodzica”).</p>
+  <p class="pt"><b>2.7.</b> Udział w turnieju jest bezpłatny (wpisowe wynosi 0 zł).</p>
+
+  <h3>3. Przebieg rozgrywek i Fair Play</h3>
+  <p class="pt"><b>3.1.</b> Wszelkie formy oszukiwania, w tym używanie cheatów, exploitów, smurfingu oraz fałszowanie wyników, są surowo zabronione i skutkują natychmiastową dyskwalifikacją oraz banem.</p>
+  <p class="pt"><b>3.2.</b> Drużyny zobowiązane są do punktualności i przestrzegania ustalonych terminów meczów. Problemy techniczne należy niezwłocznie zgłaszać organizatorom.</p>
+  <p class="pt"><b>3.3.</b> Wyniki meczów należy raportować uczciwie na kanale <code>#wyniki</code> zgodnie z procedurą turniejową.</p>
+  <p class="pt"><b>3.4.</b> Uczestników obowiązuje wzajemny szacunek — zakazane jest nękanie, obrażanie, dyskryminacja oraz publikowanie treści NSFW.</p>
+  <p class="pt"><b>3.5.</b> Spóźnienie drużyny powyżej 15 minut bez wcześniejszego zgłoszenia organizatorowi może skutkować walkowerem i wykluczeniem z turnieju.</p>
+
+  <h3>4. Nazwa, tag i logo drużyny</h3>
+  <p class="pt"><b>4.1.</b> Kapitan, zgłaszając drużynę, oświadcza, że drużyna posiada prawo do wykorzystania podanej nazwy, tagu oraz <b>logo drużyny</b>, i że nie naruszają one praw autorskich, znaków towarowych ani dóbr osobistych osób trzecich.</p>
+  <p class="pt"><b>4.2.</b> Zabrania się przesyłania nazw, tagów i logotypów zawierających treści wulgarne, nielegalne, nienawistne lub obraźliwe.</p>
+  <p class="pt"><b>4.3.</b> Zgłaszając drużynę, kapitan udziela organizatorowi <b>nieodpłatnej, niewyłącznej licencji</b> na wykorzystanie nazwy, tagu, logo oraz publicznych statystyk drużyny (LVL, ELO, liczba meczów FACEIT) w celach związanych z organizacją i promocją turnieju — na serwerze Discord, stronie internetowej <b>Pig TOURNAMENT</b>, grafikach oraz transmisjach.</p>
+  <p class="pt"><b>4.4.</b> Administracja zastrzega sobie prawo do odrzucenia lub usunięcia logo naruszającego regulamin.</p>
+  <p class="pt"><b>4.5.</b> Zgoda na publikację logo i nazwy drużyny jest dobrowolna i może zostać wycofana w dowolnym momencie (wiadomość na <b>pigtournament@gmail.com</b> lub kontakt z administracją na Discordzie). Organizator usunie logo bez zbędnej zwłoki, nie później niż w ciągu 14 dni. Cofnięcie zgody nie wpływa na zgodność z prawem wcześniejszego przetwarzania.</p>
+
+  <h3>5. Transmisje i wizerunek</h3>
+  <p class="pt"><b>5.1.</b> Wybrane mecze mogą być transmitowane na Twitchu i YouTube oraz nagrywane i udostępniane. Transmisje mogą zawierać nicki, awatary, statystyki i przebieg gry.</p>
+  <p class="pt"><b>5.2.</b> Obraz z kamerki jest całkowicie dobrowolny. Osoby pełnoletnie decydują o swoim wizerunku samodzielnie (art. 81 prawa autorskiego). Osoby poniżej 18. roku życia potrzebują pisemnej zgody rodzica lub opiekuna prawnego (wzór oświadczenia na stronie). Zgodę można wycofać w dowolnym momencie.</p>
+  <p class="pt"><b>5.3.</b> Organizator nie odpowiada za treści publikowane przez uczestników na ich własnych kanałach i profilach.</p>
+
+  <h3>6. Sankcje, reklamacje i postanowienia końcowe</h3>
+  <p class="pt"><b>6.1.</b> Naruszenie regulaminu może skutkować ostrzeżeniem, zawieszeniem, dyskwalifikacją z turnieju lub trwałym banem na serwerze Discord.</p>
+  <p class="pt"><b>6.2.</b> Decyzje organizatorów w sprawach sportowych (wyniki, walkowery, sankcje) są ostateczne. Uczestnik może złożyć odwołanie na adres <b>pigtournament@gmail.com</b> w ciągu 7 dni od decyzji; organizator odpowiada w ciągu 14 dni. Punkt ten nie ogranicza ustawowych praw uczestnika.</p>
+  <p class="pt"><b>6.3.</b> Administracja zastrzega sobie prawo do zmiany regulaminu. O zmianach uczestnicy są informowani na Discordzie oraz na stronie. Zmiany nie działają wstecz i nie naruszają praw nabytych przez uczestników.</p>
+  <p class="pt"><b>6.4.</b> Reklamacje dotyczące działania strony, bota lub serwera Discord można składać na adres <b>pigtournament@gmail.com</b>. Organizator rozpatruje reklamację w ciągu 14 dni.</p>
+  <p class="pt"><b>6.5.</b> Regulamin nie wyłącza ani nie ogranicza praw uczestnika wynikających z bezwzględnie obowiązujących przepisów prawa, w tym praw konsumenta.</p>
+  <p class="pt"><b>6.6.</b> Prawem właściwym jest prawo polskie. Spory rozstrzyga sąd właściwy zgodnie z przepisami prawa.</p>
+
+  <h2>Część II — Polityka prywatności i klauzula informacyjna RODO</h2>
+
+  <h3>1. Administrator danych</h3>
+  <p class="pt">Administratorem danych osobowych przetwarzanych w związku z turniejem <b>„Pig TOURNAMENT”</b> jest <b>Bartłomiej Pieróg</b>. Kontakt w sprawach danych osobowych: <b>pigtournament@gmail.com</b> lub administracja serwera Discord <b>Pig TOURNAMENT</b>.</p>
+
+  <h3>2. Zakres i źródło danych</h3>
+  <p class="pt">W ramach rejestracji i obsługi turnieju przetwarzamy wyłącznie dane niezbędne do jego organizacji:</p>
+  <p class="pt"><b>a)</b> identyfikator Discord (<code>user_id</code>) oraz nick na serwerze Discord,</p>
+  <p class="pt"><b>b)</b> link do profilu Steam (<code>SteamID64</code>),</p>
+  <p class="pt"><b>c)</b> powiązany profil FACEIT oraz publiczne statystyki CS2 (LVL, ELO, liczba meczów),</p>
+  <p class="pt"><b>d)</b> nazwę, tag oraz opcjonalnie logo drużyny,</p>
+  <p class="pt"><b>e)</b> datę i godzinę akceptacji regulaminu oraz zgody na wykorzystanie logo,</p>
+  <p class="pt"><b>f)</b> opcjonalnie wizerunek (kamerka) i głos w transmisjach — wyłącznie na podstawie zgody,</p>
+  <p class="pt"><b>g)</b> dane techniczne (adres IP, logi serwera) przetwarzane przez dostawców usług w celu zapewnienia bezpieczeństwa i działania usług.</p>
+  <p class="pt">Dane pochodzą od uczestnika (bot Discord, serwer Discord), z publicznych profili Steam i FACEIT oraz od dostawców usług technicznych.</p>
+
+  <h3>3. Cele i podstawy prawne przetwarzania</h3>
+  <p class="pt"><b>a)</b> organizacja i przeprowadzenie turnieju, weryfikacja wymogów (min. 75 meczów CS2 na FACEIT, brak duplikatów), kontakt z kapitanami i drużynami, publikacja listy drużyn, składów i wyników na Discordzie oraz stronie WWW — art. 6 ust. 1 lit. b RODO (niezbędność do udziału w turnieju) oraz art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes organizatora: zapewnienie uczciwej rywalizacji);</p>
+  <p class="pt"><b>b)</b> publikacja logo i materiałów drużyny, wizerunku oraz transmisji z kamerki — art. 6 ust. 1 lit. a RODO (zgoda);</p>
+  <p class="pt"><b>c)</b> ustalenie, dochodzenie lub obrona roszczeń — art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes organizatora).</p>
+
+  <h3>4. Dobrowolność podania danych</h3>
+  <p class="pt">Podanie danych jest dobrowolne, ale niezbędne do udziału w turnieju — ich niepodanie uniemożliwia rejestrację drużyny i grę (art. 13 ust. 2 lit. e RODO). Zgoda na publikację logo oraz na udział w transmisjach z kamerą jest w pełni dobrowolna i nie jest warunkiem udziału w turnieju.</p>
+
+  <h3>5. Odbiorcy danych i transfer poza EOG</h3>
+  <p class="pt">Dane są przetwarzane z użyciem platform: <b>Discord</b> (komunikacja, role i kanały drużyn), <b>Supabase</b> (baza danych i przechowywanie logo), <b>FACEIT API</b> (odczyt publicznych statystyk CS2) oraz <b>GitHub</b> (hosting strony internetowej). Dostawcy przetwarzają dane na zlecenie organizatora (art. 28 RODO) i mogą przetwarzać je poza Europejskim Obszarem Gospodarczym — wtedy na podstawie standardowych klauzul umownych (SCC) lub certyfikacji dostawcy w ramach EU-US Data Privacy Framework. Danych nie sprzedajemy i nie przekazujemy w celach marketingowych.</p>
+
+  <h3>6. Okres przechowywania danych</h3>
+  <p class="pt">Dane przechowywane są przez czas trwania turnieju oraz do <b>30 dni</b> po jego zakończeniu, chyba że uczestnik wcześniej zażąda ich usunięcia. Po tym okresie dane są usuwane lub anonimizowane, z wyjątkiem: archiwum i Hall of Fame (nazwa drużyny, tag, nicki, wyniki i statystyki) — przetwarzanych na podstawie prawnie uzasadnionego interesu organizatora (art. 6 ust. 1 lit. f RODO) do czasu wniesienia sprzeciwu, oraz logo i materiałów opublikowanych na podstawie zgody — do czasu jej cofnięcia. Logi techniczne przechowywane są przez okresy wynikające z regulaminów dostawców usług.</p>
+
+  <h3>7. Prawa uczestnika</h3>
+  <p class="pt">Każdy uczestnik ma prawo do:</p>
+  <p class="pt"><b>a)</b> dostępu do swoich danych i ich sprostowania,</p>
+  <p class="pt"><b>b)</b> usunięcia danych („prawo do bycia zapomnianym”) — usunięcie drużyny lub gracza kasuje dane z bota Discord i bazy Supabase, z zastrzeżeniem danych archiwalnych opisanych w pkt 6,</p>
+  <p class="pt"><b>c)</b> ograniczenia przetwarzania,</p>
+  <p class="pt"><b>d)</b> wniesienia sprzeciwu wobec przetwarzania na podstawie prawnie uzasadnionego interesu (art. 21 RODO),</p>
+  <p class="pt"><b>e)</b> przenoszenia danych (art. 20 RODO),</p>
+  <p class="pt"><b>f)</b> cofnięcia zgody w dowolnym momencie (art. 7 ust. 3 RODO) — bez wpływu na zgodność z prawem przetwarzania przed cofnięciem,</p>
+  <p class="pt"><b>g)</b> wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa (uodo.gov.pl).</p>
+  <p class="pt">Aby skorzystać ze swoich praw, napisz na <b>pigtournament@gmail.com</b> lub skontaktuj się z administracją na Discordzie.</p>
+
+  <h3>8. Zautomatyzowane przetwarzanie danych</h3>
+  <p class="pt">Weryfikacja progu 75 meczów CS2 na FACEIT odbywa się automatycznie na podstawie publicznych statystyk. Ostateczną decyzję o dopuszczeniu drużyny do turnieju podejmuje administracja. Nie stosujemy profilowania ani decyzji wywołujących skutki prawne wyłącznie w sposób zautomatyzowany (art. 22 RODO).</p>
+
+  <h3>9. Bezpieczeństwo danych</h3>
+  <p class="pt">Organizator stosuje środki techniczne i organizacyjne chroniące dane, w tym ograniczony dostęp do bazy danych i panelu administracyjnego oraz szyfrowane połączenia. Lista drużyn, składy, logo i wyniki są publikowane publicznie na stronie i Discordzie — nie należy umieszczać w nich danych wrażliwych ani prywatnych.</p>
+
+  <h3>10. Zmiany polityki prywatności</h3>
+  <p class="pt">O zmianach niniejszej polityki uczestnicy są informowani na stronie oraz na Discordzie. Aktualna wersja jest zawsze dostępna na stronie pigtournament.podu.dev.</p>
+
+  <p class="doc-foot">
+    PIG TOURNAMENT — Regulamin turnieju CS2 i Polityka prywatności (RODO), wersja z 28 grudnia 2026 r.<br>
+    Kontakt: pigtournament@gmail.com · Discord: discord.gg/fKummHSbfQ · Strona: pigtournament.podu.dev
+  </p>
+</main>
+
+<script src="regulamin.js"></script>
+</body>
+</html>
