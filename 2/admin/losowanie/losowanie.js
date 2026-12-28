@@ -786,8 +786,8 @@
       function tick(now) {
         if (cancelAnim) { resolve(); return; }
         var t = Math.min(1, (now - start) / durationMs);
-        // Zwalniający odstęp: 45 ms na starcie -> 230 ms pod koniec
-        var interval = 45 + Math.pow(t, 2.2) * 190;
+        // Zwalniający odstęp: 50 ms na starcie -> 330 ms pod koniec
+        var interval = 50 + Math.pow(t, 2.2) * 280;
         if (now - lastStep >= interval) {
           lastStep = now;
           idx = (idx + 1) % candidates.length;
@@ -830,15 +830,15 @@
     setSlotCard("b", null, "", false);
 
     var candsA = remainingCandidates();
-    await spinSlot("a", candsA, pair.team1, 1300);
+    await spinSlot("a", candsA, pair.team1, 2200);
     if (cancelAnim) { isAnimating = false; syncControls(); return; }
 
-    await sleep(320);
+    await sleep(450);
     if (cancelAnim) { isAnimating = false; syncControls(); return; }
 
     if (pair.team2) {
       var candsB = remainingCandidates().filter(function (t) { return t.id !== pair.team1.id; });
-      await spinSlot("b", candsB.length ? candsB : candsA, pair.team2, 1450);
+      await spinSlot("b", candsB.length ? candsB : candsA, pair.team2, 2400);
       if (cancelAnim) { isAnimating = false; syncControls(); return; }
       var matchTitle = (pair.team1.tag ? "[" + pair.team1.tag + "] " : "") + pair.team1.name + "  VS  " + (pair.team2.tag ? "[" + pair.team2.tag + "] " : "") + pair.team2.name;
       if (stageSub) stageSub.textContent = "Mecz #" + matchNo + " · Best of 3";
@@ -883,7 +883,7 @@
       renderPool(pair.team1.id);
       renderPairs();
       syncControls();
-      await sleep(360);
+      await sleep(650);
     }
 
     isAnimating = false;
