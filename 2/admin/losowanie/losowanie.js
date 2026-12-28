@@ -787,8 +787,8 @@
       function tick(now) {
         if (cancelAnim) { resolve(); return; }
         var t = Math.min(1, (now - start) / durationMs);
-        // Zwalniający odstęp: 55 ms na starcie -> 430 ms pod koniec
-        var interval = 55 + Math.pow(t, 2.2) * 380;
+        // Zwalniający odstęp: 65 ms na starcie -> 485 ms pod koniec
+        var interval = 65 + Math.pow(t, 2.2) * 420;
         if (now - lastStep >= interval) {
           lastStep = now;
           idx = (idx + 1) % candidates.length;
@@ -831,15 +831,15 @@
     setSlotCard("b", null, "", false);
 
     var candsA = remainingCandidates();
-    await spinSlot("a", candsA, pair.team1, 2800);
+    await spinSlot("a", candsA, pair.team1, 5600);
     if (cancelAnim) { isAnimating = false; syncControls(); return; }
 
-    await sleep(1100);
+    await sleep(1500);
     if (cancelAnim) { isAnimating = false; syncControls(); return; }
 
     if (pair.team2) {
       var candsB = remainingCandidates().filter(function (t) { return t.id !== pair.team1.id; });
-      await spinSlot("b", candsB.length ? candsB : candsA, pair.team2, 3100);
+      await spinSlot("b", candsB.length ? candsB : candsA, pair.team2, 6200);
       if (cancelAnim) { isAnimating = false; syncControls(); return; }
       var matchTitle = (pair.team1.tag ? "[" + pair.team1.tag + "] " : "") + pair.team1.name + "  VS  " + (pair.team2.tag ? "[" + pair.team2.tag + "] " : "") + pair.team2.name;
       if (stageSub) stageSub.textContent = "Mecz #" + matchNo + " · Best of 3";
@@ -854,11 +854,13 @@
         stageMatchup.textContent = (pair.team1.tag ? "[" + pair.team1.tag + "] " : "") + pair.team1.name + "  →  WOLNY LOS";
         stageMatchup.hidden = false;
       }
+      await sleep(6200);
+      if (cancelAnim) { isAnimating = false; syncControls(); return; }
     }
 
     revealedCount++;
     launchConfetti(revealedCount >= drawPlan.length ? 110 : 56);
-    await sleep(500);
+    await sleep(1700);
     isAnimating = false;
     if (revealedCount >= drawPlan.length && stageKicker) {
       stageKicker.textContent = "Drabinka wylosowana!";
