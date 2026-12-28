@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio losowania na żywo — PIG TOURNAMENT</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#070709">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src https://fonts.gstatic.com; connect-src 'self' https://vohszlffpwvnlvwmjglg.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" href="../../assets/logo.png?v=20261228n">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="losowanie.css?v=20261228a">
+</head>
+<body>
+
+<canvas class="confetti-canvas" id="confetti" aria-hidden="true"></canvas>
+
+<section class="auth-gate" id="auth-gate" aria-label="Logowanie administratora">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <img src="../../assets/logo.png?v=20261228n" alt="" width="48" height="48">
+      <div>
+        <p class="auth-kicker">Chroniona strefa organizatora</p>
+        <h1>PIG TOURNAMENT<span>.</span></h1>
+      </div>
+    </div>
+    <p class="auth-desc" id="auth-status-msg">Zaloguj się kontem administratora, aby otworzyć studio losowania drabinki na żywo.</p>
+    <form class="auth-form" id="auth-form" novalidate>
+      <label class="field">
+        <span>E-mail lub login</span>
+        <input type="text" id="login-email" autocomplete="username" placeholder="admin">
+      </label>
+      <label class="field">
+        <span>Hasło</span>
+        <input type="password" id="login-pass" autocomplete="current-password" placeholder="hasło z Supabase">
+      </label>
+      <p class="auth-error" id="auth-error" role="alert" hidden></p>
+      <div class="auth-actions">
+        <a class="btn btn-ghost" href="../../index.html">← Strona główna</a>
+        <button class="btn btn-primary" id="login-submit" type="submit">Zaloguj i wejdź</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<main class="studio" id="studio" hidden>
+  <header class="studio-head">
+    <div class="studio-brand">
+      <img src="../../assets/logo.png?v=20261228n" alt="" width="42" height="42">
+      <div>
+        <div class="live-pill"><i></i><span>LIVE DRAW · CS2</span></div>
+        <h1>PIG TOURNAMENT <span>LOSOWANIE PAR</span></h1>
+      </div>
+    </div>
+
+    <div class="studio-meta">
+      <span class="meta-badge" id="badge-round">Ćwierćfinał</span>
+      <span class="meta-badge meta-badge--alt" id="badge-mode">Pełne losowanie</span>
+      <span class="meta-badge meta-badge--count" id="badge-count">0 drużyn</span>
+    </div>
+
+    <div class="studio-top-actions">
+      <button type="button" class="btn-chip" id="btn-obs" title="Ukryj dolny pasek sterowania do ujęcia na OBS (skrót: H)">Tryb OBS [H]</button>
+      <a class="btn-chip" href="../../drabinka.html" target="_blank" rel="noopener">Drabinka ↗</a>
+      <button type="button" class="btn-chip btn-chip--dim" id="btn-logout">Wyloguj</button>
+    </div>
+  </header>
+
+  <section class="studio-grid" aria-label="Arena losowania">
+    <aside class="panel panel--pool">
+      <header class="panel-head">
+        <h2>Pula drużyn</h2>
+        <span class="panel-counter" id="pool-counter">Pozostało 0</span>
+      </header>
+      <div class="pool-list" id="pool-list"></div>
+    </aside>
+
+    <section class="panel panel--stage" aria-label="Stół losowania">
+      <header class="stage-head">
+        <span class="stage-kicker" id="stage-kicker">Gotowe do losowania</span>
+        <span class="stage-sub" id="stage-sub">Kliknij „Losuj kolejną parę” lub „Wylosuj całą drabinkę”</span>
+      </header>
+
+      <div class="arena">
+        <div class="slot-card" id="slot-a">
+          <div class="slot-badge">Drużyna A</div>
+          <div class="slot-logo" id="slot-a-logo"><span class="slot-mono">?</span></div>
+          <div class="slot-tag" id="slot-a-tag">OCZEKUJE</div>
+          <div class="slot-name" id="slot-a-name">Gotowy do losowania</div>
+          <div class="slot-elo" id="slot-a-elo"></div>
+        </div>
+
+        <div class="vs-orb" id="vs-orb" aria-hidden="true"><span>VS</span></div>
+
+        <div class="slot-card" id="slot-b">
+          <div class="slot-badge">Drużyna B</div>
+          <div class="slot-logo" id="slot-b-logo"><span class="slot-mono">?</span></div>
+          <div class="slot-tag" id="slot-b-tag">OCZEKUJE</div>
+          <div class="slot-name" id="slot-b-name">Gotowy do losowania</div>
+          <div class="slot-elo" id="slot-b-elo"></div>
+        </div>
+      </div>
+
+      <div class="stage-banner" id="stage-banner" hidden></div>
+    </section>
+
+    <aside class="panel panel--board">
+      <header class="panel-head">
+        <h2>Wylosowane pary</h2>
+        <span class="panel-counter" id="pairs-counter">0 / 0</span>
+      </header>
+      <div class="pairs-list" id="pairs-list"></div>
+    </aside>
+  </section>
+
+  <footer class="control-dock" id="control-dock">
+    <div class="dock-settings">
+      <label class="dock-field">
+        <span>Nazwa rundy</span>
+        <input type="text" id="round-input" value="Ćwierćfinał" maxlength="60" placeholder="np. Runda 1">
+      </label>
+      <div class="preset-group" aria-label="Szybki wybór rundy">
+        <button type="button" class="preset-btn" data-round="Runda 1">Runda 1</button>
+        <button type="button" class="preset-btn is-active" data-round="Ćwierćfinał">Ćwierćfinał</button>
+        <button type="button" class="preset-btn" data-round="Półfinał">Półfinał</button>
+      </div>
+      <div class="mode-switch" role="group" aria-label="Tryb losowania">
+        <button type="button" class="mode-btn is-active" data-mode="random">Pełne losowanie</button>
+        <button type="button" class="mode-btn" data-mode="seeded">Koszyki (ELO)</button>
+      </div>
+      <label class="dock-check">
+        <input type="checkbox" id="replace-round" checked>
+        <span>Zastąp niezatwierdzone pary tej rundy</span>
+      </label>
+    </div>
+
+    <div class="dock-actions">
+      <button type="button" class="btn btn-primary" id="btn-draw-pair">Losuj kolejną parę</button>
+      <button type="button" class="btn btn-gold" id="btn-draw-all">Wylosuj całą drabinkę</button>
+      <button type="button" class="btn btn-ghost" id="btn-reset">Resetuj losowanie</button>
+      <button type="button" class="btn btn-save" id="btn-publish" disabled>Zapisz i wyślij na Discorda</button>
+    </div>
+  </footer>
+</main>
+
+<div class="obs-restore" id="obs-restore" hidden>
+  <button type="button" class="btn-chip" id="btn-obs-exit">Pokaż sterowanie [H]</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../../supabase-config.js"></script>
+<script src="losowanie.js?v=20261228a"></script>
+</body>
+</html>

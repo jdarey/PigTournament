@@ -1,0 +1,886 @@
+(function () {
+  "use strict";
+
+  var AUTH_KEY = "bigpig.auth";
+  var cfg = window.SUPABASE_CONFIG || {};
+  var supaUrl = String(cfg.url || "").replace(/\/+$/, "");
+  var supaKey = String(cfg.anonKey || "");
+  var loginDomain = String(cfg.loginDomain || "");
+
+  var auth = readAuth();
+  var approvedTeams = [];
+  var drawPlan = [];       // [{ team1, team2 | null }]
+  var revealedCount = 0;   // ile par zostało już wylosowanych i odkrytych
+  var roundLabel = "Ćwierćfinał";
+  var drawMode = "random"; // "random" | "seeded"
+  var isAnimating = false;
+  var cancelAnim = false;
+
+  /* Elementy DOM */
+  var authGate = document.getElementById("auth-gate");
+  var authForm = document.getElementById("auth-form");
+  var authMsg = document.getElementById("auth-status-msg");
+  var authErr = document.getElementById("auth-error");
+  var loginEmail = document.getElementById("login-email");
+  var loginPass = document.getElementById("login-pass");
+  var loginSubmit = document.getElementById("login-submit");
+
+  var studio = document.getElementById("studio");
+  var controlDock = document.getElementById("control-dock");
+  var obsRestore = document.getElementById("obs-restore");
+  var poolList = document.getElementById("pool-list");
+  var poolCounter = document.getElementById("pool-counter");
+  var pairsList = document.getElementById("pairs-list");
+  var pairsCounter = document.getElementById("pairs-counter");
+  var stageKicker = document.getElementById("stage-kicker");
+  var stageSub = document.getElementById("stage-sub");
+  var stageBanner = document.getElementById("stage-banner");
+
+  var slotA = document.getElementById("slot-a");
+  var slotALogo = document.getElementById("slot-a-logo");
+  var slotATag = document.getElementById("slot-a-tag");
+  var slotAName = document.getElementById("slot-a-name");
+  var slotAElo = document.getElementById("slot-a-elo");
+
+  var slotB = document.getElementById("slot-b");
+  var slotBLogo = document.getElementById("slot-b-logo");
+  var slotBTag = document.getElementById("slot-b-tag");
+  var slotBName = document.getElementById("slot-b-name");
+  var slotBElo = document.getElementById("slot-b-elo");
+
+  var badgeRound = document.getElementById("badge-round");
+  var badgeMode = document.getElementById("badge-mode");
+  var badgeCount = document.getElementById("badge-count");
+
+  var roundInput = document.getElementById("round-input");
+  var replaceRoundCheck = document.getElementById("replace-round");
+  var btnDrawPair = document.getElementById("btn-draw-pair");
+  var btnDrawAll = document.getElementById("btn-draw-all");
+  var btnReset = document.getElementById("btn-reset");
+  var btnPublish = document.getElementById("btn-publish");
+  var btnObs = document.getElementById("btn-obs");
+  var btnObsExit = document.getElementById("btn-obs-exit");
+  var btnLogout = document.getElementById("btn-logout");
+
+  /* Toast */
+  var toastEl = document.getElementById("toast");
+  var toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-visible"); }, 2600);
+  }
+
+  /* Auth helpers */
+  function readAuth() {
+    try {
+      var raw = localStorage.getItem(AUTH_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      return parsed && parsed.access ? parsed : null;
+    } catch (e) { return null; }
+  }
+
+  function writeAuth(val) {
+    auth = val;
+    try {
+      if (val) localStorage.setItem(AUTH_KEY, JSON.stringify(val));
+      else localStorage.removeItem(AUTH_KEY);
+    } catch (e) { /* brak miejsca */ }
+  }
+
+  function emailFromLogin(val) {
+    var v = String(val || "").trim();
+    if (!v || v.indexOf("@") > -1) return v;
+    return loginDomain ? v.toLowerCase() + "@" + loginDomain : v;
+  }
+
+  function authHeaders(extra) {
+    var h = { apikey: supaKey, Authorization: "Bearer " + (auth ? auth.access : supaKey) };
+    if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
+    return h;
+  }
+
+  function storeSession(json) {
+    writeAuth({
+      access: json.access_token,
+      refresh: json.refresh_token,
+      exp: Date.now() + (Number(json.expires_in) || 3600) * 1000
+    });
+  }
+
+  function refreshSession() {
+    if (!auth || !auth.refresh || !supaUrl || !supaKey) return Promise.resolve(false);
+    return fetch(supaUrl + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST",
+      headers: { apikey: supaKey, "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: auth.refresh })
+    }).then(function (res) {
+      if (!res.ok) throw new Error("refresh");
+      return res.json();
+    }).then(function (json) {
+      storeSession(json);
+      return true;
+    }).catch(function () {
+      writeAuth(null);
+      return false;
+    });
+  }
+
+  function ensureFreshSession() {
+    if (!auth) return Promise.resolve(false);
+    if (auth.exp && auth.exp > Date.now() + 60000) return Promise.resolve(true);
+    return refreshSession();
+  }
+
+  function verifyAdminSession() {
+    if (!supaUrl || !supaKey) {
+      return Promise.resolve({ ok: false, error: "Brak konfiguracji Supabase." });
+    }
+    return ensureFreshSession().then(function (valid) {
+      if (!valid || !auth) return { ok: false };
+      return fetch(supaUrl + "/auth/v1/user", { headers: authHeaders() })
+        .then(function (res) {
+          if (!res.ok) throw new Error("auth");
+          return res.json();
+        })
+        .then(function (user) {
+          var email = String((user && user.email) || "").trim().toLowerCase();
+          if (!email) throw new Error("no-email");
+          return fetch(
+            supaUrl + "/rest/v1/admins?email=eq." + encodeURIComponent(email) + "&select=email",
+            { headers: authHeaders(), cache: "no-store" }
+          ).then(function (r) {
+            if (!r.ok) throw new Error("admins");
+            return r.json();
+          }).then(function (rows) {
+            if (!Array.isArray(rows) || !rows.length) return { ok: false, error: "Konto nie znajduje się na liście administratorów." };
+            return { ok: true, email: email };
+          });
+        })
+        .catch(function (err) {
+          if (err && err.message === "auth") writeAuth(null);
+          return { ok: false, error: err && err.message === "admins" ? "Brak dostępu do tabeli admins." : null };
+        });
+    });
+  }
+
+  function showAuthGate(errText) {
+    if (studio) studio.hidden = true;
+    if (authGate) authGate.hidden = false;
+    if (errText && authErr) {
+      authErr.textContent = errText;
+      authErr.hidden = false;
+    } else if (authErr) {
+      authErr.hidden = true;
+    }
+  }
+
+  function unlockStudio() {
+    if (authGate) authGate.hidden = true;
+    if (studio) studio.hidden = false;
+    loadApprovedTeams();
+  }
+
+  function initAuth() {
+    if (!auth) { showAuthGate(); return; }
+    if (authMsg) authMsg.textContent = "Sprawdzanie uprawnień administratora…";
+    verifyAdminSession().then(function (res) {
+      if (authMsg) authMsg.textContent = "Zaloguj się kontem administratora, aby otworzyć studio losowania drabinki na żywo.";
+      if (res.ok) unlockStudio();
+      else showAuthGate(res.error);
+    });
+  }
+
+  if (authForm) {
+    authForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = emailFromLogin(loginEmail && loginEmail.value);
+      var pass = String((loginPass && loginPass.value) || "");
+      if (!email || !pass) { showAuthGate("Podaj login i hasło."); return; }
+      if (authErr) authErr.hidden = true;
+      if (loginSubmit) { loginSubmit.disabled = true; loginSubmit.textContent = "Logowanie…"; }
+      fetch(supaUrl + "/auth/v1/token?grant_type=password", {
+        method: "POST",
+        headers: { apikey: supaKey, "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, password: pass })
+      }).then(function (res) {
+        return res.json().then(function (json) {
+          if (!res.ok) {
+            var msg = (json && (json.error_description || json.msg || json.message)) || "Nie udało się zalogować.";
+            if (/invalid login credentials/i.test(msg)) msg = "Nieprawidłowy login lub hasło.";
+            throw new Error(msg);
+          }
+          storeSession(json);
+          return verifyAdminSession();
+        });
+      }).then(function (check) {
+        if (loginSubmit) { loginSubmit.disabled = false; loginSubmit.textContent = "Zaloguj i wejdź"; }
+        if (loginPass) loginPass.value = "";
+        if (!check.ok) {
+          writeAuth(null);
+          showAuthGate(check.error || "Brak uprawnień administratora.");
+          return;
+        }
+        unlockStudio();
+      }).catch(function (err) {
+        if (loginSubmit) { loginSubmit.disabled = false; loginSubmit.textContent = "Zaloguj i wejdź"; }
+        showAuthGate((err && err.message) || "Błąd logowania.");
+      });
+    });
+  }
+
+  if (btnLogout) {
+    btnLogout.addEventListener("click", function () {
+      var token = auth && auth.access;
+      writeAuth(null);
+      if (token) {
+        fetch(supaUrl + "/auth/v1/logout", {
+          method: "POST",
+          headers: { apikey: supaKey, Authorization: "Bearer " + token }
+        }).catch(function () { /* ignoruj */ });
+      }
+      cancelAnim = true;
+      showAuthGate();
+      toast("Wylogowano");
+    });
+  }
+
+  /* Ładowanie drużyn i wyliczanie średniego ELO podstawowego składu */
+  function teamMonogram(t) {
+    var tag = String(t.tag || "").trim();
+    if (tag) return tag.slice(0, 4).toUpperCase();
+    var parts = String(t.name || "").trim().split(/\s+/).filter(Boolean);
+    return (parts.slice(0, 2).map(function (w) { return w.charAt(0); }).join("") || "PT").toUpperCase();
+  }
+
+  function safeExternal(url) {
+    var u = String(url || "").trim();
+    return /^https:\/\//i.test(u) ? u : "";
+  }
+
+  function loadApprovedTeams() {
+    if (!supaUrl || !supaKey) return;
+    fetch(
+      supaUrl + "/rest/v1/teams?select=id,name,tag,logo_url,status,players(is_sub,faceit_elo,faceit_level)&status=eq.approved&order=created_at.asc",
+      { headers: authHeaders(), cache: "no-store" }
+    ).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (rows) {
+      approvedTeams = (Array.isArray(rows) ? rows : []).map(function (row) {
+        var players = Array.isArray(row.players) ? row.players : [];
+        var elos = players
+          .filter(function (p) { return p && !p.is_sub && p.faceit_elo != null && !isNaN(Number(p.faceit_elo)); })
+          .map(function (p) { return Number(p.faceit_elo); });
+        var avgElo = elos.length ? Math.round(elos.reduce(function (a, b) { return a + b; }, 0) / elos.length) : null;
+        return {
+          id: Number(row.id),
+          name: String(row.name || "").trim() || ("Drużyna #" + row.id),
+          tag: String(row.tag || "").trim(),
+          logoUrl: safeExternal(row.logo_url),
+          avgElo: avgElo,
+          monogram: teamMonogram(row)
+        };
+      });
+      resetDraw(true);
+    }).catch(function () {
+      toast("Nie udało się pobrać zatwierdzonych drużyn z Supabase");
+      renderAll();
+    });
+  }
+
+  /* Algorytm parowania z obsługą BYE (dla N niebędącego potęgą 2) i koszyków */
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
+  }
+
+  function buildDrawPlan(teams, mode) {
+    if (!teams.length) return [];
+    if (teams.length === 1) return [{ team1: teams[0], team2: null }];
+
+    var n = teams.length;
+    var pow2 = 1;
+    while (pow2 < n) pow2 *= 2;
+    var byeCount = pow2 - n; // liczba automatycznych wolnych losów
+    var matchSlots = pow2 / 2;
+
+    if (mode === "seeded") {
+      var sorted = teams.slice().sort(function (a, b) {
+        return (b.avgElo == null ? -1 : b.avgElo) - (a.avgElo == null ? -1 : a.avgElo);
+      });
+      var byeTeams = sorted.slice(0, byeCount);
+      var rest = sorted.slice(byeCount);
+      var half = Math.ceil(rest.length / 2);
+      var pot1 = shuffle(rest.slice(0, half));
+      var pot2 = shuffle(rest.slice(half));
+
+      var seededMatches = [];
+      for (var i = 0; i < pot1.length; i++) {
+        seededMatches.push({ team1: pot1[i], team2: pot2[i] || null });
+      }
+      var byeEntries = byeTeams.map(function (t) { return { team1: t, team2: null }; });
+      return distributeByes(seededMatches, byeEntries, matchSlots);
+    }
+
+    var pool = shuffle(teams);
+    var realCount = n - matchSlots; // liczba realnych par 1v1
+    var realMatches = [];
+    for (var r = 0; r < realCount; r++) {
+      realMatches.push({ team1: pool[r * 2], team2: pool[r * 2 + 1] });
+    }
+    var randomByes = [];
+    for (var b = realCount * 2; b < pool.length; b++) {
+      randomByes.push({ team1: pool[b], team2: null });
+    }
+    return distributeByes(realMatches, randomByes, matchSlots);
+  }
+
+  function distributeByes(realMatches, byeMatches, totalSlots) {
+    if (!byeMatches.length) return realMatches;
+    var result = new Array(totalSlots);
+    // Rozkładamy BYE naprzemiennie, aby drabinka wyglądała równo
+    var step = totalSlots / byeMatches.length;
+    var byeIdx = 0;
+    for (var i = 0; i < byeMatches.length; i++) {
+      var pos = Math.min(totalSlots - 1, Math.round(i * step));
+      while (result[pos] && pos < totalSlots - 1) pos++;
+      result[pos] = byeMatches[byeIdx++];
+    }
+    var rIdx = 0;
+    for (var s = 0; s < totalSlots; s++) {
+      if (!result[s] && rIdx < realMatches.length) result[s] = realMatches[rIdx++];
+    }
+    return result.filter(Boolean);
+  }
+
+  /* Renderowanie UI */
+  function makeLogoNode(team, cls) {
+    var box = document.createElement("div");
+    box.className = cls;
+    if (team && team.logoUrl) {
+      var img = document.createElement("img");
+      img.src = team.logoUrl;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", function () {
+        box.innerHTML = "";
+        box.textContent = team.monogram;
+      }, { once: true });
+      box.appendChild(img);
+    } else {
+      box.textContent = team ? team.monogram : "?";
+    }
+    return box;
+  }
+
+  function setSlotCard(prefix, team, stateClass, isBye) {
+    var card = prefix === "a" ? slotA : slotB;
+    var logo = prefix === "a" ? slotALogo : slotBLogo;
+    var tag = prefix === "a" ? slotATag : slotBTag;
+    var name = prefix === "a" ? slotAName : slotBName;
+    var elo = prefix === "a" ? slotAElo : slotBElo;
+
+    card.className = "slot-card" + (stateClass ? " " + stateClass : "") + (isBye ? " is-bye" : "");
+    logo.innerHTML = "";
+    if (isBye) {
+      var byeSpan = document.createElement("span");
+      byeSpan.className = "slot-mono";
+      byeSpan.textContent = "BYE";
+      logo.appendChild(byeSpan);
+      tag.textContent = "AUTOMATYCZNY AWANS";
+      name.textContent = "Wolny los";
+      elo.textContent = "Bez meczu w 1. rundzie";
+      return;
+    }
+    if (!team) {
+      var qSpan = document.createElement("span");
+      qSpan.className = "slot-mono";
+      qSpan.textContent = "?";
+      logo.appendChild(qSpan);
+      tag.textContent = "OCZEKUJE";
+      name.textContent = "Gotowy do losowania";
+      elo.textContent = "";
+      return;
+    }
+    if (team.logoUrl) {
+      var img = document.createElement("img");
+      img.src = team.logoUrl;
+      img.alt = team.name;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", function () {
+        logo.innerHTML = "";
+        var sp = document.createElement("span");
+        sp.className = "slot-mono";
+        sp.textContent = team.monogram;
+        logo.appendChild(sp);
+      }, { once: true });
+      logo.appendChild(img);
+    } else {
+      var sp2 = document.createElement("span");
+      sp2.className = "slot-mono";
+      sp2.textContent = team.monogram;
+      logo.appendChild(sp2);
+    }
+    tag.textContent = team.tag ? "[" + team.tag + "]" : "DRUŻYNA";
+    name.textContent = team.name;
+    elo.textContent = team.avgElo != null ? ("Śr. ELO: " + team.avgElo) : "";
+  }
+
+  function drawnTeamIdsSet() {
+    var set = {};
+    for (var i = 0; i < revealedCount; i++) {
+      var p = drawPlan[i];
+      if (!p) continue;
+      if (p.team1) set[p.team1.id] = true;
+      if (p.team2) set[p.team2.id] = true;
+    }
+    return set;
+  }
+
+  function renderPool(activeTeamId) {
+    if (!poolList) return;
+    poolList.innerHTML = "";
+    var drawn = drawnTeamIdsSet();
+    var displayList = approvedTeams.slice();
+    if (drawMode === "seeded") {
+      displayList.sort(function (a, b) {
+        return (b.avgElo == null ? -1 : b.avgElo) - (a.avgElo == null ? -1 : a.avgElo);
+      });
+    }
+    var half = Math.ceil(displayList.length / 2);
+    var remaining = 0;
+
+    displayList.forEach(function (team, idx) {
+      var isDrawn = !!drawn[team.id];
+      if (!isDrawn) remaining++;
+      var item = document.createElement("div");
+      item.className = "pool-item" + (isDrawn ? " is-drawn" : "") + (activeTeamId === team.id ? " is-active" : "");
+      item.appendChild(makeLogoNode(team, "pool-logo"));
+
+      var info = document.createElement("div");
+      info.className = "pool-info";
+      var nm = document.createElement("div");
+      nm.className = "pool-name";
+      nm.textContent = (team.tag ? "[" + team.tag + "] " : "") + team.name;
+      info.appendChild(nm);
+
+      var sub = document.createElement("div");
+      sub.className = "pool-sub";
+      if (drawMode === "seeded") {
+        var pot = document.createElement("span");
+        pot.className = "pot-pill" + (idx >= half ? " pot-pill--2" : "");
+        pot.textContent = idx < half ? "Koszyk 1" : "Koszyk 2";
+        sub.appendChild(pot);
+      }
+      var eloSpan = document.createElement("span");
+      eloSpan.textContent = team.avgElo != null ? ("ELO " + team.avgElo) : "Brak ELO";
+      sub.appendChild(eloSpan);
+      info.appendChild(sub);
+      item.appendChild(info);
+      poolList.appendChild(item);
+    });
+
+    if (!displayList.length) {
+      var empty = document.createElement("p");
+      empty.style.cssText = "color:var(--muted);text-align:center;margin:20px 10px;font-size:13px";
+      empty.textContent = "Brak zatwierdzonych drużyn (status = 'approved') w Supabase.";
+      poolList.appendChild(empty);
+    }
+    if (poolCounter) poolCounter.textContent = "Pozostało " + remaining + " / " + displayList.length;
+  }
+
+  function renderPairs() {
+    if (!pairsList) return;
+    pairsList.innerHTML = "";
+    var total = drawPlan.length;
+    for (var i = 0; i < total; i++) {
+      var card = document.createElement("article");
+      var isRevealed = i < revealedCount;
+      card.className = "pair-card" + (isRevealed ? "" : " is-empty");
+
+      var head = document.createElement("div");
+      head.className = "pair-head";
+      var lbl = document.createElement("span");
+      lbl.textContent = "Mecz " + (i + 1) + " · " + roundLabel;
+      var st = document.createElement("span");
+      st.textContent = isRevealed ? (drawPlan[i].team2 ? "Wylosowano" : "BYE") : "Oczekuje…";
+      head.appendChild(lbl);
+      head.appendChild(st);
+      card.appendChild(head);
+
+      var row = document.createElement("div");
+      row.className = "pair-row";
+      if (isRevealed) {
+        var p = drawPlan[i];
+        var t1 = document.createElement("div");
+        t1.className = "pair-team";
+        t1.appendChild(makeLogoNode(p.team1, "pair-team-logo"));
+        var n1 = document.createElement("span");
+        n1.className = "pair-team-name";
+        n1.textContent = (p.team1.tag ? "[" + p.team1.tag + "] " : "") + p.team1.name;
+        t1.appendChild(n1);
+        row.appendChild(t1);
+
+        if (p.team2) {
+          var vs = document.createElement("span");
+          vs.className = "pair-vs";
+          vs.textContent = "VS";
+          row.appendChild(vs);
+
+          var t2 = document.createElement("div");
+          t2.className = "pair-team";
+          t2.appendChild(makeLogoNode(p.team2, "pair-team-logo"));
+          var n2 = document.createElement("span");
+          n2.className = "pair-team-name";
+          n2.textContent = (p.team2.tag ? "[" + p.team2.tag + "] " : "") + p.team2.name;
+          t2.appendChild(n2);
+          row.appendChild(t2);
+        } else {
+          var bye = document.createElement("span");
+          bye.className = "pair-bye";
+          bye.textContent = "WOLNY LOS";
+          row.appendChild(bye);
+        }
+      } else {
+        var placeholder = document.createElement("span");
+        placeholder.style.cssText = "font-size:12px;color:var(--dim)";
+        placeholder.textContent = "Oczekuje na losowanie pary…";
+        row.appendChild(placeholder);
+      }
+      card.appendChild(row);
+      pairsList.appendChild(card);
+    }
+    if (pairsCounter) pairsCounter.textContent = revealedCount + " / " + total;
+  }
+
+  function syncControls() {
+    var total = drawPlan.length;
+    var done = total > 0 && revealedCount >= total;
+    if (badgeRound) badgeRound.textContent = roundLabel;
+    if (badgeMode) badgeMode.textContent = drawMode === "seeded" ? "Koszyki ELO" : "Pełne losowanie";
+    if (badgeCount) badgeCount.textContent = approvedTeams.length + " drużyn";
+    if (btnDrawPair) btnDrawPair.disabled = isAnimating || total === 0 || done;
+    if (btnDrawAll) btnDrawAll.disabled = isAnimating || total === 0 || done;
+    if (btnReset) btnReset.disabled = isAnimating || (revealedCount === 0 && stageBanner.hidden);
+    if (btnPublish) btnPublish.disabled = isAnimating || !done;
+  }
+
+  function renderAll() {
+    renderPool();
+    renderPairs();
+    syncControls();
+  }
+
+  function resetDraw(quiet) {
+    cancelAnim = true;
+    isAnimating = false;
+    drawPlan = buildDrawPlan(approvedTeams, drawMode);
+    revealedCount = 0;
+    setSlotCard("a", null, "", false);
+    setSlotCard("b", null, "", false);
+    if (stageKicker) stageKicker.textContent = approvedTeams.length ? "Gotowe do losowania" : "Brak drużyn";
+    if (stageSub) {
+      stageSub.textContent = approvedTeams.length
+        ? "Kliknij „Losuj kolejną parę” lub „Wylosuj całą drabinkę”"
+        : "Zatwierdź drużyny przez bota na Discordzie, aby rozpocząć losowanie.";
+    }
+    if (stageBanner) stageBanner.hidden = true;
+    renderAll();
+    if (!quiet) toast("Losowanie zresetowane");
+  }
+
+  /* Lekkie konfetti w canvas (requestAnimationFrame, automatyczne zatrzymanie) */
+  var confettiCanvas = document.getElementById("confetti");
+  var confettiRaf = null;
+  function launchConfetti(count) {
+    if (!confettiCanvas) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var ctx = confettiCanvas.getContext("2d");
+    var w = confettiCanvas.width = window.innerWidth;
+    var h = confettiCanvas.height = window.innerHeight;
+    var colors = ["#ef8fb8", "#e6c391", "#ffffff", "#ff6db7"];
+    var parts = [];
+    for (var i = 0; i < (count || 46); i++) {
+      parts.push({
+        x: w * 0.5 + (Math.random() - 0.5) * 320,
+        y: h * 0.44 + (Math.random() - 0.5) * 80,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -Math.random() * 9 - 2,
+        size: 4 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.25,
+        color: colors[i % colors.length],
+        life: 1
+      });
+    }
+    if (confettiRaf) cancelAnimationFrame(confettiRaf);
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      var alive = false;
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.rot += p.vrot;
+        p.life -= 0.014;
+        if (p.life <= 0) continue;
+        alive = true;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ctx.restore();
+      }
+      if (alive) confettiRaf = requestAnimationFrame(frame);
+      else { ctx.clearRect(0, 0, w, h); confettiRaf = null; }
+    }
+    confettiRaf = requestAnimationFrame(frame);
+  }
+
+  /* Płynna animacja ruletki przez requestAnimationFrame */
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function spinSlot(prefix, candidates, targetTeam, durationMs) {
+    return new Promise(function (resolve) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !candidates.length) {
+        setSlotCard(prefix, targetTeam, "is-locked", false);
+        resolve();
+        return;
+      }
+      var start = performance.now();
+      var lastStep = 0;
+      var idx = Math.floor(Math.random() * candidates.length);
+
+      function tick(now) {
+        if (cancelAnim) { resolve(); return; }
+        var t = Math.min(1, (now - start) / durationMs);
+        // Zwalniający odstęp: 45 ms na starcie -> 230 ms pod koniec
+        var interval = 45 + Math.pow(t, 2.2) * 190;
+        if (now - lastStep >= interval) {
+          lastStep = now;
+          idx = (idx + 1) % candidates.length;
+          var cand = candidates[idx];
+          setSlotCard(prefix, cand, "is-spinning is-tick", false);
+          renderPool(cand.id);
+        }
+        if (t < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          setSlotCard(prefix, targetTeam, "is-locked", false);
+          renderPool(targetTeam ? targetTeam.id : null);
+          resolve();
+        }
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function remainingCandidates() {
+    var drawn = drawnTeamIdsSet();
+    var left = approvedTeams.filter(function (t) { return !drawn[t.id]; });
+    return left.length ? left : approvedTeams.slice();
+  }
+
+  async function drawNextPair() {
+    if (isAnimating || revealedCount >= drawPlan.length) return;
+    isAnimating = true;
+    cancelAnim = false;
+    if (stageBanner) stageBanner.hidden = true;
+    syncControls();
+
+    var pair = drawPlan[revealedCount];
+    var matchNo = revealedCount + 1;
+    if (stageKicker) stageKicker.textContent = "Losowanie meczu " + matchNo + " z " + drawPlan.length;
+    if (stageSub) stageSub.textContent = roundLabel + " · losowanie w toku…";
+
+    setSlotCard("a", null, "", false);
+    setSlotCard("b", null, "", false);
+
+    var candsA = remainingCandidates();
+    await spinSlot("a", candsA, pair.team1, 1300);
+    if (cancelAnim) { isAnimating = false; syncControls(); return; }
+
+    await sleep(320);
+    if (cancelAnim) { isAnimating = false; syncControls(); return; }
+
+    if (pair.team2) {
+      var candsB = remainingCandidates().filter(function (t) { return t.id !== pair.team1.id; });
+      await spinSlot("b", candsB.length ? candsB : candsA, pair.team2, 1450);
+      if (cancelAnim) { isAnimating = false; syncControls(); return; }
+      if (stageSub) stageSub.textContent = (pair.team1.tag ? "[" + pair.team1.tag + "] " : "") + pair.team1.name + " vs " + (pair.team2.tag ? "[" + pair.team2.tag + "] " : "") + pair.team2.name;
+    } else {
+      setSlotCard("b", null, "is-locked", true);
+      if (stageSub) stageSub.textContent = pair.team1.name + " otrzymuje wolny los (BYE) i przechodzi dalej!";
+    }
+
+    revealedCount++;
+    launchConfetti(40);
+    isAnimating = false;
+    if (revealedCount >= drawPlan.length && stageKicker) {
+      stageKicker.textContent = "Drabinka wylosowana!";
+    }
+    renderAll();
+  }
+
+  async function drawAllPairs() {
+    if (isAnimating || revealedCount >= drawPlan.length) return;
+    isAnimating = true;
+    cancelAnim = false;
+    if (stageBanner) stageBanner.hidden = true;
+    syncControls();
+
+    if (stageKicker) stageKicker.textContent = "Automatyczne losowanie drabinki";
+    while (revealedCount < drawPlan.length && !cancelAnim) {
+      var pair = drawPlan[revealedCount];
+      if (stageSub) stageSub.textContent = "Mecz " + (revealedCount + 1) + " z " + drawPlan.length;
+      setSlotCard("a", pair.team1, "is-locked", false);
+      if (pair.team2) setSlotCard("b", pair.team2, "is-locked", false);
+      else setSlotCard("b", null, "is-locked", true);
+      revealedCount++;
+      renderPool(pair.team1.id);
+      renderPairs();
+      await sleep(360);
+    }
+
+    isAnimating = false;
+    if (!cancelAnim) {
+      launchConfetti(85);
+      if (stageKicker) stageKicker.textContent = "Wszystkie pary wylosowane!";
+      if (stageSub) stageSub.textContent = "Gotowe do zapisu i publikacji na Discordzie.";
+    }
+    renderAll();
+  }
+
+  /* Zapis przez bezpieczną Edge Function (service_role + DISCORD_WEBHOOK_URL tylko po stronie serwera) */
+  function publishDraw() {
+    if (isAnimating || revealedCount < drawPlan.length || !drawPlan.length) return;
+    if (!auth) { showAuthGate("Sesja wygasła — zaloguj się ponownie."); return; }
+
+    btnPublish.disabled = true;
+    btnPublish.textContent = "Zapisywanie i wysyłka…";
+    if (stageBanner) stageBanner.hidden = true;
+
+    ensureFreshSession().then(function (ok) {
+      if (!ok) throw new Error("Sesja wygasła — zaloguj się ponownie.");
+      return fetch(supaUrl + "/functions/v1/draw-bracket", {
+        method: "POST",
+        headers: authHeaders({ "Content-Type": "application/json" }),
+        body: JSON.stringify({
+          round_label: roundLabel,
+          mode: drawMode,
+          replace_round: !!(replaceRoundCheck && replaceRoundCheck.checked),
+          send_discord: true,
+          pairs: drawPlan.map(function (p) {
+            return { team1_id: p.team1.id, team2_id: p.team2 ? p.team2.id : null };
+          })
+        })
+      });
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (json) {
+        if (!res.ok) {
+          var errMsg = json.error || json.message || ("Błąd serwera (" + res.status + ")");
+          if (res.status === 404) {
+            errMsg = "Edge Function draw-bracket nie została jeszcze wdrożona w Supabase.";
+          }
+          throw new Error(errMsg);
+        }
+        return json;
+      });
+    }).then(function (res) {
+      var count = Number(res.saved_count) || drawPlan.length;
+      if (stageBanner) {
+        stageBanner.hidden = false;
+        stageBanner.className = "stage-banner" + (res.warning ? " is-warn" : "");
+        stageBanner.textContent = res.warning
+          ? ("Zapisano " + count + " meczów w public.matches. Uwaga: " + res.warning)
+          : ("Zapisano " + count + " meczów w public.matches (status 'pairing') i wysłano ogłoszenie na Discorda!");
+      }
+      toast("Zapisano " + count + " meczów!");
+    }).catch(function (err) {
+      var msg = (err && err.message) || "Nie udało się zapisać losowania.";
+      if (stageBanner) {
+        stageBanner.hidden = false;
+        stageBanner.className = "stage-banner is-warn";
+        stageBanner.textContent = msg;
+      }
+      toast(msg);
+    }).finally(function () {
+      btnPublish.textContent = "Zapisz i wyślij na Discorda";
+      syncControls();
+    });
+  }
+
+  /* Obsługa przycisków */
+  if (btnDrawPair) btnDrawPair.addEventListener("click", drawNextPair);
+  if (btnDrawAll) btnDrawAll.addEventListener("click", drawAllPairs);
+  if (btnReset) btnReset.addEventListener("click", function () { resetDraw(false); });
+  if (btnPublish) btnPublish.addEventListener("click", publishDraw);
+
+  if (roundInput) {
+    roundInput.addEventListener("input", function () {
+      roundLabel = roundInput.value.trim() || "Ćwierćfinał";
+      document.querySelectorAll(".preset-btn").forEach(function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-round") === roundLabel);
+      });
+      renderPairs();
+      syncControls();
+    });
+  }
+  document.querySelectorAll(".preset-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      roundLabel = btn.getAttribute("data-round") || "Ćwierćfinał";
+      if (roundInput) roundInput.value = roundLabel;
+      document.querySelectorAll(".preset-btn").forEach(function (b) {
+        b.classList.toggle("is-active", b === btn);
+      });
+      renderPairs();
+      syncControls();
+    });
+  });
+
+  document.querySelectorAll(".mode-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var next = btn.getAttribute("data-mode");
+      if (next === drawMode || isAnimating) return;
+      drawMode = next === "seeded" ? "seeded" : "random";
+      document.querySelectorAll(".mode-btn").forEach(function (b) {
+        b.classList.toggle("is-active", b === btn);
+      });
+      resetDraw(true);
+      toast(drawMode === "seeded" ? "Tryb: Koszyki ELO" : "Tryb: Pełne losowanie");
+    });
+  });
+
+  function toggleObsMode(force) {
+    var next = typeof force === "boolean" ? force : !document.body.classList.contains("is-obs");
+    document.body.classList.toggle("is-obs", next);
+    if (controlDock) controlDock.hidden = next;
+    if (obsRestore) obsRestore.hidden = !next;
+  }
+  if (btnObs) btnObs.addEventListener("click", function () { toggleObsMode(true); });
+  if (btnObsExit) btnObsExit.addEventListener("click", function () { toggleObsMode(false); });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
+    if (e.key === "h" || e.key === "H") toggleObsMode();
+  });
+
+  initAuth();
+})();
