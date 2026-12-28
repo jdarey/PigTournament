@@ -12,8 +12,8 @@
       secondary: "Zobacz harmonogram", secondaryHref: "#harmonogram"
     },
     sections: {
-      schedule: { label: "Plan dnia", title: "Harmonogram", desc: "Cały turniej gramy jednego dnia — w sobotę 16 stycznia 2027. Odprawa, ćwierćfinały, półfinały i finał. Terminy meczów ustalacie na Discordzie." },
-      format: { label: "Zasady gry", title: "Format rozgrywek", desc: "Osiem drużyn i drabinka pucharowa: ćwierćfinały, półfinały i finał. Ćwierćfinały gramy do jednej wygranej mapy (BO1), półfinały i finał do dwóch (BO3). Przed każdym meczem veto map." },
+      schedule: { label: "Plan dnia", title: "Harmonogram", desc: "Cały turniej gramy jednego dnia — w sobotę 16 stycznia 2027. Odprawa, oficjalny live z losowania par, a potem ćwierćfinały, półfinały i finał. Wszystkie mecze gramy BO3, a terminy ustalacie na Discordzie." },
+      format: { label: "Zasady gry", title: "Format rozgrywek", desc: "Osiem drużyn i drabinka pucharowa: ćwierćfinały, półfinały i finał. Wszystkie mecze gramy do dwóch wygranych map (BO3). Przed każdym meczem veto map." },
       teams: { label: "Lista startowa", title: "Drużyny", desc: "W turnieju zagra 8 drużyn. Zgłoszenia przez bota na Discordzie trafiają na listę po weryfikacji i zatwierdzeniu przez admina." },
       prizes: { label: "Gramy o chwałę", title: "Nagrody", desc: "W PIG TOURNAMENT wpisowe wynosi 0 zł, a nagród rzeczowych nie ma. Stawką jest tytuł Mistrza PIG TOURNAMENT, miejsce w historii turnieju i prawo do chwalenia się na Discordzie. Dla nas to nagroda najcenniejsza." },
       hall: { label: "Hall of Fame", title: "Historia zwycięzców", desc: "Każda edycja zostawia po sobie mistrza. Zapisujemy tu zwycięzców, składy i MVP — historia PIG TOURNAMENT rośnie z roku na rok." },
@@ -24,26 +24,26 @@
       schedule: "Plan dnia znajdziesz też na kanale #ogłoszenia na Discordzie.",
       maps: "W puli jest 8 map: Mirage, Inferno, Ancient, Nuke, Dust2, Anubis, Train i Cache. Veto odbywa się przed każdym meczem.",
       teams: "Lista startowa ma 8 miejsc. Zgłoszenia: przycisk „Zarejestruj drużynę” na kanale #zapisy — wymagane min. 75 meczów FACEIT i akceptacja admina.",
-      bracket: "Drabinka powstaje po zamknięciu zapisów. Wyniki i zmiany śledź na kanale #drabinka."
+      bracket: "Drabinka powstaje po losowaniu par na oficjalnym live. Wyniki i zmiany śledź na kanale #drabinka."
     },
     facts: { date: "16 stycznia 2027", start: "18:00", format: "5 vs 5", places: "8 drużyn" },
     startAt: "2027-01-16T17:30",
     info: [
       { title: "Counter-Strike 2", text: "Mecze 5 na 5 na serwerach turniejowych. Gramy online, w jednym dniu — bez dojazdów i spiny." },
-      { title: "Drużyny", text: "8 drużyn po 5 graczy i opcjonalnie 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2." },
+      { title: "Drużyny", text: "8 drużyn po 5 głównych zawodników i 2 rezerwowych. W trakcie meczu bez coachów. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2." },
       { title: "Wstęp wolny", text: "Udział jest darmowy. Liczy się dobra gra, kultura i chęć do zabawy." },
-      { title: "Stream i Discord", text: "Zgłoszenia i komunikacja są na Discordzie, a finał komentujemy na żywo na Twitchu i YouTube." }
+      { title: "Stream i Discord", text: "Zgłoszenia i komunikacja są na Discordzie. Wybrane mecze komentujemy na żywo na Twitchu i YouTube, gdy są wolni komentatorzy." }
     ],
     schedule: [
-      { time: "17:30", title: "Odprawa kapitanów", text: "Wpadnij na kanał głosowy Turniej VC. Potwierdzamy składy i sprawdzamy pary ćwierćfinałów — ustawiamy je według średniego ELO.", tag: "Przed grą" },
-      { time: "18:00", title: "Ćwierćfinały", text: "Cztery mecze do jednej wygranej mapy (BO1). Dokładną godzinę swojego meczu ustalacie na kanale #umawianie-terminów.", tag: "BO1" },
-      { time: "19:30", title: "Półfinały", text: "Zwycięzcy ćwierćfinałów grają do dwóch wygranych map (BO3).", tag: "BO3" },
-      { time: "21:00", title: "Finał", text: "Mecz o tytuł i miejsce w historii. Finał komentujemy na żywo na streamie.", tag: "Finał" }
+      { time: "17:30", title: "Odprawa i losowanie par", text: "Odprawa kapitanów na Turniej VC i oficjalny live z losowania par ćwierćfinałów. Pary od razu trafiają do drabinki.", tag: "Na żywo" },
+      { time: "18:00", title: "Ćwierćfinały", text: "Cztery mecze do dwóch wygranych map. Dokładny termin meczu ustalacie z rywalem na kanale #umawianie-terminów.", tag: "BO3" },
+      { time: "19:30", title: "Półfinały", text: "Zwycięzcy ćwierćfinałów grają do dwóch wygranych map (BO3). Termin ustalacie z rywalem na kanale #umawianie-terminów.", tag: "BO3" },
+      { time: "21:00", title: "Finał", text: "Mecz o tytuł do dwóch wygranych map. Komentarz na żywo, jeśli komentatorzy są wolni.", tag: "Finał" }
     ],
     format: [
-      { title: "Ćwierćfinały", text: "Osiem drużyn, cztery mecze. Wygrywasz mapę — idziesz do półfinału. Przegrywasz — kończysz przygodę z turniejem.", bo: "BO1" },
+      { title: "Ćwierćfinały", text: "Osiem drużyn, cztery mecze. Wygrywasz dwie mapy — idziesz do półfinału. Przegrywasz — kończysz przygodę z turniejem.", bo: "BO3" },
       { title: "Półfinały", text: "Zwycięzcy ćwierćfinałów grają o miejsce w finale. Mecz do dwóch wygranych map.", bo: "BO3" },
-      { title: "Finał", text: "Jeden mecz, tytuł PIG TOURNAMENT i miejsce w historii. Do dwóch wygranych map, na żywo ze streamem.", bo: "BO3" }
+      { title: "Finał", text: "Jeden mecz, tytuł PIG TOURNAMENT i miejsce w historii. Do dwóch wygranych map, z komentarzem na żywo, jeśli komentatorzy są wolni.", bo: "BO3" }
     ],
     maps: MAP_POOL.slice(),
     teams: [
@@ -77,21 +77,27 @@
       { edition: "Edycja 01", date: "16 stycznia 2027", team: "", players: "", mvp: "" }
     ],
     faq: [
-      { q: "Jak zgłosić drużynę do turnieju?", a: "Wejdź na nasz Discord (discord.gg/DtMWKqE5pa), otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Kapitan wybiera z listy 4 graczy i 1–2 rezerwowych, podaje nazwę, tag i linki Steam. Bot sam sprawdzi konta FACEIT, unikalność graczy i nazwę, a admin zatwierdzi drużynę. Po akceptacji pojawi się ona na stronie i na kanale #lista-drużyn." },
+      { q: "Jak zgłosić drużynę do turnieju?", a: "Wejdź na nasz Discord (discord.gg/fKummHSbfQ), otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Kapitan wybiera z listy 4 graczy (razem z nim jest 5) i 2 rezerwowych, podaje nazwę, tag i linki Steam. Bot sam sprawdzi konta FACEIT, unikalność graczy i nazwę, a admin zatwierdzi drużynę. Po akceptacji pojawi się ona na stronie i na kanale #lista-drużyn." },
       { q: "Ile wynosi wpisowe?", a: "0 zł. Udział w turnieju jest darmowy." },
-      { q: "Kto może wziąć udział?", a: "Każdy, kto ma skład pięciu graczy i opcjonalnie 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2. Jedna osoba może grać tylko w jednej drużynie." },
-      { q: "Jak przekazać wynik meczu?", a: "Kapitan zwycięskiej drużyny wrzuca zrzut ekranu z wynikiem na kanał #drabinka. Termin meczu ustalacie na #umawianie-terminów." }
+      { q: "Kto może wziąć udział?", a: "Każdy, kto ma skład pięciu głównych zawodników i dwóch rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2. Jedna osoba może grać tylko w jednej drużynie." },
+      { q: "Jak przekazać wynik meczu?", a: "Kapitan zwycięskiej drużyny wysyła zrzut ekranu z wynikiem na kanał #drabinka lub bezpośrednio do administracji. Termin meczu ustalacie z rywalem na #umawianie-terminów." },
+      { q: "Jak wygląda drabinka?", a: "Po zamknięciu zapisów robimy oficjalny live z losowania par ćwierćfinałów. Pary od razu trafiają do drabinki. Wszystkie mecze gramy BO3, a terminy ustalają między sobą drużyny." },
+      { q: "Czy mogę grać z kamerą?", a: "Kamerka jest opcjonalna — możesz też przesłać własne zdjęcie, żeby stream wyglądał bardziej profesjonalnie. Kamerka jest tylko dla osób 18+. Osoba niepełnoletnia potrzebuje pisemnej zgody rodzica lub opiekuna: rodzic drukuje oświadczenie, podpisuje je odręcznie i wysyła zdjęcie telefonem." },
+      { q: "Czy mecze są streamowane?", a: "Nie wszystkie. Mecze transmitujemy na Twitchu i YouTube, gdy są wolni komentatorzy." },
+      { q: "Czy spóźnienie oznacza walkower?", a: "Tak. Niezgłoszone spóźnienie powyżej 15 minut oznacza walkower i wykluczenie z turnieju. Podczas gry cała drużyna musi być na swoim kanale głosowym na Discordzie." }
     ],
     signup: {
-      url: "https://discord.gg/DtMWKqE5pa", label: "Otwórz Discord", note: "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie ma cię jeszcze na serwerze? Dołącz: discord.gg/DtMWKqE5pa",
+      url: "https://discord.gg/fKummHSbfQ", label: "Otwórz Discord", note: "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie ma cię jeszcze na serwerze? Dołącz: discord.gg/fKummHSbfQ",
       lead: "Zgłoszenia przyjmujemy przez bota na Discordzie. Wejdź na kanał #zapisy i kliknij „Zarejestruj drużynę”. Bot poprowadzi cię przez wybór składu, dane drużyny, linki Steam i weryfikację FACEIT.",
       foot: "Gramy wesoło, ale fair. Szacunek dla rywali obowiązuje od pierwszej rundy."
     },
     live: {
       twitch: "https://www.twitch.tv/pig_tournament",
-      youtube: "https://www.youtube.com/@PIGTOURNAMENT"
+      youtube: "https://www.youtube.com/channel/UC9eTwJLZ7oM3g8M8aooESFw",
+      instagram: "https://www.instagram.com/pigtournament/",
+      tiktok: "https://www.tiktok.com/@pigtournament"
     },
-    contact: "Discord: PIG Tournament CS2 — discord.gg/DtMWKqE5pa"
+    contact: "Discord: PIG Tournament CS2 — discord.gg/fKummHSbfQ"
   };
 
   var FALLBACK = {
@@ -198,20 +204,37 @@
       if (merged.prizes[2] === "Nic do wygrania — liczy się dobra zabawa")
         merged.prizes[2] = "Miejsce na podium i satysfakcja z wygranych map";
     }
-    if (Array.isArray(merged.schedule) && merged.schedule[3]) {
-      swap(merged.schedule[3], "text",
-        "Mecz o tytuł. Nagród nie ma, gramy dla zabawy. Finał komentujemy na żywo na streamie.",
-        "Mecz o tytuł i miejsce w historii. Finał komentujemy na żywo na streamie.");
+    if (merged.sections && merged.sections.schedule) {
+      swap(merged.sections.schedule, "desc",
+        "Cały turniej gramy jednego dnia — w sobotę 16 stycznia 2027. Odprawa, ćwierćfinały, półfinały i finał. Terminy meczów ustalacie na Discordzie.",
+        "Cały turniej gramy jednego dnia — w sobotę 16 stycznia 2027. Odprawa, oficjalny live z losowania par, a potem ćwierćfinały, półfinały i finał. Wszystkie mecze gramy BO3, a terminy ustalacie na Discordzie.");
+    }
+    if (merged.sections && merged.sections.format) {
+      swap(merged.sections.format, "desc",
+        "Osiem drużyn i drabinka pucharowa: ćwierćfinały, półfinały i finał. Ćwierćfinały gramy do jednej wygranej mapy (BO1), półfinały i finał do dwóch (BO3). Przed każdym meczem veto map.",
+        "Osiem drużyn i drabinka pucharowa: ćwierćfinały, półfinały i finał. Wszystkie mecze gramy do dwóch wygranych map (BO3). Przed każdym meczem veto map.");
     }
     if (Array.isArray(merged.format) && merged.format[2]) {
       swap(merged.format[2], "text",
         "Jeden mecz, jedno trofeum i tytuł PIG TOURNAMENT. Do dwóch wygranych map, na żywo ze streamem.",
         "Jeden mecz, tytuł PIG TOURNAMENT i miejsce w historii. Do dwóch wygranych map, na żywo ze streamem.");
+      swap(merged.format[2], "text",
+        "Jeden mecz, tytuł PIG TOURNAMENT i miejsce w historii. Do dwóch wygranych map, na żywo ze streamem.",
+        "Jeden mecz, tytuł PIG TOURNAMENT i miejsce w historii. Do dwóch wygranych map, z komentarzem na żywo, jeśli komentatorzy są wolni.");
+    }
+    if (Array.isArray(merged.format) && merged.format[0]) {
+      swap(merged.format[0], "bo", "BO1", "BO3");
+      swap(merged.format[0], "text",
+        "Osiem drużyn, cztery mecze. Wygrywasz mapę — idziesz do półfinału. Przegrywasz — kończysz przygodę z turniejem.",
+        "Osiem drużyn, cztery mecze. Wygrywasz dwie mapy — idziesz do półfinału. Przegrywasz — kończysz przygodę z turniejem.");
     }
     if (merged.notes) {
       swap(merged.notes, "teams",
         "Lista startowa ma 8 miejsc. Zgłoszenia przyjmujemy na kanale #zapisy.",
         "Lista startowa ma 8 miejsc. Zgłoszenia: przycisk „Zarejestruj drużynę” na kanale #zapisy — wymagane min. 75 meczów FACEIT i akceptacja admina.");
+      swap(merged.notes, "bracket",
+        "Drabinka powstaje po zamknięciu zapisów. Wyniki i zmiany śledź na kanale #drabinka.",
+        "Drabinka powstaje po losowaniu par na oficjalnym live. Wyniki i zmiany śledź na kanale #drabinka.");
     }
     if (Array.isArray(merged.info) && merged.info[1]) {
       swap(merged.info[1], "text",
@@ -220,16 +243,46 @@
       swap(merged.info[1], "text",
         "8 drużyn po 5 graczy + 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2.",
         "8 drużyn po 5 graczy i opcjonalnie 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2.");
+      swap(merged.info[1], "text",
+        "8 drużyn po 5 graczy i opcjonalnie 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2.",
+        "8 drużyn po 5 głównych zawodników i 2 rezerwowych. W trakcie meczu bez coachów. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2.");
+    }
+    if (Array.isArray(merged.info) && merged.info[3]) {
+      swap(merged.info[3], "text",
+        "Zgłoszenia i komunikacja są na Discordzie, a finał komentujemy na żywo na Twitchu i YouTube.",
+        "Zgłoszenia i komunikacja są na Discordzie. Wybrane mecze komentujemy na żywo na Twitchu i YouTube, gdy są wolni komentatorzy.");
     }
     if (Array.isArray(merged.schedule) && merged.schedule[0]) {
       swap(merged.schedule[0], "text",
         "Wpadnij na kanał głosowy Turniej VC. Potwierdzamy składy i losujemy pary ćwierćfinałów.",
         "Wpadnij na kanał głosowy Turniej VC. Potwierdzamy składy i sprawdzamy pary ćwierćfinałów — ustawiamy je według średniego ELO.");
+      swap(merged.schedule[0], "title", "Odprawa kapitanów", "Odprawa i losowanie par");
+      swap(merged.schedule[0], "tag", "Przed grą", "Na żywo");
+      swap(merged.schedule[0], "text",
+        "Wpadnij na kanał głosowy Turniej VC. Potwierdzamy składy i sprawdzamy pary ćwierćfinałów — ustawiamy je według średniego ELO.",
+        "Odprawa kapitanów na Turniej VC i oficjalny live z losowania par ćwierćfinałów. Pary od razu trafiają do drabinki.");
     }
     if (Array.isArray(merged.schedule) && merged.schedule[1]) {
       swap(merged.schedule[1], "text",
         "Cztery mecze do jednej wygranej mapy (BO1). Godzinę meczu ustalacie na kanale #umawianie-terminów.",
         "Cztery mecze do jednej wygranej mapy (BO1). Dokładną godzinę swojego meczu ustalacie na kanale #umawianie-terminów.");
+      swap(merged.schedule[1], "text",
+        "Cztery mecze do jednej wygranej mapy (BO1). Dokładną godzinę swojego meczu ustalacie na kanale #umawianie-terminów.",
+        "Cztery mecze do dwóch wygranych map. Dokładny termin meczu ustalacie z rywalem na kanale #umawianie-terminów.");
+      swap(merged.schedule[1], "tag", "BO1", "BO3");
+    }
+    if (Array.isArray(merged.schedule) && merged.schedule[2]) {
+      swap(merged.schedule[2], "text",
+        "Zwycięzcy ćwierćfinałów grają do dwóch wygranych map (BO3).",
+        "Zwycięzcy ćwierćfinałów grają do dwóch wygranych map (BO3). Termin ustalacie z rywalem na kanale #umawianie-terminów.");
+    }
+    if (Array.isArray(merged.schedule) && merged.schedule[3]) {
+      swap(merged.schedule[3], "text",
+        "Mecz o tytuł. Nagród nie ma, gramy dla zabawy. Finał komentujemy na żywo na streamie.",
+        "Mecz o tytuł i miejsce w historii. Finał komentujemy na żywo na streamie.");
+      swap(merged.schedule[3], "text",
+        "Mecz o tytuł i miejsce w historii. Finał komentujemy na żywo na streamie.",
+        "Mecz o tytuł do dwóch wygranych map. Komentarz na żywo, jeśli komentatorzy są wolni.");
     }
     if (merged.signup) {
       swap(merged.signup, "lead",
@@ -250,9 +303,49 @@
         swap(item, "a",
           "Każdy, kto ma gotowy skład pięciu graczy. Jedna osoba może grać tylko w jednej drużynie.",
           "Każdy, kto ma skład pięciu graczy i opcjonalnie 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2. Jedna osoba może grać tylko w jednej drużynie.");
+        swap(item, "a",
+          "Wejdź na nasz Discord (discord.gg/DtMWKqE5pa), otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Kapitan wybiera z listy 4 graczy i 1–2 rezerwowych, podaje nazwę, tag i linki Steam. Bot sam sprawdzi konta FACEIT, unikalność graczy i nazwę, a admin zatwierdzi drużynę. Po akceptacji pojawi się ona na stronie i na kanale #lista-drużyn.",
+          "Wejdź na nasz Discord (discord.gg/DtMWKqE5pa), otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Kapitan wybiera z listy 4 graczy (razem z nim jest 5) i 2 rezerwowych, podaje nazwę, tag i linki Steam. Bot sam sprawdzi konta FACEIT, unikalność graczy i nazwę, a admin zatwierdzi drużynę. Po akceptacji pojawi się ona na stronie i na kanale #lista-drużyn.");
+        swap(item, "a",
+          "Każdy, kto ma skład pięciu graczy i opcjonalnie 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2. Jedna osoba może grać tylko w jednej drużynie.",
+          "Każdy, kto ma skład pięciu głównych zawodników i dwóch rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2. Jedna osoba może grać tylko w jednej drużynie.");
+        swap(item, "a",
+          "Kapitan zwycięskiej drużyny wrzuca zrzut ekranu z wynikiem na kanał #drabinka. Termin meczu ustalacie na #umawianie-terminów.",
+          "Kapitan zwycięskiej drużyny wysyła zrzut ekranu z wynikiem na kanał #drabinka lub bezpośrednio do administracji. Termin meczu ustalacie z rywalem na #umawianie-terminów.");
+      });
+      var extraFaq = [
+        { q: "Jak wygląda drabinka?", a: "Po zamknięciu zapisów robimy oficjalny live z losowania par ćwierćfinałów. Pary od razu trafiają do drabinki. Wszystkie mecze gramy BO3, a terminy ustalają między sobą drużyny." },
+        { q: "Czy mogę grać z kamerą?", a: "Kamerka jest opcjonalna — możesz też przesłać własne zdjęcie, żeby stream wyglądał bardziej profesjonalnie. Kamerka jest tylko dla osób 18+. Osoba niepełnoletnia potrzebuje pisemnej zgody rodzica lub opiekuna: rodzic drukuje oświadczenie, podpisuje je odręcznie i wysyła zdjęcie telefonem." },
+        { q: "Czy mecze są streamowane?", a: "Nie wszystkie. Mecze transmitujemy na Twitchu i YouTube, gdy są wolni komentatorzy." },
+        { q: "Czy spóźnienie oznacza walkower?", a: "Tak. Niezgłoszone spóźnienie powyżej 15 minut oznacza walkower i wykluczenie z turnieju. Podczas gry cała drużyna musi być na swoim kanale głosowym na Discordzie." }
+      ];
+      extraFaq.forEach(function (extra) {
+        var has = merged.faq.some(function (item) { return item && item.q === extra.q; });
+        if (!has) merged.faq.push({ q: extra.q, a: extra.a });
       });
     }
+    if (merged.live) {
+      if (!merged.live.youtube || merged.live.youtube === "https://www.youtube.com/@PIGTOURNAMENT")
+        merged.live.youtube = DEFAULT_DATA.live.youtube;
+      if (!merged.live.instagram) merged.live.instagram = DEFAULT_DATA.live.instagram;
+      if (!merged.live.tiktok) merged.live.tiktok = DEFAULT_DATA.live.tiktok;
+    }
+    merged = mapStrings(merged, function (s) {
+      return s.split("discord.gg/DtMWKqE5pa").join("discord.gg/fKummHSbfQ");
+    });
     return merged;
+  }
+
+  function mapStrings(node, fn) {
+    if (typeof node === "string") return fn(node);
+    if (Array.isArray(node)) {
+      for (var i = 0; i < node.length; i++) node[i] = mapStrings(node[i], fn);
+      return node;
+    }
+    if (node && typeof node === "object") {
+      Object.keys(node).forEach(function (k) { node[k] = mapStrings(node[k], fn); });
+    }
+    return node;
   }
 
   function load() {
@@ -1490,10 +1583,12 @@
     sec.appendChild(field("Notka na dole", "signup.foot", "text"));
     sec.appendChild(field("Kontakt", "contact", "text"));
 
-    sec.appendChild(groupHead("Live", "Linki do transmisji na Twitchu i YouTube."));
+    sec.appendChild(groupHead("Live i sociale", "Linki do transmisji oraz profili na Instagramie i TikToku."));
     var l = el("div", "af-grid");
     l.appendChild(field("Twitch", "live.twitch", "url"));
     l.appendChild(field("YouTube", "live.youtube", "url"));
+    l.appendChild(field("Instagram", "live.instagram", "url"));
+    l.appendChild(field("TikTok", "live.tiktok", "url"));
     sec.appendChild(l);
   }
 
