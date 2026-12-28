@@ -1,12 +1,13 @@
-// PIG TOURNAMENT — podstrona drabinki: render, symulator, easter eggi
 (function () {
   "use strict";
 
   var STORAGE_KEY = "bigpig.data.v2";
   var PLACEHOLDER = /^(drużyna|zwycięzca|nazwa drużyny|wolne miejsce|)$/i;
+  var cloudTeams = [];
+  var cloudTeamsSig = "";
 
-  var BP_H = 96; // wysokość karty meczu (px) — od niej liczą się linie drabinki
-  var BP_G = 16; // odstęp między meczami pierwszej rundy (px)
+  var BP_H = 96;
+  var BP_G = 16;
 
   var DEFAULT_BRACKET = [
     { label: "Ćwierćfinały", matches: [
@@ -24,7 +25,6 @@
     ] }
   ];
 
-  /* ---------- dane ---------- */
   function loadData() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
@@ -35,10 +35,18 @@
 
   function getRounds() {
     var data = loadData();
-    return {
-      rounds: Array.isArray(data.bracket) && data.bracket.length ? data.bracket : DEFAULT_BRACKET,
-      notes: data.notes || {}
-    };
+    var rounds = Array.isArray(data.bracket) && data.bracket.length ? data.bracket : DEFAULT_BRACKET;
+    if (cloudTeams.length) {
+      rounds = JSON.parse(JSON.stringify(rounds));
+      var qf = (rounds[0] && rounds[0].matches) || [];
+      qf.forEach(function (m, i) {
+        var a = cloudTeams[i * 2];
+        var b = cloudTeams[i * 2 + 1];
+        if (a && isPlaceholder(m.a)) m.a = a.name;
+        if (b && isPlaceholder(m.b)) m.b = b.name;
+      });
+    }
+    return { rounds: rounds, notes: data.notes || {} };
   }
 
   function isPlaceholder(name) {
@@ -59,13 +67,11 @@
     return "meczów";
   }
 
-  /* ---------- stan symulatora ---------- */
   var simOn = false;
-  var picks = {}; // np. "0-2" -> "a" | "b"
+  var picks = {};
 
   function pickKey(r, m) { return r + "-" + m; }
 
-  // Napis w pustym miejscu: "Drużyna 03" w 1. rundzie, "Zwycięzca meczu 2" dalej.
   function slotPlaceholder(r, m, slot) {
     var prev = 2 * m + (slot === "a" ? 0 : 1);
     return r === 0 ? "Drużyna " + pad2(prev + 1) : "Zwycięzca meczu " + (prev + 1);
@@ -99,7 +105,6 @@
     return { name: raw, todo: false };
   }
 
-  /* ---------- wiersze drużyn ---------- */
   function staticRow(name, score, winner, todo, seed) {
     var row = document.createElement("div");
     row.className = "bp-team" + (todo ? " is-todo" : "") + (winner ? " is-winner" : "");
@@ -147,7 +152,6 @@
       btn.addEventListener("click", function () {
         var key = pickKey(r, m);
         if (picks[key] === slot) delete picks[key]; else picks[key] = slot;
-        // zmiana zwycięzcy czyści wybory w dalszych rundach
         Object.keys(picks).forEach(function (k) {
           var rr = parseInt(k.split("-")[0], 10);
           if (rr > r) delete picks[k];
@@ -158,7 +162,6 @@
     return btn;
   }
 
-  /* ---------- render ---------- */
   function renderBracket() {
     var root = document.getElementById("bp-root");
     if (!root) return;
@@ -170,7 +173,6 @@
     list.className = "bp-rounds";
     list.style.gridTemplateColumns = "repeat(" + Math.max(rounds.length, 1) + ", minmax(0, 1fr))";
 
-    // Wysokość pierwszej rundy wyznacza równy rozstaw meczów w kolejnych rundach.
     var n0 = ((rounds[0] || {}).matches || []).length || 1;
     var total = n0 * BP_H + (n0 - 1) * BP_G;
 
@@ -240,7 +242,6 @@
           card.appendChild(staticRow(b.name, m.sb, haveScore && nb > na, b.todo, seedB));
         }
 
-        // pionowa szyna łącząca parę meczów z meczem w następnej rundzie
         if (!isFinal && mi % 2 === 0 && mi + 1 < matchesData.length) {
           var rail = document.createElement("span");
           rail.className = "bp-rail";
@@ -292,7 +293,6 @@
     if (nameEl && champ) nameEl.textContent = "🐷 " + champ;
   }
 
-  /* ---------- przyciski symulatora ---------- */
   var simToggle = document.getElementById("bp-sim-toggle");
   if (simToggle) {
     simToggle.addEventListener("click", function () {
@@ -325,7 +325,6 @@
     });
   }
 
-  /* ---------- toast ---------- */
   var toastEl = document.getElementById("toast");
   var toastTimer;
   function toast(msg) {
@@ -336,7 +335,6 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove("is-visible"); }, 2200);
   }
 
-  /* ---------- nawigacja mobilna + rok ---------- */
   var burger = document.getElementById("nav-burger");
   var links = document.getElementById("nav-links");
   if (burger && links) {
@@ -356,7 +354,6 @@
   var rok = document.getElementById("rok");
   if (rok) rok.textContent = String(new Date().getFullYear());
 
-  /* ---------- easter eggi ---------- */
   var konami = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
   var konamiPos = 0;
   var typed = "";
@@ -399,8 +396,6 @@
 
   renderBracket();
 
-  /* ---------- chmura (Supabase) ---------- */
-  // Drabinka czyta dane z tej samej tabeli co panel na stronie głównej.
   (function loadCloud() {
     var cfg = window.SUPABASE_CONFIG || {};
     var url = String(cfg.url || "").replace(/\/+$/, "");
@@ -421,8 +416,54 @@
     }).catch(function () { /* brak chmury — zostają dane z tej przeglądarki */ });
   })();
 
-  // Gdy panel edycji zapisze zmiany w innej karcie, drabinka odświeży się sama.
   window.addEventListener("storage", function (e) {
     if (e.key === STORAGE_KEY) renderBracket();
   });
+
+  function loadTeams() {
+    var cfg = window.SUPABASE_CONFIG || {};
+    var url = String(cfg.url || "").replace(/\/+$/, "");
+    var key = String(cfg.anonKey || "");
+    if (!url || !key) return;
+    fetch(url + "/rest/v1/teams?select=name,tag,created_at,players(is_sub,faceit_elo)&status=eq.approved&order=created_at.desc", {
+      headers: { apikey: key, Authorization: "Bearer " + key },
+      cache: "no-store"
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (rows) {
+      if (!Array.isArray(rows)) return;
+      var nextTeams = rows.map(function (t) {
+        var elos = (Array.isArray(t.players) ? t.players : [])
+          .filter(function (p) { return p && p.is_sub !== true && p.faceit_elo !== null && p.faceit_elo !== undefined; })
+          .map(function (p) { return Number(p.faceit_elo); })
+          .filter(function (v) { return !isNaN(v); });
+        var avgElo = elos.length ? Math.round(elos.reduce(function (a, b) { return a + b; }, 0) / elos.length) : null;
+        return {
+          name: String(t.name || "").trim(),
+          tag: String(t.tag || "").trim(),
+          avgElo: avgElo,
+          createdAt: t.created_at || ""
+        };
+      }).filter(function (t) {
+        return t.name && !/^wolne miejsce$/i.test(t.name);
+      });
+      nextTeams.sort(function (a, b) {
+        if (a.avgElo === null && b.avgElo === null) return String(b.createdAt).localeCompare(String(a.createdAt));
+        if (a.avgElo === null) return 1;
+        if (b.avgElo === null) return -1;
+        if (b.avgElo !== a.avgElo) return b.avgElo - a.avgElo;
+        return String(b.createdAt).localeCompare(String(a.createdAt));
+      });
+      var sig = JSON.stringify(nextTeams);
+      if (sig === cloudTeamsSig) return;
+      cloudTeamsSig = sig;
+      cloudTeams = nextTeams;
+      renderBracket();
+    }).catch(function () { /* tabela teams jeszcze nie istnieje — drabinka działa jak wcześniej */ });
+  }
+
+  loadTeams();
+  setInterval(function () { if (!document.hidden) loadTeams(); }, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) loadTeams(); });
 })();

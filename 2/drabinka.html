@@ -6,11 +6,13 @@
   <title>Drabinka — PIG TOURNAMENT</title>
   <meta name="description" content="Drabinka turnieju PIG TOURNAMENT — od ćwierćfinału do finału, z symulatorem zwycięzców.">
   <meta name="theme-color" content="#070709">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src https://fonts.gstatic.com; connect-src 'self' https://vohszlffpwvnlvwmjglg.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261228g">
 </head>
 <body>
 
@@ -21,12 +23,11 @@
   <symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
 </svg>
 
-<!-- ===== NAWIGACJA ===== -->
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="brand" href="index.html" aria-label="PIG TOURNAMENT — strona główna">
       <img src="assets/logo.png" alt="" width="44" height="44">
-      <span class="brand-txt">PIG.</span>
+      <span class="brand-txt">PIG TOURNAMENT.</span>
     </a>
 
     <nav class="nav-links" id="nav-links" aria-label="Nawigacja główna">
@@ -48,7 +49,6 @@
 
 <main id="main">
 
-  <!-- ===== NAGŁÓWEK ===== -->
   <section class="bp-hero">
     <div class="wrap">
       <p class="eyebrow">Format rozgrywek</p>
@@ -57,7 +57,6 @@
     </div>
   </section>
 
-  <!-- ===== DRABINKA ===== -->
   <section class="bp-section" aria-label="Drabinka turnieju">
     <div class="wrap">
       <div class="bp-tools" id="bp-tools">
@@ -93,11 +92,10 @@
 
 </main>
 
-<!-- ===== STOPKA ===== -->
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-top">
-      <p class="footer-brand">PIG<span>.</span></p>
+      <p class="footer-brand">PIG TOURNAMENT<span>.</span></p>
       <nav aria-label="Nawigacja w stopce">
         <a href="index.html#harmonogram">Harmonogram</a>
         <a href="index.html#format">Format</a>
@@ -120,6 +118,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="supabase-config.js"></script>
-<script src="drabinka.js"></script>
+  <script src="drabinka.js?v=20261228"></script>
 </body>
 </html>
