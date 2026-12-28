@@ -15,7 +15,7 @@
       schedule: { label: "Plan dnia", title: "Harmonogram", desc: "Cały turniej gramy jednego dnia — w sobotę 16 stycznia 2027. Odprawa, ćwierćfinały, półfinały i finał. Terminy meczów ustalacie na Discordzie." },
       format: { label: "Zasady gry", title: "Format rozgrywek", desc: "Osiem drużyn i drabinka pucharowa: ćwierćfinały, półfinały i finał. Ćwierćfinały gramy do jednej wygranej mapy (BO1), półfinały i finał do dwóch (BO3). Przed każdym meczem veto map." },
       teams: { label: "Lista startowa", title: "Drużyny", desc: "W turnieju zagra 8 drużyn. Zgłoszenia przez bota na Discordzie trafiają na listę po weryfikacji i zatwierdzeniu przez admina." },
-      prizes: { label: "Bez nagród", title: "Nagrody", desc: "W PIG TOURNAMENT nie ma nagród. Nie ma pucharu, medali ani wpisowego. Gramy dla dobrej zabawy i tytułu." },
+      prizes: { label: "Gramy o chwałę", title: "Nagrody", desc: "W PIG TOURNAMENT wpisowe wynosi 0 zł, a nagród rzeczowych nie ma. Stawką jest tytuł Mistrza PIG TOURNAMENT, miejsce w historii turnieju i prawo do chwalenia się na Discordzie. Dla nas to nagroda najcenniejsza." },
       hall: { label: "Hall of Fame", title: "Historia zwycięzców", desc: "Każda edycja zostawia po sobie mistrza. Zapisujemy tu zwycięzców, składy i MVP — historia PIG TOURNAMENT rośnie z roku na rok." },
       faq: { label: "Pytania", title: "Częste pytania", desc: "Najważniejsze pytania o zapisy, wpisowe i przebieg turnieju. Więcej znajdziesz na Discordzie na kanale #regulamin." },
       signup: { label: "Zapisy", title: "Zbierz skład i wejdź do gry" }
@@ -37,12 +37,12 @@
       { time: "17:30", title: "Odprawa kapitanów", text: "Wpadnij na kanał głosowy Turniej VC. Potwierdzamy składy i losujemy pary ćwierćfinałów.", tag: "Przed grą" },
       { time: "18:00", title: "Ćwierćfinały", text: "Cztery mecze do jednej wygranej mapy (BO1). Godzinę meczu ustalacie na kanale #umawianie-terminów.", tag: "BO1" },
       { time: "19:30", title: "Półfinały", text: "Zwycięzcy ćwierćfinałów grają do dwóch wygranych map (BO3).", tag: "BO3" },
-      { time: "21:00", title: "Finał", text: "Mecz o tytuł. Nagród nie ma, gramy dla zabawy. Finał komentujemy na żywo na streamie.", tag: "Finał" }
+      { time: "21:00", title: "Finał", text: "Mecz o tytuł i miejsce w historii. Finał komentujemy na żywo na streamie.", tag: "Finał" }
     ],
     format: [
       { title: "Ćwierćfinały", text: "Osiem drużyn, cztery mecze. Wygrywasz mapę — idziesz do półfinału. Przegrywasz — kończysz przygodę z turniejem.", bo: "BO1" },
       { title: "Półfinały", text: "Zwycięzcy ćwierćfinałów grają o miejsce w finale. Mecz do dwóch wygranych map.", bo: "BO3" },
-      { title: "Finał", text: "Jeden mecz, jedno trofeum i tytuł PIG TOURNAMENT. Do dwóch wygranych map, na żywo ze streamem.", bo: "BO3" }
+      { title: "Finał", text: "Jeden mecz, tytuł PIG TOURNAMENT i miejsce w historii. Do dwóch wygranych map, na żywo ze streamem.", bo: "BO3" }
     ],
     maps: MAP_POOL.slice(),
     teams: [
@@ -66,7 +66,11 @@
         { a: "Zwycięzca", b: "Zwycięzca", sa: "—", sb: "—" }
       ] }
     ],
-    prizes: ["Nic nie ma do wygrania — tylko tytuł i dobra zabawa", "Nic do wygrania — liczy się dobra gra", "Nic do wygrania — liczy się dobra zabawa"],
+    prizes: [
+      "Tytuł Mistrza PIG TOURNAMENT, miejsce w Hall of Fame i prawo do chwalenia się na Discordzie",
+      "Tytuł wicemistrza, miejsce w historii i dobra gra, którą wspomina się dłużej niż niejedno trofeum",
+      "Miejsce na podium i satysfakcja z wygranych map"
+    ],
     sponsors: [],
     hall: [
       { edition: "Edycja 01", date: "16 stycznia 2027", team: "", players: "", mvp: "" }
@@ -95,9 +99,9 @@
     "facts.places": "liczba drużyn",
     "info.2.title": "Do uzupełnienia",
     "info.3.title": "Do uzupełnienia",
-    "prizes.0": "nic do wygrania",
-    "prizes.1": "nic do wygrania",
-    "prizes.2": "nic do wygrania",
+    "prizes.0": "Tytuł i miejsce w historii",
+    "prizes.1": "Tytuł wicemistrza i dobra gra",
+    "prizes.2": "Miejsce na podium",
     "contact": "do uzupełnienia"
   };
 
@@ -177,6 +181,30 @@
       swap(merged.sections.teams, "desc",
         "W turnieju zagra 8 drużyn. Zgłoszenia z kanału #zapisy trafiają na listę po kolei — kto pierwszy, ten lepszy.",
         "W turnieju zagra 8 drużyn. Zgłoszenia przez bota na Discordzie trafiają na listę po weryfikacji i zatwierdzeniu przez admina.");
+    }
+    if (merged.sections && merged.sections.prizes) {
+      swap(merged.sections.prizes, "label", "Bez nagród", "Gramy o chwałę");
+      swap(merged.sections.prizes, "desc",
+        "W PIG TOURNAMENT nie ma nagród. Nie ma pucharu, medali ani wpisowego. Gramy dla dobrej zabawy i tytułu.",
+        "W PIG TOURNAMENT wpisowe wynosi 0 zł, a nagród rzeczowych nie ma. Stawką jest tytuł Mistrza PIG TOURNAMENT, miejsce w historii turnieju i prawo do chwalenia się na Discordzie. Dla nas to nagroda najcenniejsza.");
+    }
+    if (Array.isArray(merged.prizes)) {
+      if (merged.prizes[0] === "Nic nie ma do wygrania — tylko tytuł i dobra zabawa")
+        merged.prizes[0] = "Tytuł Mistrza PIG TOURNAMENT, miejsce w Hall of Fame i prawo do chwalenia się na Discordzie";
+      if (merged.prizes[1] === "Nic do wygrania — liczy się dobra gra")
+        merged.prizes[1] = "Tytuł wicemistrza, miejsce w historii i dobra gra, którą wspomina się dłużej niż niejedno trofeum";
+      if (merged.prizes[2] === "Nic do wygrania — liczy się dobra zabawa")
+        merged.prizes[2] = "Miejsce na podium i satysfakcja z wygranych map";
+    }
+    if (Array.isArray(merged.schedule) && merged.schedule[3]) {
+      swap(merged.schedule[3], "text",
+        "Mecz o tytuł. Nagród nie ma, gramy dla zabawy. Finał komentujemy na żywo na streamie.",
+        "Mecz o tytuł i miejsce w historii. Finał komentujemy na żywo na streamie.");
+    }
+    if (Array.isArray(merged.format) && merged.format[2]) {
+      swap(merged.format[2], "text",
+        "Jeden mecz, jedno trofeum i tytuł PIG TOURNAMENT. Do dwóch wygranych map, na żywo ze streamem.",
+        "Jeden mecz, tytuł PIG TOURNAMENT i miejsce w historii. Do dwóch wygranych map, na żywo ze streamem.");
     }
     if (merged.notes) {
       swap(merged.notes, "teams",
