@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zgoda rodzica na kamerę i wizerunek — PIG TOURNAMENT</title>
+  <meta name="description" content="Oświadczenie rodzica lub opiekuna prawnego: zgoda na udział z kamerą i wykorzystanie wizerunku niepełnoletniego uczestnika PIG TOURNAMENT. Wzór do wydruku.">
+  <meta name="theme-color" content="#070709">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 28px 16px 48px; background: #060606; color: #111;
+      font: 400 14px/1.55 "Segoe UI", Arial, sans-serif;
+    }
+    .bar {
+      max-width: 210mm; margin: 0 auto 18px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .back { color: #b7b7bb; font-size: 13px; text-decoration: none; }
+    .back:hover { color: #fff; }
+    .bar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      padding: 11px 18px; border-radius: 999px; border: 1px solid #2a2a2d;
+      background: transparent; color: #f2f2f2; font: 500 13px/1 "Segoe UI", Arial, sans-serif;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: #4a4a4f; }
+    .btn-primary { background: #ff4fa8; border-color: #ff4fa8; color: #12060c; font-weight: 600; }
+    .btn-primary:hover { background: #ff6db7; }
+
+    .paper {
+      max-width: 210mm; margin: 0 auto; background: #fff; color: #111;
+      padding: 18mm 18mm 16mm; border-radius: 4px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .5);
+    }
+    .doc-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding-bottom: 10px; border-bottom: 1.5px solid #111; margin-bottom: 18px;
+    }
+    .doc-brand { font: 700 15px/1 "Segoe UI", Arial, sans-serif; letter-spacing: .04em; }
+    .doc-brand span { color: #c2185b; }
+    .doc-meta { font-size: 11px; color: #444; text-align: right; }
+    h1 {
+      margin: 0 0 4px; font: 700 19px/1.25 "Segoe UI", Arial, sans-serif;
+      letter-spacing: .02em; text-align: center; text-transform: uppercase;
+    }
+    .subtitle { margin: 0 0 6px; text-align: center; font-size: 13px; color: #222; }
+    .intro { margin: 14px 0 18px; font-size: 12.5px; color: #222; }
+    h2 {
+      margin: 18px 0 8px; font: 700 12px/1.3 "Segoe UI", Arial, sans-serif;
+      letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid #bbb; padding-bottom: 4px;
+    }
+    .field { display: flex; align-items: flex-end; gap: 8px; margin: 0 0 11px; font-size: 13px; }
+    .field .label { flex: 0 0 auto; white-space: nowrap; }
+    .field .line { flex: 1 1 auto; border-bottom: 1px dotted #333; min-height: 20px; }
+    .field--short .line { flex: 0 1 45%; }
+    .check { display: flex; gap: 10px; margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; }
+    .box {
+      flex: 0 0 auto; width: 15px; height: 15px; margin-top: 3px;
+      border: 1.4px solid #111; border-radius: 2px; background: #fff;
+    }
+    .sign-row { display: flex; gap: 28px; margin-top: 20px; flex-wrap: wrap; }
+    .sign-col { flex: 1 1 180px; font-size: 12px; color: #333; }
+    .sign-line { height: 38px; border-bottom: 1px solid #111; margin-bottom: 5px; }
+    .info {
+      margin-top: 22px; padding: 12px 14px; border: 1px solid #888; border-radius: 4px;
+      font-size: 11.5px; line-height: 1.55; color: #222; background: #fafafa;
+    }
+    .info b { color: #111; }
+    .info ol { margin: 6px 0 0 18px; padding: 0; }
+    .doc-foot { margin-top: 16px; font-size: 10.5px; color: #555; text-align: center; }
+
+    @media (max-width: 640px) {
+      body { padding: 14px 8px 32px; }
+      .paper { padding: 20px 16px; }
+      .doc-head { flex-direction: column; align-items: flex-start; }
+      .doc-meta { text-align: left; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 14mm 15mm; }
+      body { background: #fff; padding: 0; font-size: 12px; }
+      .bar { display: none !important; }
+      .paper { max-width: none; padding: 0; box-shadow: none; border-radius: 0; }
+      h2 { break-after: avoid; }
+      .check, .field, .sign-row, .info { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bar">
+  <a class="back" href="index.html#regulamin">← Wróć do zasad turnieju</a>
+  <div class="bar-actions">
+    <button class="btn btn-primary" id="print-btn" type="button">Wydrukuj oświadczenie</button>
+    <a class="btn" href="index.html#zapisy">Zapisy</a>
+  </div>
+</div>
+
+<main class="paper" id="doc">
+  <header class="doc-head">
+    <div class="doc-brand">PIG TOURNAMENT<span>.</span></div>
+    <div class="doc-meta">
+      Turniej Counter-Strike 2<br>
+      Strona: pigtournament.podu.dev<br>
+      Discord: discord.gg/fKummHSbfQ
+    </div>
+  </header>
+
+  <h1>Oświadczenie rodzica / opiekuna prawnego</h1>
+  <p class="subtitle">Zgoda na udział z kamerą i wykorzystanie wizerunku niepełnoletniego uczestnika</p>
+
+  <p class="intro">
+    Wypełnij oświadczenie, podpisz odręcznie i zrób zdjęcie telefonem. Zdjęcie wyślij administracji
+    PIG TOURNAMENT przez Discord. Oświadczenie jest potrzebne tylko dla osób, które nie ukończyły 18 lat.
+    Osoby pełnoletnie decydują o swoim wizerunku samodzielnie.
+  </p>
+
+  <h2>1. Dane niepełnoletniego uczestnika</h2>
+  <div class="field"><span class="label">Imię i nazwisko:</span><span class="line"></span></div>
+  <div class="field"><span class="label">Nick na Discordzie / nazwa drużyny:</span><span class="line"></span></div>
+  <div class="field field--short"><span class="label">Data urodzenia:</span><span class="line"></span></div>
+
+  <h2>2. Dane rodzica / opiekuna prawnego</h2>
+  <div class="field"><span class="label">Imię i nazwisko:</span><span class="line"></span></div>
+  <div class="field"><span class="label">Kontakt (e-mail lub telefon):</span><span class="line"></span></div>
+
+  <h2>3. Oświadczenia (proszę zaznaczyć ☐)</h2>
+  <div class="check"><span class="box"></span><span>Jestem rodzicem lub opiekunem prawnym uczestnika wymienionego w punkcie 1.</span></div>
+  <div class="check"><span class="box"></span><span>Zapoznałem/am się z regulaminem PIG TOURNAMENT i akceptuję jego zasady.</span></div>
+  <div class="check"><span class="box"></span><span>Wyrażam zgodę na wykorzystanie wizerunku i głosu mojego dziecka w transmisjach na żywo (Twitch, YouTube) oraz w nagraniach publikowanych na YouTube, Instagramie, TikToku i w materiałach promocyjnych PIG TOURNAMENT.</span></div>
+  <div class="check"><span class="box"></span><span>Wyrażam zgodę na udział mojego dziecka w transmisji z kamerą (opcjonalnie).</span></div>
+  <div class="check"><span class="box"></span><span>Rozumiem, że udział jest dobrowolny i nieodpłatny. Zgodę mogę wycofać w każdej chwili pisemnie, kontaktując się z administracją przez Discord — wtedy wizerunek nie będzie pokazywany w kolejnych transmisjach.</span></div>
+
+  <h2>4. Podpis</h2>
+  <div class="sign-row">
+    <div class="sign-col">
+      <div class="sign-line"></div>
+      Miejscowość i data
+    </div>
+    <div class="sign-col">
+      <div class="sign-line"></div>
+      Podpis rodzica / opiekuna prawnego
+    </div>
+  </div>
+
+  <div class="info">
+    <b>Jak złożyć oświadczenie:</b>
+    <ol>
+      <li>Wydrukuj tę stronę (przycisk „Wydrukuj oświadczenie” lub Ctrl+P).</li>
+      <li>Wypełnij i podpisz odręcznie.</li>
+      <li>Zrób zdjęcie telefonem i wyślij administracji na Discordzie: <b>discord.gg/fKummHSbfQ</b>.</li>
+    </ol>
+    Dane podane w oświadczeniu wykorzystujemy tylko w celu organizacji turnieju, transmisji i materiałów promocyjnych PIG TOURNAMENT.
+  </div>
+
+  <p class="doc-foot">PIG TOURNAMENT — turniej Counter-Strike 2 · pigtournament.podu.dev</p>
+</main>
+
+<script src="zgoda-rodzica.js"></script>
+</body>
+</html>
