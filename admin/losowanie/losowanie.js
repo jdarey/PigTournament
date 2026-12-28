@@ -153,16 +153,21 @@
             supaUrl + "/rest/v1/admins?email=eq." + encodeURIComponent(email) + "&select=email",
             { headers: authHeaders(), cache: "no-store" }
           ).then(function (r) {
+            if (r.status === 404) throw new Error("admins-missing");
             if (!r.ok) throw new Error("admins");
             return r.json();
           }).then(function (rows) {
-            if (!Array.isArray(rows) || !rows.length) return { ok: false, error: "Konto nie znajduje się na liście administratorów." };
+            if (!Array.isArray(rows) || !rows.length) return { ok: false, error: "Konto (" + email + ") nie znajduje się na liście administratorów w tabeli public.admins." };
             return { ok: true, email: email };
           });
         })
         .catch(function (err) {
-          if (err && err.message === "auth") writeAuth(null);
-          return { ok: false, error: err && err.message === "admins" ? "Brak dostępu do tabeli admins." : null };
+          var code = err && err.message;
+          if (code === "auth") writeAuth(null);
+          if (code === "admins-missing") {
+            return { ok: false, keepSession: true, error: "Brak tabeli public.admins w Supabase — uruchom plik supabase-setup.sql w SQL Editor." };
+          }
+          return { ok: false, error: code === "admins" ? "Brak dostępu do tabeli public.admins (uruchom supabase-setup.sql w SQL Editor)." : null };
         });
     });
   }
@@ -229,7 +234,7 @@
         if (loginSubmit) { loginSubmit.disabled = false; loginSubmit.textContent = "Zaloguj"; }
         if (loginPass) loginPass.value = "";
         if (!check.ok) {
-          writeAuth(null);
+          if (!check.keepSession) writeAuth(null);
           showAuthGate(check.error || "Brak uprawnień administratora.");
           return;
         }
