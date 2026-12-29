@@ -15,7 +15,7 @@
       schedule: { label: "Przebieg turnieju", title: "Harmonogram", desc: "Każda runda trwa tydzień. Po losowaniu par macie 7 dni na ustalenie terminu z rywalem i rozegranie meczu BO3. Po tym czasie startuje kolejna runda. Liczba rund zależy od liczby zgłoszonych drużyn." },
       format: { label: "Zasady gry", title: "Format rozgrywek", desc: "Drabinka pucharowa: pierwsze rundy, półfinały i finał — liczba rund zależy od liczby zgłoszonych drużyn. Każda runda trwa tydzień: macie 7 dni na ustalenie terminu i rozegranie meczu BO3. Przed każdym meczem veto map." },
       teams: { label: "Lista drużyn", title: "Drużyny", desc: "Zgłoszenia przez bota na Discordzie trafiają na listę po weryfikacji i zatwierdzeniu przez admina. Liczba drużyn zależy od zgłoszeń." },
-      prizes: { label: "Gramy o chwałę", title: "Nagrody", desc: "W PIG TOURNAMENT wpisowe wynosi 0 zł, a nagród rzeczowych nie ma. Stawką jest tytuł Mistrza PIG TOURNAMENT, miejsce w historii turnieju i prawo do chwalenia się na Discordzie. Dla nas to nagroda najcenniejsza." },
+      prizes: { hidden: true, label: "Gramy o chwałę", title: "Nagrody", desc: "W PIG TOURNAMENT wpisowe wynosi 0 zł, a nagród rzeczowych nie ma. Stawką jest tytuł Mistrza PIG TOURNAMENT, miejsce w historii turnieju i prawo do chwalenia się na Discordzie. Dla nas to nagroda najcenniejsza." },
       hall: { label: "Hall of Fame", title: "Historia zwycięzców", desc: "Każda edycja zostawia po sobie mistrza. Zapisujemy tu zwycięzców, składy i MVP — historia PIG TOURNAMENT rośnie z roku na rok." },
       faq: { label: "Pytania", title: "Częste pytania", desc: "Najważniejsze pytania o zapisy, wpisowe i przebieg turnieju. Więcej znajdziesz na Discordzie na kanale #regulamin." },
       signup: { label: "Zapisy", title: "Zbierz skład i wejdź do gry" }
@@ -165,6 +165,9 @@
   function normalizeData(merged) {
     if (typeof merged.startAt !== "string") merged.startAt = "";
     if (merged.startAt && !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(merged.startAt)) merged.startAt = "";
+    if (!merged.sections) merged.sections = {};
+    if (!merged.sections.prizes) merged.sections.prizes = clone(DEFAULT_DATA.sections.prizes);
+    if (typeof merged.sections.prizes.hidden !== "boolean") merged.sections.prizes.hidden = true;
     merged.sponsors = (Array.isArray(merged.sponsors) ? merged.sponsors : [])
       .filter(function (s) { return s && typeof s === "object"; })
       .map(function (s) {
@@ -1768,6 +1771,15 @@
     });
   }
 
+  function applySectionVisibility() {
+    var hidePrizes = !(data.sections && data.sections.prizes && data.sections.prizes.hidden === false);
+    var prizeSec = document.getElementById("nagrody");
+    if (prizeSec) prizeSec.hidden = hidePrizes;
+    document.querySelectorAll('a[href="#nagrody"], a[href="index.html#nagrody"]').forEach(function (a) {
+      a.hidden = hidePrizes;
+    });
+  }
+
   function applyAll() {
     renderTexts();
     renderMaps();
@@ -1776,6 +1788,7 @@
     renderHall();
     renderFaq();
     renderSponsors();
+    applySectionVisibility();
     markFilledValues();
     refreshLive();
   }
@@ -2017,6 +2030,19 @@
   }
 
   function buildPrizes(sec) {
+    sec.appendChild(groupHead("Widoczność sekcji", "Zdecyduj, czy sekcja Nagrody ma się w ogóle pokazywać na stronie."));
+    var vis = el("label", "af af--check");
+    var cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = !(data.sections && data.sections.prizes && data.sections.prizes.hidden === false);
+    cb.setAttribute("data-toggle", "sections.prizes.hidden");
+    var txt = el("span", "af-check-txt");
+    txt.appendChild(el("b", null, "Ukryj sekcję Nagrody"));
+    txt.appendChild(el("span", null, "Całkowicie ukrywa sekcję Nagrody oraz linki „Nagrody” w menu i stopce."));
+    vis.appendChild(cb);
+    vis.appendChild(txt);
+    sec.appendChild(vis);
+
     sec.appendChild(groupHead("Nagrody", "Trzy miejsca na podium. Wpisz, co dostaje drużyna."));
     ["Pierwsze miejsce", "Drugie miejsce", "Trzecie miejsce"].forEach(function (label, i) {
       sec.appendChild(field(label, "prizes." + i, "text"));
@@ -2251,6 +2277,12 @@
       var key = e.target.getAttribute && e.target.getAttribute("data-key");
       if (!key) return;
       setPath(data, key, e.target.value.trim());
+      scheduleApply();
+    });
+    adminBody.addEventListener("change", function (e) {
+      var key = e.target.getAttribute && e.target.getAttribute("data-toggle");
+      if (!key) return;
+      setPath(data, key, !!e.target.checked);
       scheduleApply();
     });
 

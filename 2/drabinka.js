@@ -1734,6 +1734,15 @@
     if (location.hash === "#edit" || location.hash === "#panel") openLoginModal();
   });
 
+  function syncPrizesNav() {
+    var d = cloudSiteData || loadData();
+    var hide = !(d && d.sections && d.sections.prizes && d.sections.prizes.hidden === false);
+    document.querySelectorAll('a[href="index.html#nagrody"], a[href="#nagrody"]').forEach(function (a) {
+      a.hidden = hide;
+    });
+  }
+  syncPrizesNav();
+
   (function loadCloud() {
     if (!cloudReady) return;
     fetch(cloudUrl + "/rest/v1/" + cloudTable + "?id=eq." + encodeURIComponent(cloudRow) + "&select=data", {
@@ -1745,6 +1754,7 @@
     }).then(function (rows) {
       if (!rows || !rows.length || !rows[0] || !rows[0].data) return;
       cloudSiteData = clone(rows[0].data);
+      syncPrizesNav();
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rows[0].data)); } catch (e) { /* brak miejsca */ }
       if (!localDirty) {
         workingRounds = normalizeRounds(Array.isArray(rows[0].data.bracket) && rows[0].data.bracket.length ? rows[0].data.bracket : null);
