@@ -2886,3 +2886,22 @@ html.anim .teams.is-in .team:nth-child(8) { animation-delay: .49s; }
   .footer-socials a { transition: none; }
 }
 .footer-socials a svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+
+/* Wymagania: wyśrodkowane kafelki */
+.req-grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 16px; }
+.req-card {
+  flex: 1 1 200px; max-width: 250px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; margin: 0;
+  transition: transform .18s ease, border-color .18s ease;
+}
+.req-card:hover { transform: translateY(-2px); border-color: rgba(239, 143, 184, .35); }
+.req-card .ico-tile { margin: 0 auto; }
+.req-card h3 { margin-top: 16px; }
+.req-card p { max-width: 32ch; }
+@media (max-width: 640px) {
+  .req-grid { flex-direction: column; align-items: center; }
+  .req-card { flex: 0 0 auto; width: 100%; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .req-card { transition: none; }
+}
