@@ -1186,7 +1186,7 @@
     else if (/^1\/8/i.test(firstLabel)) phrase = "Pary 1/8 finału";
 
     var text = teamCount + " " + pluralDruzyny(teamCount) + ", " + matchCount + " " + pluralMecze(matchCount) +
-      ", " + (matchCount === 1 ? "BO3" : "wszystkie BO3") + ", jeden dzień — 16 stycznia 2027.";
+      ", " + (matchCount === 1 ? "BO3" : "wszystkie BO3") + ", turniej rozłożony na kilka tygodni w zależności od liczby drużyn.";
     if (byes > 0) text += " " + pluralBye(byes) + " w 1. rundzie.";
     text += " " + phrase + " losujemy na oficjalnym live, a w symulatorze możesz wybrać własną drogę do tytułu.";
     desc.textContent = text;
