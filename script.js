@@ -1780,7 +1780,31 @@
     });
   }
 
+  function setupCalendarLink() {
+    var link = document.getElementById("add-to-calendar");
+    if (!link) return;
+    var label = document.getElementById("add-to-calendar-label");
+    var ua = navigator.userAgent || "";
+    var isApple = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isApple) {
+      link.href = "pig-tournament.ics";
+      link.removeAttribute("target");
+      link.removeAttribute("download");
+      if (label) label.textContent = "Dodaj do Kalendarza Apple";
+      return;
+    }
+    var text = "PIG TOURNAMENT — turniej Counter-Strike 2";
+    var details = "Turniej CS2 — wszystkie mecze BO3.\nRundy tygodniowe: po losowaniu drużyny mają tydzień (7 dni) na ustalenie terminu i rozegranie meczu, potem kolejna runda.\nLiczba rund zależy od liczby zgłoszonych drużyn. Terminy ustalane na Discordzie.\nDiscord: https://discord.gg/F2PPxBFXDT\nStrona: https://pigtournament.podu.dev/";
+    link.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(text) +
+      "&dates=20270116/20270301&details=" + encodeURIComponent(details) +
+      "&location=" + encodeURIComponent("Discord — PIG Tournament CS2");
+    link.target = "_blank";
+    link.rel = "noopener";
+    if (label) label.textContent = "Dodaj do Kalendarza Google";
+  }
+
   function applyAll() {
+    setupCalendarLink();
     renderTexts();
     renderMaps();
     renderCountdown();
