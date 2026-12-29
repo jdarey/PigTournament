@@ -6,15 +6,15 @@
 
   var DEFAULT_DATA = {
     badge: "Turniej Counter-Strike 2 · rozgrywki przez kilka tygodni",
-    lead: "PIG TOURNAMENT to turniej Counter-Strike 2 dla 8 drużyn. Gramy online przez kilka tygodni — liczba rund zależy od liczby zgłoszonych drużyn. Zgłoszenia i cała komunikacja są na naszym Discordzie. Zbierz pięciu graczy, wejdź do drabinki i powalcz o tytuł.",
+    lead: "PIG TOURNAMENT to turniej Counter-Strike 2. Gramy online przez kilka tygodni — liczba rund zależy od liczby zgłoszonych drużyn. Zgłoszenia i cała komunikacja są na naszym Discordzie. Zbierz pięciu graczy, wejdź do drabinki i powalcz o tytuł.",
     hero: {
       primary: "Zapisz drużynę na Discordzie", primaryHref: "https://discord.gg/F2PPxBFXDT",
       secondary: "Zobacz drużyny", secondaryHref: "#druzyny"
     },
     sections: {
       schedule: { label: "Przebieg turnieju", title: "Harmonogram", desc: "Turniej rozgrywamy przez kilka tygodni — liczba rund zależy od liczby zgłoszonych drużyn. Pary losujemy na oficjalnym live, a terminy meczów ustalacie z rywalami na Discordzie. Wszystkie mecze gramy BO3." },
-      format: { label: "Zasady gry", title: "Format rozgrywek", desc: "Osiem drużyn i drabinka pucharowa: ćwierćfinały, półfinały i finał. Wszystkie mecze gramy do dwóch wygranych map (BO3). Przed każdym meczem veto map." },
-      teams: { label: "Lista startowa", title: "Drużyny", desc: "W turnieju zagra 8 drużyn. Zgłoszenia przez bota na Discordzie trafiają na listę po weryfikacji i zatwierdzeniu przez admina." },
+      format: { label: "Zasady gry", title: "Format rozgrywek", desc: "Drabinka pucharowa: pierwsze rundy, półfinały i finał — liczba rund zależy od liczby zgłoszonych drużyn. Wszystkie mecze gramy do dwóch wygranych map (BO3). Przed każdym meczem veto map." },
+      teams: { label: "Lista drużyn", title: "Drużyny", desc: "Zgłoszenia przez bota na Discordzie trafiają na listę po weryfikacji i zatwierdzeniu przez admina. Liczba drużyn zależy od zgłoszeń." },
       prizes: { label: "Gramy o chwałę", title: "Nagrody", desc: "W PIG TOURNAMENT wpisowe wynosi 0 zł, a nagród rzeczowych nie ma. Stawką jest tytuł Mistrza PIG TOURNAMENT, miejsce w historii turnieju i prawo do chwalenia się na Discordzie. Dla nas to nagroda najcenniejsza." },
       hall: { label: "Hall of Fame", title: "Historia zwycięzców", desc: "Każda edycja zostawia po sobie mistrza. Zapisujemy tu zwycięzców, składy i MVP — historia PIG TOURNAMENT rośnie z roku na rok." },
       faq: { label: "Pytania", title: "Częste pytania", desc: "Najważniejsze pytania o zapisy, wpisowe i przebieg turnieju. Więcej znajdziesz na Discordzie na kanale #regulamin." },
@@ -23,14 +23,14 @@
     notes: {
       schedule: "Aktualny harmonogram i terminy meczów znajdziesz na kanałach #ogłoszenia i #drabinka na Discordzie.",
       maps: "W puli jest 8 map: Mirage, Inferno, Ancient, Nuke, Dust2, Anubis, Train i Cache. Veto odbywa się przed każdym meczem.",
-      teams: "Lista startowa ma 8 miejsc. Zgłoszenia: przycisk „Zarejestruj drużynę” na kanale #zapisy — wymagane: min. 75 meczów CS2 na FACEIT, maks. 7 LVL FACEIT (także rezerwowi), FACEIT Anti-Cheat, logo drużyny i akceptacja admina.",
+      teams: "Zgłoszenia: przycisk „Zarejestruj drużynę” na kanale #zapisy — wymagane: min. 75 meczów CS2 na FACEIT, maks. 7 LVL FACEIT (także rezerwowi), FACEIT Anti-Cheat, logo drużyny i akceptacja admina.",
       bracket: "Drabinka powstaje po losowaniu par na oficjalnym live. Wyniki i zmiany śledź na kanale #drabinka."
     },
-    facts: { date: "kilka tygodni", start: "terminy na Discordzie", format: "5 vs 5", places: "8 drużyn" },
+    facts: { date: "kilka tygodni", start: "terminy na Discordzie", format: "5 vs 5", places: "wg zgłoszeń" },
     startAt: "",
     info: [
       { title: "Counter-Strike 2", text: "Mecze 5 na 5 na serwerach turniejowych. Gramy online przez kilka tygodni — bez dojazdów i spiny. Terminy meczów ustalacie z rywalami na Discordzie." },
-      { title: "Drużyny", text: "8 drużyn po 5 głównych zawodników (w tym kapitan) i do 2 rezerwowych. Każdy gracz i rezerwowy musi mieć konto FACEIT, min. 75 rozegranych meczów CS2 i maks. 7 LVL FACEIT. Obowiązkowy FACEIT Anti-Cheat i unikalne konta." },
+      { title: "Drużyny", text: "Drużyny grają 5 na 5: pięciu podstawowych zawodników (w tym kapitan) i do dwóch rezerwowych. Każdy gracz i rezerwowy musi mieć konto FACEIT, min. 75 rozegranych meczów CS2 i maks. 7 LVL FACEIT. Obowiązkowy FACEIT Anti-Cheat i unikalne konta." },
       { title: "Wstęp wolny", text: "Udział jest darmowy. Liczy się dobra gra, kultura i chęć do zabawy." },
       { title: "Stream i Discord", text: "Zgłoszenia i komunikacja są na Discordzie. Wybrane mecze komentujemy na żywo na Twitchu i YouTube, gdy są wolni komentatorzy." }
     ],
@@ -41,7 +41,7 @@
       { time: "Etap 4", title: "Finał", text: "Mecz o tytuł PIG TOURNAMENT do dwóch wygranych map. Komentarz na żywo, jeśli komentatorzy są wolni.", tag: "Finał" }
     ],
     format: [
-      { title: "Ćwierćfinały", text: "Osiem drużyn, cztery mecze. Wygrywasz dwie mapy — idziesz do półfinału. Przegrywasz — kończysz przygodę z turniejem.", bo: "BO3" },
+      { title: "Pierwsze rundy", text: "Liczba rund zależy od liczby zgłoszonych drużyn. Każdy mecz gramy do dwóch wygranych map (BO3) — wygrywasz i idziesz dalej.", bo: "BO3" },
       { title: "Półfinały", text: "Zwycięzcy ćwierćfinałów grają o miejsce w finale. Mecz do dwóch wygranych map.", bo: "BO3" },
       { title: "Finał", text: "Jeden mecz, tytuł PIG TOURNAMENT i miejsce w historii. Do dwóch wygranych map, z komentarzem na żywo, jeśli komentatorzy są wolni.", bo: "BO3" }
     ],
@@ -305,7 +305,15 @@
       if (!merged.facts.date || oldOneDay.test(merged.facts.date)) merged.facts.date = DEFAULT_DATA.facts.date;
       if (!merged.facts.start || oldOneDay.test(merged.facts.start) || merged.facts.start === "18:00") merged.facts.start = DEFAULT_DATA.facts.start;
     }
+    var oldFixedTeams = /8 drużyn|8 miejsc|ośmiu|osiem drużyn/i;
+    if (merged.lead && oldFixedTeams.test(merged.lead)) merged.lead = DEFAULT_DATA.lead;
+    if (merged.sections && merged.sections.format && oldFixedTeams.test(merged.sections.format.desc || "")) merged.sections.format.desc = DEFAULT_DATA.sections.format.desc;
+    if (merged.sections && merged.sections.teams && oldFixedTeams.test(merged.sections.teams.desc || "")) merged.sections.teams.desc = DEFAULT_DATA.sections.teams.desc;
+    if (merged.notes && merged.notes.teams && oldFixedTeams.test(merged.notes.teams)) merged.notes.teams = DEFAULT_DATA.notes.teams;
+    if (merged.facts && oldFixedTeams.test(merged.facts.places || "")) merged.facts.places = DEFAULT_DATA.facts.places;
     if (Array.isArray(merged.info) && merged.info[0] && oldOneDay.test(merged.info[0].text || "")) merged.info[0].text = DEFAULT_DATA.info[0].text;
+    if (Array.isArray(merged.info) && merged.info[1] && /8 drużyn/i.test(merged.info[1].text || "")) merged.info[1].text = DEFAULT_DATA.info[1].text;
+    if (Array.isArray(merged.format) && merged.format[0] && (oldFixedTeams.test(merged.format[0].text || "") || /^Ćwierćfinały$/i.test(merged.format[0].title || ""))) merged.format[0] = clone(DEFAULT_DATA.format[0]);
     if (Array.isArray(merged.schedule) && merged.schedule.some(function (row) { return row && oldOneDay.test(String(row.time || "") + " " + String(row.title || "")); })) {
       merged.schedule = clone(DEFAULT_DATA.schedule);
     }
@@ -1350,7 +1358,7 @@
     var shown = visibleCloudTeams();
     var q = String(teamsQuery || "").trim();
     if (countEl) {
-      var label = "Zapisane drużyny: " + (cloudTeamsLoaded ? all.length + " / 8" : "—");
+      var label = "Zapisane drużyny: " + (cloudTeamsLoaded ? String(all.length) : "—");
       if (cloudTeamsLoaded && q) label += " · pasujące: " + shown.length;
       countEl.textContent = label;
     }
