@@ -634,7 +634,12 @@ body.no-scroll { overflow: hidden; }
   font: 500 9.5px/1 var(--font-mono); letter-spacing: .18em; text-transform: uppercase;
   color: #86868c; margin-bottom: 14px;
 }
+[hidden] { display: none !important; }
 .af { display: block; margin-bottom: 12px; }
+.af--check { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 18px; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 12px; background: rgba(255, 255, 255, .03); cursor: pointer; }
+.af--check input { width: 18px; height: 18px; margin: 2px 0 0; flex: 0 0 auto; accent-color: #ef8fb8; }
+.af-check-txt { display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.45; color: var(--muted, #a7a3b8); }
+.af-check-txt b { color: #fff; font-size: 14px; }
 .af-label {
   display: block; font-size: 11.5px; color: #8f8f96; margin-bottom: 6px;
 }
