@@ -1016,6 +1016,25 @@
     var info = getRounds();
     var rounds = info.rounds;
 
+    if (!info.isLive && !editOn && !hasNamedTeams(rounds) && (!teamsLoaded || approvedTeams.length < 2)) {
+      root.innerHTML = "";
+      var emptyBox = document.createElement("div");
+      emptyBox.className = "bp-empty-state";
+      var emptyTitle = document.createElement("b");
+      var emptyText = document.createElement("p");
+      if (!teamsLoaded) {
+        emptyTitle.textContent = "Wczytywanie drabinki…";
+        emptyText.textContent = "Pobieramy zatwierdzone drużyny z bazy.";
+      } else {
+        emptyTitle.textContent = "Drabinka pojawi się po zatwierdzeniu drużyn.";
+        emptyText.textContent = "Liczba rund i meczów zależy od liczby zgłoszonych drużyn. Gdy pierwsze drużyny zostaną zatwierdzone, drabinka zaktualizuje się automatycznie.";
+      }
+      emptyBox.appendChild(emptyTitle);
+      emptyBox.appendChild(emptyText);
+      root.appendChild(emptyBox);
+      return;
+    }
+
     root.innerHTML = "";
     var list = document.createElement("ol");
     list.className = "bp-rounds" + (rounds.length === 1 ? " bp-rounds--single" : (rounds.length === 2 ? " bp-rounds--compact" : ""));
