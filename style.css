@@ -2905,3 +2905,36 @@ html.anim .teams.is-in .team:nth-child(8) { animation-delay: .49s; }
 @media (prefers-reduced-motion: reduce) {
   .req-card { transition: none; }
 }
+
+/* Stopka: wyraźne przyciski social mediów z ikonami i nazwami */
+.footer-socials { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 6px; }
+.footer-socials a.social,
+.site-socials a.social {
+  display: inline-flex; align-items: center; gap: 8px; width: auto; height: auto;
+  padding: 10px 15px; border-radius: 999px; text-decoration: none;
+  color: var(--brand, #e6e6ea); border: 1px solid var(--brand-line, rgba(255, 255, 255, .14));
+  background: linear-gradient(180deg, var(--brand-bg, rgba(255, 255, 255, .06)), rgba(255, 255, 255, .02));
+  font: 600 12.5px/1 var(--font-body); letter-spacing: .01em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.footer-socials a.social svg,
+.site-socials a.social svg { width: 19px; height: 19px; fill: currentColor; display: block; flex: 0 0 auto; }
+.footer-socials a.social:hover,
+.site-socials a.social:hover {
+  color: #fff; transform: translateY(-2px);
+  background: var(--brand-bg-hover, rgba(255, 255, 255, .12)); border-color: var(--brand, #fff);
+  box-shadow: 0 10px 24px -12px var(--brand-glow, rgba(255, 255, 255, .5)), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+.social--discord { --brand: #8b96ff; --brand-line: rgba(88, 101, 242, .5); --brand-bg: rgba(88, 101, 242, .16); --brand-bg-hover: rgba(88, 101, 242, .38); --brand-glow: rgba(88, 101, 242, .9); }
+.social--twitch { --brand: #c3a6ff; --brand-line: rgba(145, 70, 255, .5); --brand-bg: rgba(145, 70, 255, .15); --brand-bg-hover: rgba(145, 70, 255, .38); --brand-glow: rgba(145, 70, 255, .9); }
+.social--youtube { --brand: #ff7b7b; --brand-line: rgba(255, 0, 0, .45); --brand-bg: rgba(255, 0, 0, .13); --brand-bg-hover: rgba(255, 0, 0, .36); --brand-glow: rgba(255, 0, 0, .85); }
+.social--tiktok { --brand: #7df3ea; --brand-line: rgba(37, 244, 238, .4); --brand-bg: rgba(37, 244, 238, .10); --brand-bg-hover: rgba(254, 44, 85, .34); --brand-glow: rgba(37, 244, 238, .8); }
+.social--instagram { --brand: #ff97c8; --brand-line: rgba(225, 48, 108, .5); --brand-bg: rgba(225, 48, 108, .14); --brand-bg-hover: rgba(225, 48, 108, .38); --brand-glow: rgba(225, 48, 108, .85); }
+@media (max-width: 560px) {
+  .footer-socials { gap: 8px; }
+  .footer-socials a.social, .site-socials a.social { padding: 9px 12px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-socials a.social, .site-socials a.social { transition: none; }
+}
