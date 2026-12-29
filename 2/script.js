@@ -2569,9 +2569,8 @@
     document.documentElement.classList.add("anim");
     var revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-in");
-        revealObserver.unobserve(entry.target);
+        if (entry.isIntersecting) entry.target.classList.add("is-in");
+        else entry.target.classList.remove("is-in");
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
     revealEls.forEach(function (node) {
@@ -2581,10 +2580,7 @@
     var revealNow = function () {
       var vh = window.innerHeight || 800;
       revealEls.forEach(function (node) {
-        if (node.getBoundingClientRect().top < vh * 0.92) {
-          node.classList.add("is-in");
-          revealObserver.unobserve(node);
-        }
+        if (node.getBoundingClientRect().top < vh * 0.92) node.classList.add("is-in");
       });
     };
     if (window.requestAnimationFrame) window.requestAnimationFrame(revealNow); else revealNow();
