@@ -5,15 +5,15 @@
   var MAP_POOL = ["Mirage", "Inferno", "Ancient", "Nuke", "Dust2", "Anubis", "Train", "Cache"];
 
   var DEFAULT_DATA = {
-    badge: "Turniej Counter-Strike 2 · rozgrywki przez kilka tygodni",
-    lead: "PIG TOURNAMENT to turniej Counter-Strike 2. Gramy online przez kilka tygodni — liczba rund zależy od liczby zgłoszonych drużyn. Zgłoszenia i cała komunikacja są na naszym Discordzie. Zbierz pięciu graczy, wejdź do drabinki i powalcz o tytuł.",
+    badge: "Turniej Counter-Strike 2 · rundy tygodniowe",
+    lead: "PIG TOURNAMENT to turniej Counter-Strike 2. Gramy online w rundach tygodniowych — po losowaniu macie tydzień na ustalenie terminu i rozegranie meczu, a potem startuje kolejna runda. Liczba rund zależy od liczby zgłoszonych drużyn. Zgłoszenia i cała komunikacja są na naszym Discordzie. Zbierz pięciu graczy, wejdź do drabinki i powalcz o tytuł.",
     hero: {
       primary: "Zapisz drużynę na Discordzie", primaryHref: "https://discord.gg/F2PPxBFXDT",
       secondary: "Zobacz drużyny", secondaryHref: "#druzyny"
     },
     sections: {
-      schedule: { label: "Przebieg turnieju", title: "Harmonogram", desc: "Turniej rozgrywamy przez kilka tygodni — liczba rund zależy od liczby zgłoszonych drużyn. Pary losujemy na oficjalnym live, a terminy meczów ustalacie z rywalami na Discordzie. Wszystkie mecze gramy BO3." },
-      format: { label: "Zasady gry", title: "Format rozgrywek", desc: "Drabinka pucharowa: pierwsze rundy, półfinały i finał — liczba rund zależy od liczby zgłoszonych drużyn. Wszystkie mecze gramy do dwóch wygranych map (BO3). Przed każdym meczem veto map." },
+      schedule: { label: "Przebieg turnieju", title: "Harmonogram", desc: "Każda runda trwa tydzień. Po losowaniu par macie 7 dni na ustalenie terminu z rywalem i rozegranie meczu BO3. Po tym czasie startuje kolejna runda. Liczba rund zależy od liczby zgłoszonych drużyn." },
+      format: { label: "Zasady gry", title: "Format rozgrywek", desc: "Drabinka pucharowa: pierwsze rundy, półfinały i finał — liczba rund zależy od liczby zgłoszonych drużyn. Każda runda trwa tydzień: macie 7 dni na ustalenie terminu i rozegranie meczu BO3. Przed każdym meczem veto map." },
       teams: { label: "Lista drużyn", title: "Drużyny", desc: "Zgłoszenia przez bota na Discordzie trafiają na listę po weryfikacji i zatwierdzeniu przez admina. Liczba drużyn zależy od zgłoszeń." },
       prizes: { label: "Gramy o chwałę", title: "Nagrody", desc: "W PIG TOURNAMENT wpisowe wynosi 0 zł, a nagród rzeczowych nie ma. Stawką jest tytuł Mistrza PIG TOURNAMENT, miejsce w historii turnieju i prawo do chwalenia się na Discordzie. Dla nas to nagroda najcenniejsza." },
       hall: { label: "Hall of Fame", title: "Historia zwycięzców", desc: "Każda edycja zostawia po sobie mistrza. Zapisujemy tu zwycięzców, składy i MVP — historia PIG TOURNAMENT rośnie z roku na rok." },
@@ -21,27 +21,27 @@
       signup: { label: "Zapisy", title: "Zbierz skład i wejdź do gry" }
     },
     notes: {
-      schedule: "Aktualny harmonogram i terminy meczów znajdziesz na kanałach #ogłoszenia i #drabinka na Discordzie.",
+      schedule: "Terminy meczów ustalacie na kanale #umawianie-terminów, a aktualny harmonogram rund znajdziesz na kanałach #ogłoszenia i #drabinka na Discordzie.",
       maps: "W puli jest 8 map: Mirage, Inferno, Ancient, Nuke, Dust2, Anubis, Train i Cache. Veto odbywa się przed każdym meczem.",
       teams: "Zgłoszenia: przycisk „Zarejestruj drużynę” na kanale #zapisy — wymagane: min. 75 meczów CS2 na FACEIT, maks. 7 LVL FACEIT (także rezerwowi), FACEIT Anti-Cheat, logo drużyny i akceptacja admina.",
       bracket: "Drabinka powstaje po losowaniu par na oficjalnym live. Wyniki i zmiany śledź na kanale #drabinka."
     },
-    facts: { date: "kilka tygodni", start: "terminy na Discordzie", format: "5 vs 5", places: "wg zgłoszeń" },
+    facts: { date: "rundy tygodniowe", start: "terminy na Discordzie", format: "5 vs 5", places: "wg zgłoszeń" },
     startAt: "",
     info: [
-      { title: "Counter-Strike 2", text: "Mecze 5 na 5 na serwerach turniejowych. Gramy online przez kilka tygodni — bez dojazdów i spiny. Terminy meczów ustalacie z rywalami na Discordzie." },
+      { title: "Counter-Strike 2", text: "Mecze 5 na 5 na serwerach turniejowych. Gramy online w rundach tygodniowych — po losowaniu macie tydzień na rozegranie meczu, potem kolejna runda. Terminy ustalacie z rywalami na Discordzie." },
       { title: "Drużyny", text: "Drużyny grają 5 na 5: pięciu podstawowych zawodników (w tym kapitan) i do dwóch rezerwowych. Każdy gracz i rezerwowy musi mieć konto FACEIT, min. 75 rozegranych meczów CS2 i maks. 7 LVL FACEIT. Obowiązkowy FACEIT Anti-Cheat i unikalne konta." },
       { title: "Wstęp wolny", text: "Udział jest darmowy. Liczy się dobra gra, kultura i chęć do zabawy." },
       { title: "Stream i Discord", text: "Zgłoszenia i komunikacja są na Discordzie. Wybrane mecze komentujemy na żywo na Twitchu i YouTube, gdy są wolni komentatorzy." }
     ],
     schedule: [
-      { time: "Etap 1", title: "Zapisy i losowanie par", text: "Zgłoszenia przez bota na kanale #╠🎯︱zapisy. Po zatwierdzeniu drużyn robimy oficjalny live z losowania par — pary od razu trafiają do drabinki.", tag: "Na żywo" },
-      { time: "Etap 2", title: "Pierwsza runda", text: "Mecze BO3 w terminach ustalanych z rywalami na kanale #umawianie-terminów. Liczba rund zależy od liczby zgłoszonych drużyn, a turniej może potrwać kilka tygodni.", tag: "BO3" },
-      { time: "Etap 3", title: "Półfinały", text: "Zwycięzcy poprzedniej rundy grają dalej. Termin każdego meczu ustalacie z rywalami na Discordzie — rozgrywki są rozłożone na kilka tygodni.", tag: "BO3" },
-      { time: "Etap 4", title: "Finał", text: "Mecz o tytuł PIG TOURNAMENT do dwóch wygranych map. Komentarz na żywo, jeśli komentatorzy są wolni.", tag: "Finał" }
+      { time: "Etap 1", title: "Losowanie i start rundy", text: "Po losowaniu par macie tydzień (7 dni) na dogadanie terminu z rywalem i rozegranie meczu. Pary od razu trafiają do drabinki.", tag: "Na żywo" },
+      { time: "Etap 2", title: "Mecz w ciągu tygodnia", text: "Termin ustalacie na kanale #umawianie-terminów. Mecz gramy BO3, a wynik trafia do drabinki. Po tygodniu zaczyna się kolejna runda.", tag: "BO3" },
+      { time: "Etap 3", title: "Kolejne rundy", text: "Zwycięzcy awansują do następnej rundy, która znowu trwa tydzień. Liczba rund zależy od liczby zgłoszonych drużyn.", tag: "BO3" },
+      { time: "Etap 4", title: "Finał", text: "Mecz o tytuł PIG TOURNAMENT do dwóch wygranych map, w tygodniu finału. Komentarz na żywo, jeśli komentatorzy są wolni.", tag: "Finał" }
     ],
     format: [
-      { title: "Pierwsze rundy", text: "Liczba rund zależy od liczby zgłoszonych drużyn. Każdy mecz gramy do dwóch wygranych map (BO3) — wygrywasz i idziesz dalej.", bo: "BO3" },
+      { title: "Pierwsze rundy", text: "Każda runda trwa tydzień. W tym czasie ustalacie termin z rywalem i gracie mecz BO3 — wygrywasz i idziesz dalej. Liczba rund zależy od liczby zgłoszonych drużyn.", bo: "BO3" },
       { title: "Półfinały", text: "Zwycięzcy ćwierćfinałów grają o miejsce w finale. Mecz do dwóch wygranych map.", bo: "BO3" },
       { title: "Finał", text: "Jeden mecz, tytuł PIG TOURNAMENT i miejsce w historii. Do dwóch wygranych map, z komentarzem na żywo, jeśli komentatorzy są wolni.", bo: "BO3" }
     ],
@@ -82,7 +82,8 @@
       { q: "Kto może wziąć udział?", a: "Każdy, kto ma skład pięciu głównych zawodników (w tym kapitan) i opcjonalnie do dwóch rezerwowych. Każdy gracz i rezerwowy musi mieć konto FACEIT, min. 75 rozegranych meczów CS2 na FACEIT i maks. 7 LVL FACEIT. FACEIT Anti-Cheat jest obowiązkowy przed każdym meczem. Zabronione są duplikaty graczy, kont Steam i FACEIT między drużynami." },
       { q: "Jakie są wymagania wobec drużyny?", a: "Skład 5+2 (5 podstawowych z kapitanem i do 2 rezerwowych), min. 75 meczów CS2 na FACEIT dla każdego gracza, maks. 7 LVL FACEIT (dotyczy też rezerwowych), obowiązkowy FACEIT Anti-Cheat przed każdym meczem, obowiązkowe logo drużyny (PNG/JPG/WEBP/GIF, bot zapisuje je jako 1024×1024 WebP) oraz unikalne konta graczy, Steam i FACEIT. Osoby poniżej 18 lat grają za zgodą rodzica lub opiekuna." },
       { q: "Jak przekazać wynik meczu?", a: "Kapitan zwycięskiej drużyny wysyła zrzut ekranu z wynikiem na kanał #drabinka lub bezpośrednio do administracji. Termin meczu ustalacie z rywalem na #umawianie-terminów." },
-      { q: "Jak wygląda drabinka?", a: "Po zamknięciu zapisów robimy oficjalny live z losowania par. Pary od razu trafiają do drabinki. Turniej jest rozłożony na kilka tygodni w zależności od liczby drużyn — wszystkie mecze gramy BO3, a terminy drużyny ustalają między sobą na Discordzie." },
+      { q: "Jak wygląda drabinka?", a: "Po zamknięciu zapisów robimy oficjalny live z losowania par. Pary od razu trafiają do drabinki. Turniej rozgrywamy w rundach tygodniowych: po losowaniu drużyny mają tydzień na ustalenie terminu i rozegranie meczu BO3. Po tygodniu startuje kolejna runda. Liczba rund zależy od liczby zgłoszonych drużyn." },
+      { q: "Ile czasu mam na rozegranie meczu?", a: "Po losowaniu pary macie tydzień (7 dni) na dogadanie terminu z rywalem na #umawianie-terminów i rozegranie meczu. Po tym czasie zaczyna się kolejna runda. Jeśli nie uda się wam zgrać w terminie, zgłoś to administracji na Discordzie." },
       { q: "Czy mogę grać z kamerą?", a: "Kamerka jest opcjonalna — możesz też przesłać własne zdjęcie, żeby stream wyglądał bardziej profesjonalnie. Osoby pełnoletnie decydują o swoim wizerunku samodzielnie. Osoby poniżej 18 lat potrzebują pisemnej zgody rodzica lub opiekuna: rodzic drukuje oświadczenie ze strony, podpisuje je odręcznie i wysyła zdjęcie telefonem. Zgodę można wycofać w każdej chwili." },
       { q: "Czy mecze są streamowane?", a: "Nie wszystkie. Mecze transmitujemy na Twitchu i YouTube, gdy są wolni komentatorzy." },
       { q: "Czy spóźnienie oznacza walkower?", a: "Tak. Niezgłoszone spóźnienie powyżej 15 minut oznacza walkower i wykluczenie z turnieju. Podczas gry cała drużyna musi być na swoim kanale głosowym na Discordzie." }
@@ -295,12 +296,19 @@
         "Mecz o tytuł do dwóch wygranych map. Komentarz na żywo, jeśli komentatorzy są wolni.");
     }
     var oldOneDay = /jednodniow|jednego dnia|jednym dniu|16 stycznia 2027|Plan dnia/i;
-    if (merged.badge && oldOneDay.test(merged.badge)) merged.badge = DEFAULT_DATA.badge;
-    if (merged.lead && oldOneDay.test(merged.lead)) merged.lead = DEFAULT_DATA.lead;
-    if (merged.sections && merged.sections.schedule && (oldOneDay.test(merged.sections.schedule.label || "") || oldOneDay.test(merged.sections.schedule.desc || ""))) {
+    function oldWeeksText(s) {
+      s = String(s || "");
+      return oldOneDay.test(s) || (/kilka tygodni/i.test(s) && !/tydzień|tygodniow|7 dni/i.test(s));
+    }
+    if (merged.badge && oldWeeksText(merged.badge)) merged.badge = DEFAULT_DATA.badge;
+    if (merged.lead && oldWeeksText(merged.lead)) merged.lead = DEFAULT_DATA.lead;
+    if (merged.sections && merged.sections.schedule && (oldWeeksText(merged.sections.schedule.label) || oldWeeksText(merged.sections.schedule.desc))) {
       merged.sections.schedule = clone(DEFAULT_DATA.sections.schedule);
     }
-    if (merged.notes && merged.notes.schedule && oldOneDay.test(merged.notes.schedule)) merged.notes.schedule = DEFAULT_DATA.notes.schedule;
+    if (merged.sections && merged.sections.format && oldWeeksText(merged.sections.format.desc) && !/7 dni/i.test(merged.sections.format.desc || "")) {
+      merged.sections.format.desc = DEFAULT_DATA.sections.format.desc;
+    }
+    if (merged.notes && merged.notes.schedule && (oldOneDay.test(merged.notes.schedule) || /#ogłoszenia i #drabinka/.test(merged.notes.schedule))) merged.notes.schedule = DEFAULT_DATA.notes.schedule;
     if (merged.facts) {
       if (!merged.facts.date || oldOneDay.test(merged.facts.date)) merged.facts.date = DEFAULT_DATA.facts.date;
       if (!merged.facts.start || oldOneDay.test(merged.facts.start) || merged.facts.start === "18:00") merged.facts.start = DEFAULT_DATA.facts.start;
@@ -313,13 +321,14 @@
     if (merged.facts && oldFixedTeams.test(merged.facts.places || "")) merged.facts.places = DEFAULT_DATA.facts.places;
     if (Array.isArray(merged.info) && merged.info[0] && oldOneDay.test(merged.info[0].text || "")) merged.info[0].text = DEFAULT_DATA.info[0].text;
     if (Array.isArray(merged.info) && merged.info[1] && /8 drużyn/i.test(merged.info[1].text || "")) merged.info[1].text = DEFAULT_DATA.info[1].text;
-    if (Array.isArray(merged.format) && merged.format[0] && (oldFixedTeams.test(merged.format[0].text || "") || /^Ćwierćfinały$/i.test(merged.format[0].title || ""))) merged.format[0] = clone(DEFAULT_DATA.format[0]);
+    if (Array.isArray(merged.format) && merged.format[0] && (oldFixedTeams.test(merged.format[0].text || "") || /^Ćwierćfinały$/i.test(merged.format[0].title || "") || !/tydzień|tygodniow/i.test(merged.format[0].text || ""))) merged.format[0] = clone(DEFAULT_DATA.format[0]);
     function oldScheduleRow(row) {
       if (!row) return false;
       var tm = String(row.time || "").trim();
       var title = String(row.title || "");
       var text = String(row.text || "");
-      return /^\d{1,2}:\d{2}$/.test(tm) || /Odprawa|^Ćwierćfinały$/i.test(title) || /Odprawa kapitanów|Cztery mecze|jednego dnia/i.test(text);
+      if (/^\d{1,2}:\d{2}$/.test(tm) || /Odprawa|^Ćwierćfinały$|^Zapisy i losowanie par$|^Pierwsza runda$/.test(title)) return true;
+      return /Odprawa kapitanów|Cztery mecze|jednego dnia/i.test(text) || (/kilka tygodni/i.test(text) && !/tydzień|tygodniow|7 dni/i.test(text));
     }
     if (Array.isArray(merged.schedule) && merged.schedule.some(oldScheduleRow)) {
       merged.schedule = clone(DEFAULT_DATA.schedule);
@@ -328,7 +337,7 @@
     if (Array.isArray(merged.faq)) {
       merged.faq.forEach(function (item) {
         if (!item) return;
-        if (item.q === "Jak wygląda drabinka?" && /oficjalnym live z losowania par ćwierćfinałów/.test(item.a || "")) item.a = DEFAULT_DATA.faq.filter(function (f) { return f.q === "Jak wygląda drabinka?"; })[0].a;
+        if (item.q === "Jak wygląda drabinka?" && !/tydzień|tygodniow/i.test(item.a || "")) item.a = DEFAULT_DATA.faq.filter(function (f) { return f.q === "Jak wygląda drabinka?"; })[0].a;
       });
     }
     if (merged.hero) {
@@ -382,7 +391,8 @@
       });
       var extraFaq = [
         { q: "Jakie są wymagania wobec drużyny?", a: "Skład 5+2 (5 podstawowych z kapitanem i do 2 rezerwowych), min. 75 meczów CS2 na FACEIT dla każdego gracza, maks. 7 LVL FACEIT (dotyczy też rezerwowych), obowiązkowy FACEIT Anti-Cheat przed każdym meczem, obowiązkowe logo drużyny (PNG/JPG/WEBP/GIF, bot zapisuje je jako 1024×1024 WebP) oraz unikalne konta graczy, Steam i FACEIT. Osoby poniżej 18 lat grają za zgodą rodzica lub opiekuna." },
-        { q: "Jak wygląda drabinka?", a: "Po zamknięciu zapisów robimy oficjalny live z losowania par. Pary od razu trafiają do drabinki. Turniej jest rozłożony na kilka tygodni w zależności od liczby drużyn — wszystkie mecze gramy BO3, a terminy drużyny ustalają między sobą na Discordzie." },
+        { q: "Jak wygląda drabinka?", a: "Po zamknięciu zapisów robimy oficjalny live z losowania par. Pary od razu trafiają do drabinki. Turniej rozgrywamy w rundach tygodniowych: po losowaniu drużyny mają tydzień na ustalenie terminu i rozegranie meczu BO3. Po tygodniu startuje kolejna runda. Liczba rund zależy od liczby zgłoszonych drużyn." },
+      { q: "Ile czasu mam na rozegranie meczu?", a: "Po losowaniu pary macie tydzień (7 dni) na dogadanie terminu z rywalem na #umawianie-terminów i rozegranie meczu. Po tym czasie zaczyna się kolejna runda. Jeśli nie uda się wam zgrać w terminie, zgłoś to administracji na Discordzie." },
         { q: "Czy mogę grać z kamerą?", a: "Kamerka jest opcjonalna — możesz też przesłać własne zdjęcie, żeby stream wyglądał bardziej profesjonalnie. Osoby pełnoletnie decydują o swoim wizerunku samodzielnie. Osoby poniżej 18 lat potrzebują pisemnej zgody rodzica lub opiekuna: rodzic drukuje oświadczenie ze strony, podpisuje je odręcznie i wysyła zdjęcie telefonem. Zgodę można wycofać w każdej chwili." },
         { q: "Czy mecze są streamowane?", a: "Nie wszystkie. Mecze transmitujemy na Twitchu i YouTube, gdy są wolni komentatorzy." },
         { q: "Czy spóźnienie oznacza walkower?", a: "Tak. Niezgłoszone spóźnienie powyżej 15 minut oznacza walkower i wykluczenie z turnieju. Podczas gry cała drużyna musi być na swoim kanale głosowym na Discordzie." }
@@ -1894,7 +1904,7 @@
   }
 
   function buildSchedule(sec) {
-    sec.appendChild(groupHead("Harmonogram", "Etapy turnieju — dodaj, usuń lub zmień opis. Turniej jest rozłożony na kilka tygodni."));
+    sec.appendChild(groupHead("Harmonogram", "Etapy turnieju — dodaj, usuń lub zmień opis. Każda runda trwa tydzień."));
     var tools = el("div", "admin-tools");
     tools.appendChild(toolButton("Uzupełnij etykiety etapów", function () {
       data.schedule.forEach(function (row, i) { row.time = "Etap " + (i + 1); });
@@ -2781,7 +2791,7 @@
       ];
       if (reserve) lines.push("Rezerwowy: " + reserve);
       lines.push("");
-      lines.push("Turniej: kilka tygodni, terminy meczów ustalane na Discordzie");
+      lines.push("Turniej: rundy tygodniowe — po losowaniu tydzień na rozegranie meczu, potem kolejna runda");
       lines.push("Akceptuję regulamin: tak");
 
       if (sfPreview) sfPreview.textContent = lines.join("\n");
