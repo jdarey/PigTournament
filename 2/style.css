@@ -495,7 +495,7 @@ p { margin: 0; }
   font: 500 9.5px/1 var(--font-mono); letter-spacing: .18em; text-transform: uppercase;
   color: var(--muted);
 }
-.sponsor-logos { display: flex; flex-wrap: wrap; gap: 10px; }
+.sponsor-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; max-width: 100%; }
 .sponsor-logo {
   display: inline-flex; align-items: center; justify-content: center;
   height: 40px; padding: 0 22px; border: 1px solid var(--line); border-radius: 8px;
@@ -508,9 +508,9 @@ p { margin: 0; }
   transition: color .2s ease;
 }
 .sponsor-strip-link:hover { color: var(--text); }
-.sponsor-link { display: inline-flex; text-decoration: none; }
-.sponsor-logo--img { height: auto; padding: 0; border: 0; background: none; }
-.sponsor-logo--img img { display: block; width: auto; max-width: 520px; max-width: min(520px, 100%); object-fit: contain; }
+.sponsor-link { display: inline-flex; align-items: center; max-width: 100%; text-decoration: none; }
+.sponsor-logo--img { height: auto; max-width: 100%; padding: 0; border: 0; background: none; }
+.sponsor-logo--img img { display: block; width: auto; max-width: 520px; max-width: min(520px, 100%); height: auto; object-fit: contain; }
 .af-logo { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .af-logo-prev {
   height: 44px; width: auto; max-width: 150px; object-fit: contain;
@@ -2522,13 +2522,10 @@ html.anim .teams.is-in .team:nth-child(8) { animation-delay: .49s; }
   border: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .03);
   color: var(--text-2); font: 500 10px/1 var(--font-mono); white-space: nowrap;
 }
-.stat-chip svg { width: 11px; height: 11px; flex: 0 0 auto; }
 .stat-chip b { color: var(--text); font-weight: 600; }
 .stat-chip-label { color: var(--dim); }
 .stat-chip--elo { border-color: rgba(230, 195, 145, .24); background: rgba(230, 195, 145, .07); }
-.stat-chip--elo svg { color: var(--gold); fill: currentColor; }
 .stat-chip--elo .stat-chip-label { color: var(--gold); opacity: .85; }
-.stat-chip--matches svg { color: var(--muted); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .player-links { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .player-link {

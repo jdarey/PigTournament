@@ -574,17 +574,18 @@
     return refreshSession();
   }
 
-  function setCloudStatus(text) {
+  function setCloudStatus(text, saving) {
     if (!statusEl || !cloudReady) return;
-    statusEl.lastChild.textContent = text;
+    setStatus(text, saving);
   }
 
   function saveCloud() {
     if (!cloudReady) return;
-    if (!auth) { setCloudStatus("Zaloguj się, aby zapisywać w chmurze"); return; }
+    if (!auth) { setCloudStatus("Zaloguj się, aby zapisywać w chmurze", false); return; }
     if (cloudBusy) { cloudDirty = true; return; }
     cloudBusy = true;
     cloudDirty = false;
+    setCloudStatus("Zapisywanie w chmurze…", true);
     fetch(cloudUrl + "/rest/v1/" + cloudTable + "?on_conflict=id", {
       method: "POST",
       headers: cloudHeaders({ "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=minimal" }),
@@ -594,8 +595,8 @@
       if (res.status === 401) throw new Error("auth");
       if (res.status === 403) throw new Error("forbidden");
       if (!res.ok) throw new Error("HTTP " + res.status);
-      setCloudStatus("Zapisano w chmurze");
-      if (cloudDirty) saveCloud();
+      if (cloudDirty) { saveCloud(); return; }
+      setCloudStatus("Zapisano w chmurze", false);
     }).catch(function (err) {
       cloudBusy = false;
       var code = err && err.message;
@@ -603,14 +604,19 @@
         refreshSession().then(function (ok) {
           if (ok) { cloudDirty = true; saveCloud(); return; }
           syncLock();
-          setCloudStatus("Sesja wygasła — zaloguj się ponownie");
+          setCloudStatus("Sesja wygasła — zaloguj się ponownie", false);
           toast("Sesja wygasła — zaloguj się ponownie");
           openLoginModal();
         });
         return;
       }
-      if (code === "forbidden") { setCloudStatus("Brak uprawnień do zapisu"); return; }
-      setCloudStatus("Chmura nie odpowiada — zapis lokalny");
+      if (code === "forbidden") {
+        setCloudStatus("Brak uprawnień do zapisu", false);
+        toast("Brak uprawnień do zapisu w chmurze");
+        return;
+      }
+      setCloudStatus("Chmura nie odpowiada — zapis lokalny", false);
+      toast("Błąd zapisu w chmurze — zapisano tylko lokalnie");
     });
   }
 
@@ -1110,8 +1116,6 @@
   }
 
   var ICON_CROWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6L3 8z"/></svg>';
-  var ICON_BOLT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg>';
-  var ICON_TARGET = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>';
   var ICON_STEAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>';
   var ICON_FACEIT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.999 2.705a.167.167 0 00-.312-.1 1141.27 1141.27 0 00-6.053 9.375H.218c-.221 0-.301.282-.11.352 7.227 2.73 17.667 6.836 23.5 9.134.15.06.39-.08.39-.18z"/></svg>';
 
@@ -1143,10 +1147,9 @@
     return badge;
   }
 
-  function statChip(icon, value, label, cls) {
+  function statChip(value, label, cls) {
     var chip = document.createElement("span");
     chip.className = "stat-chip" + (cls ? " " + cls : "");
-    chip.innerHTML = icon;
     var val = document.createElement("b");
     val.textContent = value;
     chip.appendChild(val);
@@ -1217,8 +1220,8 @@
     var meta = document.createElement("div");
     meta.className = "player-meta";
     if (p.faceitLevel !== null) meta.appendChild(faceitBadge(p.faceitLevel));
-    if (p.faceitElo !== null) meta.appendChild(statChip(ICON_BOLT, String(p.faceitElo), "ELO", "stat-chip--elo"));
-    if (p.faceitMatches !== null) meta.appendChild(statChip(ICON_TARGET, String(p.faceitMatches), matchesWords(p.faceitMatches), "stat-chip--matches"));
+    if (p.faceitElo !== null) meta.appendChild(statChip(String(p.faceitElo), "ELO", "stat-chip--elo"));
+    if (p.faceitMatches !== null) meta.appendChild(statChip(String(p.faceitMatches), matchesWords(p.faceitMatches), "stat-chip--matches"));
     if (meta.childNodes.length) info.appendChild(meta);
     li.appendChild(info);
 
@@ -1516,12 +1519,20 @@
     var sx = 0, sy = 0, sw = aw, sh = ah;
     try {
       var px = ctx.getImageData(0, 0, aw, ah).data;
+      var corners = [[0, 0], [aw - 1, 0], [0, ah - 1], [aw - 1, ah - 1]];
+      var hasTransparentCorner = corners.some(function (pt) {
+        return px[(pt[1] * aw + pt[0]) * 4 + 3] <= 12;
+      });
+      var trimWhiteBg = !hasTransparentCorner && corners.every(function (pt) {
+        var ci = (pt[1] * aw + pt[0]) * 4;
+        return px[ci + 3] > 240 && px[ci] > 242 && px[ci + 1] > 242 && px[ci + 2] > 242;
+      });
       var minX = aw, minY = ah, maxX = -1, maxY = -1;
       for (var y = 0; y < ah; y++) {
         for (var x = 0; x < aw; x++) {
           var i = (y * aw + x) * 4;
           if (px[i + 3] <= 12) continue;
-          if (px[i] > 242 && px[i + 1] > 242 && px[i + 2] > 242) continue;
+          if (trimWhiteBg && px[i] > 242 && px[i + 1] > 242 && px[i + 2] > 242) continue;
           if (x < minX) minX = x;
           if (x > maxX) maxX = x;
           if (y < minY) minY = y;
@@ -1697,6 +1708,18 @@
     } catch (e) { /* obraz z innej domeny bez CORS — zostaje oryginał */ }
   }
 
+  function applySponsorImgSize(img, size) {
+    var nw = img.naturalWidth || 0;
+    var nh = img.naturalHeight || 0;
+    if (nw > 0 && nh > 0) {
+      img.style.width = Math.max(1, Math.round(size * (nw / nh))) + "px";
+      img.style.height = "auto";
+      img.style.maxHeight = size + "px";
+    } else {
+      img.style.height = size + "px";
+    }
+  }
+
   function renderSponsors() {
     var box = document.getElementById("sponsor-logos");
     if (!box) return;
@@ -1726,21 +1749,28 @@
         img.decoding = "async";
         if (/^https:\/\/[a-z0-9-]+\.supabase\.co\//i.test(logo)) img.crossOrigin = "anonymous";
         img.addEventListener("load", function () {
+          applySponsorImgSize(img, size);
           if (img.getAttribute("data-trim") === "1") return;
           img.setAttribute("data-trim", "1");
+          if (/^data:image\/svg\+xml/i.test(logo)) return;
           try {
             var dpr = Math.min(3, window.devicePixelRatio || 1);
             var canvas = trimLogoCanvas(img, 1400, 560);
-            var sizeH = parseFloat(img.style.height) || 40;
-            var shownW = Math.min(520, sizeH * (canvas.width / Math.max(1, canvas.height)));
+            var shownW = Math.min(520, size * (canvas.width / Math.max(1, canvas.height)));
             var needW = Math.round(shownW * dpr);
             var nw = canvas.width;
+            var didCrop = canvas.width !== (img.naturalWidth || canvas.width) || canvas.height !== (img.naturalHeight || canvas.height);
+            var didUpscale = false;
             if (nw > 0 && needW > nw * 1.02) {
               var f = Math.min(8, needW / nw);
               var dw = Math.min(1800, Math.round(nw * f));
               var dh = Math.min(1800, Math.max(1, Math.round(canvas.height * f)));
-              if (dw * dh <= 3000000) canvas = upscaleCanvas(canvas, dw, dh);
+              if (dw * dh <= 3000000) {
+                canvas = upscaleCanvas(canvas, dw, dh);
+                didUpscale = true;
+              }
             }
+            if (!didCrop && !didUpscale) return;
             var ck = logo + "|" + canvas.width + "x" + canvas.height;
             var trimmed = sponsorTrimCache[ck];
             if (!trimmed) {
@@ -1854,7 +1884,7 @@
     wrap.appendChild(span);
     var input = type === "area" ? el("textarea") : el("input");
     if (type !== "area") input.type = type === "date" ? "date" : type === "time" ? "time" : type === "url" ? "url" : type === "number" ? "number" : type === "datetime" ? "datetime-local" : "text";
-    if (type === "number") { input.min = "16"; input.max = "280"; input.step = "2"; }
+    if (type === "number") { input.min = "16"; input.max = "280"; input.step = "1"; }
     if (placeholder) input.placeholder = placeholder;
     input.setAttribute("data-key", key);
     var value = getPath(data, key);
@@ -2085,6 +2115,11 @@
     var reader = new FileReader();
     reader.onerror = function () { done("Nie udało się odczytać pliku"); };
     reader.onload = function () {
+      var rawResult = String(reader.result);
+      if (/^image\/svg\+xml$/i.test(file.type) && rawResult.length <= 350000) {
+        done(null, rawResult);
+        return;
+      }
       var img = new Image();
       img.onerror = function () { done("Nie udało się odczytać obrazu"); };
       img.onload = function () {
@@ -2107,7 +2142,7 @@
           done("Nie udało się przetworzyć obrazu");
         }
       };
-      img.src = String(reader.result);
+      img.src = rawResult;
     };
     reader.readAsDataURL(file);
   }
@@ -2133,7 +2168,7 @@
       var fileLabel = el("label", "admin-btn admin-btn--file", item.logo ? "Zmień logo" : "Dodaj logo");
       var file = document.createElement("input");
       file.type = "file";
-      file.accept = "image/png,image/jpeg,image/webp,image/gif";
+      file.accept = "image/png,image/jpeg,image/webp,image/gif,image/svg+xml";
       file.hidden = true;
       file.addEventListener("change", function () {
         var f = file.files && file.files[0];
@@ -2284,22 +2319,29 @@
   }
 
   var applyTimer, saveTimer;
+  function flushSave() {
+    if (!saveTimer) return;
+    clearTimeout(saveTimer);
+    saveTimer = null;
+    persist();
+    if (!cloudReady) setStatus("Zapisano lokalnie", false);
+  }
+
   function scheduleApply() {
     setStatus("Zapisywanie…", true);
     clearTimeout(applyTimer);
     applyTimer = setTimeout(applyAll, 100);
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(function () {
-      persist();
-      setStatus("Zapisano automatycznie", false);
-    }, 550);
+    saveTimer = setTimeout(flushSave, 450);
   }
 
   function structChange() {
+    clearTimeout(saveTimer);
+    saveTimer = null;
     applyAll();
     persist();
     buildPanel();
-    setStatus("Zapisano automatycznie", false);
+    if (!cloudReady) setStatus("Zapisano lokalnie", false);
   }
 
   if (admin) {
@@ -2310,10 +2352,22 @@
       scheduleApply();
     });
     adminBody.addEventListener("change", function (e) {
-      var key = e.target.getAttribute && e.target.getAttribute("data-toggle");
-      if (!key) return;
-      setPath(data, key, !!e.target.checked);
-      scheduleApply();
+      var tKey = e.target.getAttribute && e.target.getAttribute("data-toggle");
+      if (tKey) {
+        setPath(data, tKey, !!e.target.checked);
+        scheduleApply();
+        return;
+      }
+      var k = e.target.getAttribute && e.target.getAttribute("data-key");
+      if (k) {
+        setPath(data, k, e.target.value.trim());
+        clearTimeout(applyTimer);
+        applyAll();
+        clearTimeout(saveTimer);
+        saveTimer = null;
+        persist();
+        if (!cloudReady) setStatus("Zapisano lokalnie", false);
+      }
     });
 
     document.getElementById("admin-close").addEventListener("click", closeAdmin);
@@ -2511,6 +2565,7 @@
   }
 
   function closeAdmin() {
+    flushSave();
     if (!admin || admin.hidden) return;
     admin.classList.remove("is-open");
     backdrop.classList.remove("is-open");
@@ -2925,7 +2980,10 @@
     fetchCloudMatches();
     if (!realtimeWs) connectTeamsRealtime();
   });
-  window.addEventListener("pagehide", cleanupRealtime);
+  window.addEventListener("pagehide", function () {
+    flushSave();
+    cleanupRealtime();
+  });
   window.addEventListener("storage", function (e) {
     if (e.key !== AUTH_KEY) return;
     auth = readAuth();
