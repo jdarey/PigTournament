@@ -382,10 +382,20 @@
   }
 
   /* Algorytm parowania z obsługą BYE (dla N niebędącego potęgą 2) i koszyków */
+  function randInt(n) {
+    if (!n || n < 1) return 0;
+    if (window.crypto && window.crypto.getRandomValues) {
+      var buf = new Uint32Array(1);
+      window.crypto.getRandomValues(buf);
+      return buf[0] % n;
+    }
+    return Math.floor(Math.random() * n);
+  }
+
   function shuffle(arr) {
     var a = arr.slice();
     for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
+      var j = randInt(i + 1);
       var tmp = a[i];
       a[i] = a[j];
       a[j] = tmp;
@@ -686,7 +696,7 @@
     }
     if (btnDrawPair) btnDrawPair.disabled = isAnimating || total === 0 || done;
     if (btnDrawAll) btnDrawAll.disabled = isAnimating || total === 0 || done;
-    if (btnReset) btnReset.disabled = isAnimating || (revealedCount === 0 && stageBanner.hidden);
+    if (btnReset) btnReset.disabled = !isAnimating && revealedCount === 0 && stageBanner.hidden;
     if (btnPublish) {
       btnPublish.disabled = isAnimating || !done || demoMode;
       btnPublish.textContent = demoMode ? "Tryb testowy (bez zapisu)" : "Zapisz i wyślij na Discorda";
@@ -778,6 +788,19 @@
   /* Płynna animacja ruletki przez requestAnimationFrame */
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
+  function tickFade(prefix, interval) {
+    var card = prefix === "a" ? slotA : slotB;
+    if (!card || !card.animate) return;
+    var dur = Math.max(90, Math.min(180, Math.round(interval * 0.55)));
+    card.animate(
+      [
+        { opacity: .58, transform: "translateY(-2px) scale(.994)" },
+        { opacity: 1, transform: "none" }
+      ],
+      { duration: dur, easing: "cubic-bezier(.2,.7,.2,1)" }
+    );
+  }
+
   function spinSlot(prefix, candidates, targetTeam, durationMs) {
     return new Promise(function (resolve) {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !candidates.length) {
@@ -787,18 +810,21 @@
       }
       var start = performance.now();
       var lastStep = 0;
-      var idx = Math.floor(Math.random() * candidates.length);
+      // Losowa kolejność w ruletce — żadna drużyna nie ma stałej pozycji
+      var order = shuffle(candidates);
+      var idx = randInt(order.length);
 
       function tick(now) {
         if (cancelAnim) { resolve(); return; }
         var t = Math.min(1, (now - start) / durationMs);
-        // Zwalniający odstęp: 65 ms na starcie -> 485 ms pod koniec
-        var interval = 65 + Math.pow(t, 2.2) * 420;
+        // Zwalniający odstęp: 65 ms na starcie -> 585 ms pod koniec
+        var interval = 65 + Math.pow(t, 2.6) * 520;
         if (now - lastStep >= interval) {
           lastStep = now;
-          idx = (idx + 1) % candidates.length;
-          var cand = candidates[idx];
+          idx = (idx + 1) % order.length;
+          var cand = order[idx];
           setSlotCard(prefix, cand, "is-spinning is-tick", false);
+          tickFade(prefix, interval);
           renderPool(cand.id);
         }
         if (t < 1) {
@@ -943,30 +969,11 @@
 
   async function drawAllPairs() {
     if (isAnimating || revealedCount >= drawPlan.length) return;
-    isAnimating = true;
     cancelAnim = false;
-    if (stageBanner) stageBanner.hidden = true;
-    if (stageMatchup) stageMatchup.hidden = true;
-    syncControls();
-
-    if (stageKicker) stageKicker.textContent = roundLabel + " · Losowanie drabinki";
     while (revealedCount < drawPlan.length && !cancelAnim) {
-      var pair = drawPlan[revealedCount];
-      if (stageSub) stageSub.textContent = "Mecz " + (revealedCount + 1) + " z " + drawPlan.length;
-      setSlotCard("a", pair.team1, "is-locked", false);
-      if (pair.team2) setSlotCard("b", pair.team2, "is-locked", false);
-      else setSlotCard("b", null, "is-locked", true);
-      revealedCount++;
-      syncPairLive(pair);
-      renderPool(pair.team1.id);
-      renderPairs();
-      syncControls();
-      await sleep(1600);
+      await drawNextPair();
     }
-
-    isAnimating = false;
     if (!cancelAnim) {
-      launchConfetti(85);
       if (stageKicker) stageKicker.textContent = "Wszystkie pary wylosowane!";
       if (stageSub) {
         stageSub.textContent = demoMode
@@ -1046,7 +1053,10 @@
   if (btnDemo) btnDemo.addEventListener("click", function () { toggleDemoMode(); });
   if (btnDrawPair) btnDrawPair.addEventListener("click", drawNextPair);
   if (btnDrawAll) btnDrawAll.addEventListener("click", drawAllPairs);
-  if (btnReset) btnReset.addEventListener("click", function () { resetDraw(false); });
+  if (btnReset) btnReset.addEventListener("click", function () {
+    cancelAnim = true;
+    resetDraw(false);
+  });
   if (btnPublish) btnPublish.addEventListener("click", publishDraw);
 
   if (roundInput) {
