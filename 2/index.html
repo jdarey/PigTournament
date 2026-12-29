@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261228u">
+  <link rel="stylesheet" href="style.css?v=20261229a">
 </head>
 <body>
 
@@ -31,6 +31,7 @@
   <symbol id="i-twitch" viewBox="0 0 24 24"><path d="M4 3h16v11l-4 4h-4l-3 3H7v-3H4V3z"/><path d="M10 7v5M15 7v5"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
   <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.46"/><path d="M14 4c.6 2.5 2.4 4 5 4.2"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.9 3c-.2.3-.4.8-.6 1.2a18.3 18.3 0 0 0-5.6 0c-.2-.4-.4-.9-.6-1.2a19.7 19.7 0 0 0-4.4 1.4C1.9 8.9 1.1 13.3 1.5 17.6a19.9 19.9 0 0 0 6 3.1c.5-.7.9-1.4 1.3-2.1-.7-.3-1.4-.6-2-1 .2-.1.3-.2.5-.4 3.9 1.8 8.2 1.8 12 0 .2.2.3.3.5.4-.6.4-1.3.7-2 1 .4.7.8 1.4 1.3 2.1a19.9 19.9 0 0 0 6-3.1c.5-5-.8-9.4-3.8-13.2zM8.6 15c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4S9.8 15 8.6 15zm6.9 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></symbol>
   <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="5"/><path d="M7 10.5v3M5.5 12h3M15.5 11h.01M18 13h.01"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5M16 6a3 3 0 0 1 0 6M18 20c0-2.2-1-4-2.6-5"/></symbol>
   <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7h16v4a2 2 0 0 0 0 2v4H4v-4a2 2 0 0 0 0-2V7z"/><path d="M14 8v8"/></symbol>
@@ -97,11 +98,12 @@
         Zbierz pięciu graczy, wejdź do drabinki i powalcz o tytuł.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" id="hero-primary" href="#zapisy" data-edit-href="hero.primaryHref">
-          <span data-edit="hero.primary">Zgłoś drużynę</span>
+        <a class="btn btn-primary" id="hero-primary" href="https://discord.gg/Y9qBWsFUsh" target="_blank" rel="noopener" data-edit-href="hero.primaryHref">
+          <span data-edit="hero.primary">Zapisz drużynę na Discordzie</span>
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn btn-ghost" id="hero-secondary" href="#harmonogram" data-edit-href="hero.secondaryHref" data-edit="hero.secondary">Zobacz harmonogram</a>
+        <a class="btn btn-ghost" id="hero-secondary" href="#druzyny" data-edit-href="hero.secondaryHref" data-edit="hero.secondary">Zobacz drużyny</a>
+        <a class="btn btn-ghost" href="regulamin.html">Regulamin</a>
       </div>
 
       <div class="countdown" id="countdown" hidden>
@@ -136,7 +138,7 @@
           <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
           <span class="label">Kto gra</span>
           <h2 data-edit="info.1.title">Drużyny</h2>
-          <p data-edit="info.1.text">8 drużyn po 5 głównych zawodników i 2 rezerwowych. W trakcie meczu bez coachów. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2.</p>
+          <p data-edit="info.1.text">8 drużyn po 5 głównych zawodników (w tym kapitan) i do 2 rezerwowych. Każdy gracz i rezerwowy musi mieć konto FACEIT, min. 75 rozegranych meczów CS2 i maks. 7 LVL FACEIT. Obowiązkowy FACEIT Anti-Cheat i unikalne konta.</p>
         </article>
         <article>
           <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></span>
@@ -168,6 +170,44 @@
     </div>
   </section>
 
+  <section class="section" id="wymagania">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">Zasady zapisów</p>
+        <h2 class="sec-title">Wymagania</h2>
+        <p class="sec-desc">Te same zasady obowiązują w bocie na Discordzie i na stronie. Sprawdź skład, zanim klikniesz „Zarejestruj drużynę”.</p>
+      </header>
+      <div class="req-grid">
+        <article class="req-card">
+          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
+          <h3>Skład 5 + 2</h3>
+          <p>5 podstawowych graczy (w tym kapitan) i opcjonalnie do 2 rezerwowych. W trakcie meczu bez coachów.</p>
+        </article>
+        <article class="req-card">
+          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span>
+          <h3>Min. 75 meczów</h3>
+          <p>Każdy gracz, także rezerwowy, musi mieć minimum 75 rozegranych meczów CS2 na FACEIT.</p>
+        </article>
+        <article class="req-card">
+          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span>
+          <h3>Max. 7 LVL FACEIT</h3>
+          <p>Maksymalny poziom 7 LVL FACEIT dotyczy każdego gracza w składzie i każdego rezerwowego.</p>
+        </article>
+        <article class="req-card">
+          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg></span>
+          <h3>FACEIT Anti-Cheat</h3>
+          <p>Obowiązkowy FACEIT Anti-Cheat przed każdym meczem. Gra bez aktywnego Anti-Cheata jest niedozwolona.</p>
+        </article>
+        <article class="req-card">
+          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+          <h3>Obowiązkowe logo</h3>
+          <p>Logo drużyny (PNG/JPG/WEBP/GIF) jest wymagane przy rejestracji. Bot zapisuje je jako 1024×1024 WebP. Zakaz duplikatów graczy, kont Steam i FACEIT.</p>
+        </article>
+      </div>
+      <p class="note">Zapisy trwają wyłącznie na Discordzie: kanał <b>#╠🎯︱zapisy</b> i przycisk <b>„Zarejestruj drużynę”</b>. <a href="https://discord.gg/Y9qBWsFUsh" target="_blank" rel="noopener">Dołącz na Discordzie</a> · <a href="regulamin.html">Pełny regulamin i RODO</a></p>
+    </div>
+  </section>
+
   <section class="section" id="droga">
     <div class="wrap">
       <header class="sec-head">
@@ -180,13 +220,13 @@
           <span class="step-num">01</span>
           <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
           <h3>Zbierz skład</h3>
-          <p>Pięciu głównych zawodników i dwóch rezerwowych. W trakcie meczu bez coachów. Każdy gracz musi mieć konto FACEIT i min. 75 meczów CS2.</p>
+          <p>Pięciu głównych zawodników (w tym kapitan) i do dwóch rezerwowych. Każdy gracz i rezerwowy musi mieć konto FACEIT, min. 75 meczów CS2 i maks. 7 LVL FACEIT. FACEIT Anti-Cheat jest obowiązkowy przed każdym meczem.</p>
         </li>
         <li class="step">
           <span class="step-num">02</span>
           <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></span>
           <h3>Zapisz się na Discordzie</h3>
-          <p>Wejdź na serwer <a href="https://discord.gg/fKummHSbfQ" target="_blank" rel="noopener">PIG Tournament CS2</a>, otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Bot poprowadzi cię krok po kroku.</p>
+          <p>Wejdź na serwer <a href="https://discord.gg/Y9qBWsFUsh" target="_blank" rel="noopener">PIG Tournament CS2</a>, otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Bot poprowadzi cię krok po kroku.</p>
         </li>
         <li class="step">
           <span class="step-num">03</span>
@@ -257,6 +297,23 @@
         </a>
       </p>
       <p class="note" data-edit="notes.schedule">Plan dnia znajdziesz też na kanale #ogłoszenia na Discordzie.</p>
+
+      <div class="sched-grid" aria-label="Mecze i wyniki z Supabase">
+        <div class="sched-panel">
+          <h3 class="sched-title"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Nadchodzące mecze</h3>
+          <div id="upcoming-list" aria-live="polite">
+            <div class="sched-skel" aria-hidden="true"><span class="skel skel-line skel-line--short"></span><span class="skel skel-line skel-line--wide"></span></div>
+            <div class="sched-skel" aria-hidden="true"><span class="skel skel-line skel-line--short"></span><span class="skel skel-line skel-line--wide"></span></div>
+          </div>
+        </div>
+        <div class="sched-panel">
+          <h3 class="sched-title"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg>Ostatnie wyniki</h3>
+          <div id="results-list" aria-live="polite">
+            <div class="sched-skel" aria-hidden="true"><span class="skel skel-line skel-line--short"></span><span class="skel skel-line skel-line--wide"></span></div>
+            <div class="sched-skel" aria-hidden="true"><span class="skel skel-line skel-line--short"></span><span class="skel skel-line skel-line--wide"></span></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -380,7 +437,7 @@
           <div><b><span class="dc-hash">#</span>chat</b><p>Pogaduchy, memy i szukanie ekipy do treningu.</p></div>
         </li>
       </ul>
-      <p class="note">Dołącz do serwera: <a href="https://discord.gg/fKummHSbfQ" target="_blank" rel="noopener">discord.gg/fKummHSbfQ</a> — tam czekają wszystkie kanały. Przeczytaj też <a href="regulamin.html">regulamin turnieju, serwera i RODO</a> oraz <a href="zgoda-rodzica.html">oświadczenie rodzica</a>.</p>
+      <p class="note">Dołącz do serwera: <a href="https://discord.gg/Y9qBWsFUsh" target="_blank" rel="noopener">discord.gg/Y9qBWsFUsh</a> — tam czekają wszystkie kanały. Przeczytaj też <a href="regulamin.html">regulamin turnieju, serwera i RODO</a> oraz <a href="zgoda-rodzica.html">oświadczenie rodzica</a>.</p>
     </div>
   </section>
 
@@ -405,7 +462,7 @@
         </div>
       </div>
       <div class="teams-grid" id="teams" aria-live="polite"></div>
-      <p class="note" data-edit="notes.teams">Lista startowa ma 8 miejsc. Zgłoszenia: przycisk „Zarejestruj drużynę” na kanale #zapisy — wymagane min. 75 meczów FACEIT i akceptacja admina.</p>
+      <p class="note" data-edit="notes.teams">Lista startowa ma 8 miejsc. Zgłoszenia: przycisk „Zarejestruj drużynę” na kanale #zapisy — wymagane: min. 75 meczów CS2 na FACEIT, maks. 7 LVL FACEIT (także rezerwowi), FACEIT Anti-Cheat, logo drużyny i akceptacja admina.</p>
     </div>
   </section>
 
@@ -500,7 +557,7 @@
           </li>
           <li>
             <span class="sg-num">04</span>
-            <div><b>Weryfikacja przez bota</b><p>Bot sprawdza nazwę, tag, unikalność graczy i kont oraz min. 75 rozegranych meczów CS2 na FACEIT dla każdego gracza.</p></div>
+            <div><b>Weryfikacja przez bota</b><p>Bot sprawdza nazwę, tag, unikalność graczy, kont Steam i FACEIT oraz min. 75 rozegranych meczów CS2 na FACEIT i maks. 7 LVL FACEIT dla każdego gracza i rezerwowego.</p></div>
           </li>
           <li>
             <span class="sg-num">05</span>
@@ -508,8 +565,8 @@
           </li>
         </ol>
         <div class="signup-actions">
-          <a class="btn btn-ghost" id="signup-link" href="https://discord.gg/fKummHSbfQ" target="_blank" rel="noopener" data-edit="signup.label">Otwórz Discord</a>
-          <span class="tiny" data-edit="signup.note">Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie ma cię jeszcze na serwerze? Dołącz: discord.gg/fKummHSbfQ</span>
+          <a class="btn btn-primary" id="signup-link" href="https://discord.gg/Y9qBWsFUsh" target="_blank" rel="noopener" data-edit="signup.label">Zapisz drużynę na Discordzie</a>
+          <span class="tiny" data-edit="signup.note">Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie ma cię jeszcze na serwerze? Dołącz: discord.gg/Y9qBWsFUsh</span>
         </div>
         <p class="signup-note" data-edit="signup.foot">Gramy wesoło, ale fair. Szacunek dla rywali obowiązuje od pierwszej rundy.</p>
         <p class="cal-row">
@@ -544,20 +601,23 @@
     <div class="sponsor-strip" aria-label="Sponsorzy">
       <span class="sponsor-strip-label">Sponsorzy</span>
       <div class="sponsor-logos" id="sponsor-logos">
-        <a class="sponsor-link" href="https://discord.gg/fKummHSbfQ" target="_blank" rel="noopener noreferrer" title="Zostań sponsorem na Discordzie"><span class="sponsor-logo">Twoje logo</span></a>
+        <a class="sponsor-link" href="https://discord.gg/Y9qBWsFUsh" target="_blank" rel="noopener noreferrer" title="Zostań sponsorem na Discordzie"><span class="sponsor-logo">Twoje logo</span></a>
       </div>
-      <a class="sponsor-strip-link" href="https://discord.gg/fKummHSbfQ" target="_blank" rel="noopener">Zostań sponsorem →</a>
+      <a class="sponsor-strip-link" href="https://discord.gg/Y9qBWsFUsh" target="_blank" rel="noopener">Zostań sponsorem →</a>
     </div>
     <div class="footer-bottom">
-      <p>Turniej Counter-Strike 2. Nazwa i logo należą do organizatorów.</p>
-      <p>Kontakt: <a href="https://discord.gg/fKummHSbfQ" target="_blank" rel="noopener" data-edit="contact">Discord: PIG Tournament CS2 — discord.gg/fKummHSbfQ</a></p>
-      <p>© <span id="rok">2026</span> PIG TOURNAMENT · <a href="regulamin.html">Regulamin i RODO</a> · <a href="zgoda-rodzica.html">Zgoda rodzica</a> · <button type="button" class="footer-admin-btn" id="open-admin-btn">Panel edycji</button></p>
-      <p class="footer-live">Sociale:
-        <a href="https://www.twitch.tv/pig_tournament" data-edit-href="live.twitch" target="_blank" rel="noopener">Twitch</a>
-        <a href="https://www.youtube.com/channel/UC9eTwJLZ7oM3g8M8aooESFw" data-edit-href="live.youtube" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.instagram.com/pigtournament/" data-edit-href="live.instagram" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.tiktok.com/@pigtournament" data-edit-href="live.tiktok" target="_blank" rel="noopener">TikTok</a>
-      </p>
+      <div class="footer-info">
+        <p class="footer-socials" aria-label="Social media PIG TOURNAMENT">
+          <a href="https://discord.gg/Y9qBWsFUsh" target="_blank" rel="noopener" title="Discord" aria-label="Discord"><svg class="ico" aria-hidden="true"><use href="#i-discord"/></svg></a>
+          <a href="https://www.twitch.tv/pig_tournament" data-edit-href="live.twitch" target="_blank" rel="noopener" title="Twitch" aria-label="Twitch"><svg class="ico" aria-hidden="true"><use href="#i-twitch"/></svg></a>
+          <a href="https://www.youtube.com/channel/UC9eTwJLZ7oM3g8M8aooESFw" data-edit-href="live.youtube" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube"><svg class="ico" aria-hidden="true"><use href="#i-youtube"/></svg></a>
+          <a href="https://www.tiktok.com/@pigtournament" data-edit-href="live.tiktok" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok"><svg class="ico" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
+          <a href="https://www.instagram.com/pigtournament/" data-edit-href="live.instagram" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+        </p>
+        <p>Kontakt: <a href="mailto:pigtournament@gmail.com">pigtournament@gmail.com</a></p>
+        <p>© <span id="rok">2026</span> PIG TOURNAMENT · <a href="regulamin.html">Regulamin i RODO</a> · <a href="zgoda-rodzica.html">Zgoda rodzica</a> · <button type="button" class="footer-admin-btn" id="open-admin-btn">Panel edycji</button></p>
+      </div>
+      <p class="footer-disclaimer">Turniej Pig TOURNAMENT nie jest oficjalnie sponsorowany ani powiązany z firmami Valve Corporation ani FACEIT.</p>
     </div>
   </div>
 </footer>
@@ -627,6 +687,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="supabase-config.js"></script>
-  <script src="script.js?v=20261228q"></script>
+  <script src="script.js?v=20261229a"></script>
 </body>
 </html>
