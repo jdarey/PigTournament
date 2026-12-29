@@ -8,7 +8,7 @@
     badge: "Turniej Counter-Strike 2 · 16 stycznia 2027",
     lead: "PIG TOURNAMENT to jednodniowy turniej Counter-Strike 2 dla 8 drużyn. Gramy online, a zgłoszenia i cała komunikacja są na naszym Discordzie. Zbierz pięciu graczy, wejdź do drabinki i powalcz o tytuł.",
     hero: {
-      primary: "Zapisz drużynę na Discordzie", primaryHref: "https://discord.gg/Y9qBWsFUsh",
+      primary: "Zapisz drużynę na Discordzie", primaryHref: "https://discord.gg/F2PPxBFXDT",
       secondary: "Zobacz drużyny", secondaryHref: "#druzyny"
     },
     sections: {
@@ -77,7 +77,7 @@
       { edition: "Edycja 01", date: "16 stycznia 2027", team: "", players: "", mvp: "" }
     ],
     faq: [
-      { q: "Jak zgłosić drużynę do turnieju?", a: "Wejdź na nasz Discord (discord.gg/Y9qBWsFUsh), otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Kapitan wybiera z listy 4 graczy (razem z nim jest 5) i 2 rezerwowych, podaje nazwę, tag i linki Steam. Bot sam sprawdzi konta FACEIT, unikalność graczy i nazwę, a admin zatwierdzi drużynę. Po akceptacji pojawi się ona na stronie i na kanale #lista-drużyn." },
+      { q: "Jak zgłosić drużynę do turnieju?", a: "Wejdź na nasz Discord (discord.gg/F2PPxBFXDT), otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Kapitan wybiera z listy 4 graczy (razem z nim jest 5) i 2 rezerwowych, podaje nazwę, tag i linki Steam. Bot sam sprawdzi konta FACEIT, unikalność graczy i nazwę, a admin zatwierdzi drużynę. Po akceptacji pojawi się ona na stronie i na kanale #lista-drużyn." },
       { q: "Ile wynosi wpisowe?", a: "0 zł. Udział w turnieju jest darmowy." },
       { q: "Kto może wziąć udział?", a: "Każdy, kto ma skład pięciu głównych zawodników (w tym kapitan) i opcjonalnie do dwóch rezerwowych. Każdy gracz i rezerwowy musi mieć konto FACEIT, min. 75 rozegranych meczów CS2 na FACEIT i maks. 7 LVL FACEIT. FACEIT Anti-Cheat jest obowiązkowy przed każdym meczem. Zabronione są duplikaty graczy, kont Steam i FACEIT między drużynami." },
       { q: "Jakie są wymagania wobec drużyny?", a: "Skład 5+2 (5 podstawowych z kapitanem i do 2 rezerwowych), min. 75 meczów CS2 na FACEIT dla każdego gracza, maks. 7 LVL FACEIT (dotyczy też rezerwowych), obowiązkowy FACEIT Anti-Cheat przed każdym meczem, obowiązkowe logo drużyny (PNG/JPG/WEBP/GIF, bot zapisuje je jako 1024×1024 WebP) oraz unikalne konta graczy, Steam i FACEIT. Osoby poniżej 18 lat grają za zgodą rodzica lub opiekuna." },
@@ -88,7 +88,7 @@
       { q: "Czy spóźnienie oznacza walkower?", a: "Tak. Niezgłoszone spóźnienie powyżej 15 minut oznacza walkower i wykluczenie z turnieju. Podczas gry cała drużyna musi być na swoim kanale głosowym na Discordzie." }
     ],
     signup: {
-      url: "https://discord.gg/Y9qBWsFUsh", label: "Zapisz drużynę na Discordzie", note: "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie ma cię jeszcze na serwerze? Dołącz: discord.gg/Y9qBWsFUsh",
+      url: "https://discord.gg/F2PPxBFXDT", label: "Zapisz drużynę na Discordzie", note: "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie ma cię jeszcze na serwerze? Dołącz: discord.gg/F2PPxBFXDT",
       lead: "Zgłoszenia przyjmujemy przez bota na Discordzie. Wejdź na kanał #zapisy i kliknij „Zarejestruj drużynę”. Bot poprowadzi cię przez wybór składu, dane drużyny, linki Steam i weryfikację FACEIT.",
       foot: "Gramy wesoło, ale fair. Szacunek dla rywali obowiązuje od pierwszej rundy."
     },
@@ -295,7 +295,7 @@
     }
     if (merged.hero) {
       if (merged.hero.primary === "Zgłoś drużynę") merged.hero.primary = "Zapisz drużynę na Discordzie";
-      merged.hero.primaryHref = "https://discord.gg/Y9qBWsFUsh";
+      merged.hero.primaryHref = "https://discord.gg/F2PPxBFXDT";
       if (merged.hero.secondary === "Zobacz harmonogram") merged.hero.secondary = "Zobacz drużyny";
       if (merged.hero.secondaryHref === "#harmonogram" || !merged.hero.secondaryHref) merged.hero.secondaryHref = "#druzyny";
     }
@@ -317,23 +317,23 @@
         "Zgłoszenia przyjmujemy na naszym Discordzie. Wypełnij formularz, skopiuj gotową wiadomość i wklej ją na kanale #zapisy.",
         "Zgłoszenia przyjmujemy przez bota na Discordzie. Wejdź na kanał #zapisy i kliknij „Zarejestruj drużynę”. Bot poprowadzi cię przez wybór składu, dane drużyny, linki Steam i weryfikację FACEIT.");
       swap(merged.signup, "note",
-        "Zgłoszenie wklejasz na kanale #zapisy. Nie masz serwera? Dołącz: discord.gg/Y9qBWsFUsh",
-        "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie masz serwera? Dołącz: discord.gg/Y9qBWsFUsh");
+        "Zgłoszenie wklejasz na kanale #zapisy. Nie masz serwera? Dołącz: discord.gg/F2PPxBFXDT",
+        "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie masz serwera? Dołącz: discord.gg/F2PPxBFXDT");
       swap(merged.signup, "note",
-        "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie masz serwera? Dołącz: discord.gg/Y9qBWsFUsh",
-        "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie ma cię jeszcze na serwerze? Dołącz: discord.gg/Y9qBWsFUsh");
+        "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie masz serwera? Dołącz: discord.gg/F2PPxBFXDT",
+        "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie ma cię jeszcze na serwerze? Dołącz: discord.gg/F2PPxBFXDT");
     }
     if (Array.isArray(merged.faq)) {
       merged.faq.forEach(function (item) {
         swap(item, "a",
-          "Wejdź na nasz Discord (discord.gg/Y9qBWsFUsh) i napisz zgłoszenie na kanale #zapisy. Podaj nazwę drużyny, tag i pięciu graczy. Miejsca są 8 — decyduje kolejność zgłoszeń.",
-          "Wejdź na nasz Discord (discord.gg/Y9qBWsFUsh), otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Kapitan wybiera z listy 4 graczy i 1–2 rezerwowych, podaje nazwę, tag i linki Steam. Bot sam sprawdzi konta FACEIT, unikalność graczy i nazwę, a admin zatwierdzi drużynę. Po akceptacji pojawi się ona na stronie i na kanale #lista-drużyn.");
+          "Wejdź na nasz Discord (discord.gg/F2PPxBFXDT) i napisz zgłoszenie na kanale #zapisy. Podaj nazwę drużyny, tag i pięciu graczy. Miejsca są 8 — decyduje kolejność zgłoszeń.",
+          "Wejdź na nasz Discord (discord.gg/F2PPxBFXDT), otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Kapitan wybiera z listy 4 graczy i 1–2 rezerwowych, podaje nazwę, tag i linki Steam. Bot sam sprawdzi konta FACEIT, unikalność graczy i nazwę, a admin zatwierdzi drużynę. Po akceptacji pojawi się ona na stronie i na kanale #lista-drużyn.");
         swap(item, "a",
           "Każdy, kto ma gotowy skład pięciu graczy. Jedna osoba może grać tylko w jednej drużynie.",
           "Każdy, kto ma skład pięciu graczy i opcjonalnie 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2. Jedna osoba może grać tylko w jednej drużynie.");
         swap(item, "a",
-          "Wejdź na nasz Discord (discord.gg/Y9qBWsFUsh), otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Kapitan wybiera z listy 4 graczy i 1–2 rezerwowych, podaje nazwę, tag i linki Steam. Bot sam sprawdzi konta FACEIT, unikalność graczy i nazwę, a admin zatwierdzi drużynę. Po akceptacji pojawi się ona na stronie i na kanale #lista-drużyn.",
-          "Wejdź na nasz Discord (discord.gg/Y9qBWsFUsh), otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Kapitan wybiera z listy 4 graczy (razem z nim jest 5) i 2 rezerwowych, podaje nazwę, tag i linki Steam. Bot sam sprawdzi konta FACEIT, unikalność graczy i nazwę, a admin zatwierdzi drużynę. Po akceptacji pojawi się ona na stronie i na kanale #lista-drużyn.");
+          "Wejdź na nasz Discord (discord.gg/F2PPxBFXDT), otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Kapitan wybiera z listy 4 graczy i 1–2 rezerwowych, podaje nazwę, tag i linki Steam. Bot sam sprawdzi konta FACEIT, unikalność graczy i nazwę, a admin zatwierdzi drużynę. Po akceptacji pojawi się ona na stronie i na kanale #lista-drużyn.",
+          "Wejdź na nasz Discord (discord.gg/F2PPxBFXDT), otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Kapitan wybiera z listy 4 graczy (razem z nim jest 5) i 2 rezerwowych, podaje nazwę, tag i linki Steam. Bot sam sprawdzi konta FACEIT, unikalność graczy i nazwę, a admin zatwierdzi drużynę. Po akceptacji pojawi się ona na stronie i na kanale #lista-drużyn.");
         swap(item, "a",
           "Każdy, kto ma skład pięciu graczy i opcjonalnie 1–2 rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2. Jedna osoba może grać tylko w jednej drużynie.",
           "Każdy, kto ma skład pięciu głównych zawodników i dwóch rezerwowych. Każdy gracz musi mieć konto FACEIT i min. 75 rozegranych meczów CS2. Jedna osoba może grać tylko w jednej drużynie.");
@@ -360,7 +360,10 @@
       if (!merged.live.tiktok) merged.live.tiktok = DEFAULT_DATA.live.tiktok;
     }
     merged = mapStrings(merged, function (s) {
-      return s.split("discord.gg/Y9qBWsFUsh").join("discord.gg/Y9qBWsFUsh");
+      return s
+        .split("discord.gg/fKummHSbfQ").join("discord.gg/F2PPxBFXDT")
+        .split("discord.gg/Y9qBWsFUsh").join("discord.gg/F2PPxBFXDT")
+        .split("discord.gg/DtMWKqE5pa").join("discord.gg/F2PPxBFXDT");
     });
     return merged;
   }
@@ -1628,7 +1631,7 @@
     if (!list.length) {
       var emptyA = document.createElement("a");
       emptyA.className = "sponsor-link";
-      emptyA.href = safeHref(data.signup && data.signup.url) || "https://discord.gg/Y9qBWsFUsh";
+      emptyA.href = safeHref(data.signup && data.signup.url) || "https://discord.gg/F2PPxBFXDT";
       emptyA.target = "_blank";
       emptyA.rel = "noopener noreferrer";
       emptyA.title = "Zostań sponsorem na Discordzie";
