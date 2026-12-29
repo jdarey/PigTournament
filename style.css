@@ -2968,3 +2968,12 @@ html.anim .teams.is-in .team:nth-child(8) { animation-delay: .49s; }
   color: var(--rose, #ef8fb8); border-color: rgba(239, 143, 184, .55);
   background: rgba(239, 143, 184, .10); transform: translateY(-2px); box-shadow: none;
 }
+
+/* Drabinka: pusty stan przed zatwierdzeniem drużyn */
+.bp-empty-state {
+  display: grid; gap: 8px; justify-items: center; text-align: center;
+  padding: 40px 22px; border-radius: 14px;
+  border: 1px dashed rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .02);
+}
+.bp-empty-state b { font: 600 16px/1.3 var(--font-display); color: var(--text); }
+.bp-empty-state p { margin: 0; max-width: 52ch; font-size: 13px; line-height: 1.55; color: var(--muted); }

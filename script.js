@@ -83,7 +83,7 @@
       { q: "Jakie są wymagania wobec drużyny?", a: "Skład 5+2 (5 podstawowych z kapitanem i do 2 rezerwowych), min. 75 meczów CS2 na FACEIT dla każdego gracza, maks. 7 LVL FACEIT (dotyczy też rezerwowych), obowiązkowy FACEIT Anti-Cheat przed każdym meczem, obowiązkowe logo drużyny (PNG/JPG/WEBP/GIF, bot zapisuje je jako 1024×1024 WebP) oraz unikalne konta graczy, Steam i FACEIT. Osoby poniżej 18 lat grają za zgodą rodzica lub opiekuna." },
       { q: "Jak przekazać wynik meczu?", a: "Kapitan zwycięskiej drużyny wysyła zrzut ekranu z wynikiem na kanał #drabinka lub bezpośrednio do administracji. Termin meczu ustalacie z rywalem na #umawianie-terminów." },
       { q: "Jak wygląda drabinka?", a: "Po zamknięciu zapisów robimy oficjalny live z losowania par. Pary od razu trafiają do drabinki. Turniej jest rozłożony na kilka tygodni w zależności od liczby drużyn — wszystkie mecze gramy BO3, a terminy drużyny ustalają między sobą na Discordzie." },
-      { q: "Czy mogę grać z kamerą?", a: "Kamerka jest opcjonalna — możesz też przesłać własne zdjęcie, żeby stream wyglądał bardziej profesjonalnie. Kamerka jest tylko dla osób 18+. Osoba niepełnoletnia potrzebuje pisemnej zgody rodzica lub opiekuna: rodzic drukuje oświadczenie, podpisuje je odręcznie i wysyła zdjęcie telefonem." },
+      { q: "Czy mogę grać z kamerą?", a: "Kamerka jest opcjonalna — możesz też przesłać własne zdjęcie, żeby stream wyglądał bardziej profesjonalnie. Osoby pełnoletnie decydują o swoim wizerunku samodzielnie. Osoby poniżej 18 lat potrzebują pisemnej zgody rodzica lub opiekuna: rodzic drukuje oświadczenie ze strony, podpisuje je odręcznie i wysyła zdjęcie telefonem. Zgodę można wycofać w każdej chwili." },
       { q: "Czy mecze są streamowane?", a: "Nie wszystkie. Mecze transmitujemy na Twitchu i YouTube, gdy są wolni komentatorzy." },
       { q: "Czy spóźnienie oznacza walkower?", a: "Tak. Niezgłoszone spóźnienie powyżej 15 minut oznacza walkower i wykluczenie z turnieju. Podczas gry cała drużyna musi być na swoim kanale głosowym na Discordzie." }
     ],
@@ -314,7 +314,14 @@
     if (Array.isArray(merged.info) && merged.info[0] && oldOneDay.test(merged.info[0].text || "")) merged.info[0].text = DEFAULT_DATA.info[0].text;
     if (Array.isArray(merged.info) && merged.info[1] && /8 drużyn/i.test(merged.info[1].text || "")) merged.info[1].text = DEFAULT_DATA.info[1].text;
     if (Array.isArray(merged.format) && merged.format[0] && (oldFixedTeams.test(merged.format[0].text || "") || /^Ćwierćfinały$/i.test(merged.format[0].title || ""))) merged.format[0] = clone(DEFAULT_DATA.format[0]);
-    if (Array.isArray(merged.schedule) && merged.schedule.some(function (row) { return row && oldOneDay.test(String(row.time || "") + " " + String(row.title || "")); })) {
+    function oldScheduleRow(row) {
+      if (!row) return false;
+      var tm = String(row.time || "").trim();
+      var title = String(row.title || "");
+      var text = String(row.text || "");
+      return /^\d{1,2}:\d{2}$/.test(tm) || /Odprawa|^Ćwierćfinały$/i.test(title) || /Odprawa kapitanów|Cztery mecze|jednego dnia/i.test(text);
+    }
+    if (Array.isArray(merged.schedule) && merged.schedule.some(oldScheduleRow)) {
       merged.schedule = clone(DEFAULT_DATA.schedule);
     }
     if (/^2027-01-16T/.test(merged.startAt || "")) merged.startAt = "";
@@ -340,6 +347,7 @@
       merged.faq.forEach(function (item) {
         if (!item) return;
         if (item.q === "Kto może wziąć udział?") item.a = DEFAULT_DATA.faq[2].a;
+        if (item.q === "Czy mogę grać z kamerą?") item.a = "Kamerka jest opcjonalna — możesz też przesłać własne zdjęcie, żeby stream wyglądał bardziej profesjonalnie. Osoby pełnoletnie decydują o swoim wizerunku samodzielnie. Osoby poniżej 18 lat potrzebują pisemnej zgody rodzica lub opiekuna: rodzic drukuje oświadczenie ze strony, podpisuje je odręcznie i wysyła zdjęcie telefonem. Zgodę można wycofać w każdej chwili.";
       });
     }
     if (merged.signup) {
@@ -375,7 +383,7 @@
       var extraFaq = [
         { q: "Jakie są wymagania wobec drużyny?", a: "Skład 5+2 (5 podstawowych z kapitanem i do 2 rezerwowych), min. 75 meczów CS2 na FACEIT dla każdego gracza, maks. 7 LVL FACEIT (dotyczy też rezerwowych), obowiązkowy FACEIT Anti-Cheat przed każdym meczem, obowiązkowe logo drużyny (PNG/JPG/WEBP/GIF, bot zapisuje je jako 1024×1024 WebP) oraz unikalne konta graczy, Steam i FACEIT. Osoby poniżej 18 lat grają za zgodą rodzica lub opiekuna." },
         { q: "Jak wygląda drabinka?", a: "Po zamknięciu zapisów robimy oficjalny live z losowania par. Pary od razu trafiają do drabinki. Turniej jest rozłożony na kilka tygodni w zależności od liczby drużyn — wszystkie mecze gramy BO3, a terminy drużyny ustalają między sobą na Discordzie." },
-        { q: "Czy mogę grać z kamerą?", a: "Kamerka jest opcjonalna — możesz też przesłać własne zdjęcie, żeby stream wyglądał bardziej profesjonalnie. Kamerka jest tylko dla osób 18+. Osoba niepełnoletnia potrzebuje pisemnej zgody rodzica lub opiekuna: rodzic drukuje oświadczenie, podpisuje je odręcznie i wysyła zdjęcie telefonem." },
+        { q: "Czy mogę grać z kamerą?", a: "Kamerka jest opcjonalna — możesz też przesłać własne zdjęcie, żeby stream wyglądał bardziej profesjonalnie. Osoby pełnoletnie decydują o swoim wizerunku samodzielnie. Osoby poniżej 18 lat potrzebują pisemnej zgody rodzica lub opiekuna: rodzic drukuje oświadczenie ze strony, podpisuje je odręcznie i wysyła zdjęcie telefonem. Zgodę można wycofać w każdej chwili." },
         { q: "Czy mecze są streamowane?", a: "Nie wszystkie. Mecze transmitujemy na Twitchu i YouTube, gdy są wolni komentatorzy." },
         { q: "Czy spóźnienie oznacza walkower?", a: "Tak. Niezgłoszone spóźnienie powyżej 15 minut oznacza walkower i wykluczenie z turnieju. Podczas gry cała drużyna musi być na swoim kanale głosowym na Discordzie." }
       ];
@@ -447,6 +455,7 @@
   var teamsRefreshTimer = null;
   var cloudMatches = [];
   var cloudResults = [];
+  var cloudTeamNames = {};
   var cloudMatchesSig = "";
   var cloudMatchesLoaded = false;
   var cloudMatchesError = false;
@@ -723,10 +732,25 @@
     }
     Promise.all([
       get(cloudUrl + "/rest/v1/matches?select=id,team1_id,team2_id,round_label,scheduled_at,scheduled_label,status,note&status=eq.approved&order=scheduled_at.asc"),
-      get(cloudUrl + "/rest/v1/match_results?select=match_id,team1_id,team2_id,winner_team_id,score1,score2,map_name,faceit_url,created_at&order=created_at.desc&limit=20")
+      get(cloudUrl + "/rest/v1/match_results?select=match_id,team1_id,team2_id,winner_team_id,score1,score2,map_name,faceit_url,created_at&order=created_at.desc&limit=20"),
+      get(cloudUrl + "/rest/v1/teams?select=id,name,tag&limit=1000")
     ]).then(function (out) {
       var matches = Array.isArray(out[0]) ? out[0] : [];
       var results = Array.isArray(out[1]) ? out[1] : [];
+      var names = Array.isArray(out[2]) ? out[2] : [];
+      var lookup = {};
+      names.forEach(function (row) {
+        if (row && row.id !== null && row.id !== undefined && row.name) {
+          lookup[String(row.id)] = { name: String(row.name), tag: String(row.tag || "") };
+        }
+      });
+      cloudTeamNames = lookup;
+      var now = Date.now();
+      matches = matches.filter(function (m) {
+        if (!m.scheduled_at) return true;
+        var t = Date.parse(m.scheduled_at);
+        return isNaN(t) || t >= now - 6 * 3600 * 1000;
+      });
       matches.sort(function (a, b) {
         var ta = a.scheduled_at ? Date.parse(a.scheduled_at) : Infinity;
         var tb = b.scheduled_at ? Date.parse(b.scheduled_at) : Infinity;
@@ -734,7 +758,7 @@
         return ta - tb;
       });
       results.sort(function (a, b) { return String(b.created_at || "").localeCompare(String(a.created_at || "")); });
-      var sig = JSON.stringify([matches, results]);
+      var sig = JSON.stringify([matches, results, lookup]);
       cloudMatchesLoaded = true;
       cloudMatchesError = false;
       if (sig !== cloudMatchesSig) {
@@ -822,7 +846,7 @@
   }
 
   function teamDisplay(map, id) {
-    var t = map[String(id)];
+    var t = map[String(id)] || cloudTeamNames[String(id)];
     if (!t) return "Drużyna #" + (id === null || id === undefined ? "?" : id);
     return (t.tag ? "[" + t.tag + "] " : "") + t.name;
   }
@@ -1836,10 +1860,10 @@
     var g = el("div", "af-grid");
     g.appendChild(field("Etykieta nad logo", "badge", "text"));
     g.appendChild(field("Format", "facts.format", "text"));
-    g.appendChild(field("Data turnieju", "facts.date", "date"));
-    g.appendChild(field("Godzina startu", "facts.start", "time"));
-    g.appendChild(field("Liczba miejsc", "facts.places", "text"));
-    g.appendChild(field("Start turnieju (odliczanie)", "startAt", "datetime"));
+    g.appendChild(field("Data / czas trwania", "facts.date", "text"));
+    g.appendChild(field("Terminy", "facts.start", "text"));
+    g.appendChild(field("Drużyny", "facts.places", "text"));
+    g.appendChild(field("Odliczanie (opcjonalnie)", "startAt", "datetime"));
     g.appendChild(wide(field("Krótki opis", "lead", "area")));
     sec.appendChild(g);
 
@@ -1870,25 +1894,24 @@
   }
 
   function buildSchedule(sec) {
-    sec.appendChild(groupHead("Harmonogram", "Dodaj albo usuń punkty dnia. Godziny możesz wpisać ręcznie."));
+    sec.appendChild(groupHead("Harmonogram", "Etapy turnieju — dodaj, usuń lub zmień opis. Turniej jest rozłożony na kilka tygodni."));
     var tools = el("div", "admin-tools");
-    tools.appendChild(toolButton("Ustaw godziny od startu (co 1 h)", function () {
-      var start = data.facts.start || "18:00";
-      data.schedule.forEach(function (row, i) { row.time = addMinutes(start, i * 60); });
+    tools.appendChild(toolButton("Uzupełnij etykiety etapów", function () {
+      data.schedule.forEach(function (row, i) { row.time = "Etap " + (i + 1); });
       structChange();
-      toast("Godziny uzupełnione");
+      toast("Etykiety etapów uzupełnione");
     }));
     sec.appendChild(tools);
     sec.appendChild(repeatList("schedule", function (box, i) {
       var g = el("div", "af-grid");
-      g.appendChild(field("Godzina", "schedule." + i + ".time", "time"));
+      g.appendChild(field("Etap", "schedule." + i + ".time", "text"));
       g.appendChild(field("Etykieta", "schedule." + i + ".tag", "text"));
       g.appendChild(wide(field("Nazwa", "schedule." + i + ".title", "text")));
       g.appendChild(wide(field("Opis", "schedule." + i + ".text", "area")));
       box.appendChild(g);
     }, function () {
-      return { time: "--:--", title: "Nowy punkt", text: "", tag: "Mecze" };
-    }, "+ Dodaj punkt"));
+      return { time: "Etap", title: "Nowy etap", text: "", tag: "Mecze" };
+    }, "+ Dodaj etap"));
   }
 
   function buildFormat(sec) {
