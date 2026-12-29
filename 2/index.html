@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261231a">
+  <link rel="stylesheet" href="style.css?v=20261231b">
 </head>
 <body>
 
@@ -292,9 +292,9 @@
         </li>
       </ol>
 
-      <p class="cal-row">
-        <a class="cal-link" href="pig-tournament.ics" download>
-          <svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Dodaj do kalendarza (.ics)
+      <p class="cal-row cal-row--mobile">
+        <a class="cal-link" id="add-to-calendar" href="pig-tournament.ics">
+          <svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span id="add-to-calendar-label">Dodaj do kalendarza</span>
         </a>
       </p>
       <p class="note" data-edit="notes.schedule">Terminy meczów ustalacie na kanale #umawianie-terminów, a aktualny harmonogram rund znajdziesz na kanałach #ogłoszenia i #drabinka na Discordzie.</p>
@@ -688,6 +688,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="supabase-config.js"></script>
-  <script src="script.js?v=20261231a"></script>
+  <script src="script.js?v=20261231b"></script>
 </body>
 </html>
