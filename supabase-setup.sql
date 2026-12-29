@@ -210,6 +210,31 @@ create policy "matches read" on public.matches
   for select to anon, authenticated
   using (true);
 
+-- Zapis par z losowania na żywo (studio /admin/losowanie/): tylko zalogowany admin z public.admins.
+drop policy if exists "matches insert" on public.matches;
+create policy "matches insert" on public.matches
+  for insert to authenticated
+  with check (exists (
+    select 1 from public.admins a where a.email = (auth.jwt() ->> 'email')
+  ));
+
+drop policy if exists "matches update" on public.matches;
+create policy "matches update" on public.matches
+  for update to authenticated
+  using (exists (
+    select 1 from public.admins a where a.email = (auth.jwt() ->> 'email')
+  ))
+  with check (exists (
+    select 1 from public.admins a where a.email = (auth.jwt() ->> 'email')
+  ));
+
+drop policy if exists "matches delete" on public.matches;
+create policy "matches delete" on public.matches
+  for delete to authenticated
+  using (exists (
+    select 1 from public.admins a where a.email = (auth.jwt() ->> 'email')
+  ));
+
 drop policy if exists "match_results read" on public.match_results;
 create policy "match_results read" on public.match_results
   for select to anon, authenticated

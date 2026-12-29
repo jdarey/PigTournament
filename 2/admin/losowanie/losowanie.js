@@ -18,6 +18,10 @@
   var drawMode = "random"; // "random" | "seeded"
   var isAnimating = false;
   var cancelAnim = false;
+  var liveQueue = Promise.resolve();
+  var liveTouched = false;
+  var liveSavedRound = "";
+  var liveSyncWarned = false;
 
   /* Elementy DOM */
   var authGate = document.getElementById("auth-gate");
@@ -698,6 +702,7 @@
   function resetDraw(quiet) {
     cancelAnim = true;
     isAnimating = false;
+    resetLiveSync();
     applyAutoRoundLabel();
     drawPlan = buildDrawPlan(approvedTeams, drawMode);
     revealedCount = 0;
@@ -814,6 +819,73 @@
     return left.length ? left : approvedTeams.slice();
   }
 
+  /* Zapis wylosowanej pary od razu do public.matches (drabinka na stronie aktualizuje się na żywo) */
+  function deletePairingRound(label) {
+    if (!auth || !supaUrl || !supaKey || !label) return Promise.resolve();
+    return fetch(
+      supaUrl + "/rest/v1/matches?round_label=eq." + encodeURIComponent(label) + "&status=eq.pairing",
+      { method: "DELETE", headers: authHeaders() }
+    ).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+    });
+  }
+
+  function doSyncPairLive(pair, label) {
+    if (!auth || !supaUrl || !supaKey || !pair || !pair.team1) return Promise.resolve();
+    var prep = Promise.resolve();
+    if (!liveTouched) {
+      liveTouched = true;
+      liveSavedRound = label;
+      prep = deletePairingRound(label).catch(function () { /* polityka delete może być niedostępna */ });
+    }
+    var nowIso = new Date().toISOString();
+    var row = {
+      id: Date.now() * 100 + revealedCount + 1,
+      team1_id: pair.team1.id,
+      team2_id: pair.team2 ? pair.team2.id : null,
+      round_label: label,
+      scheduled_at: null,
+      scheduled_label: pair.team2 ? "Do ustalenia" : "Wolny los (BYE)",
+      team1_confirmed: false,
+      team2_confirmed: false,
+      status: "pairing",
+      note: "Losowanie na żywo",
+      created_at: nowIso,
+      updated_at: nowIso
+    };
+    return prep.then(function () {
+      return fetch(supaUrl + "/rest/v1/matches", {
+        method: "POST",
+        headers: authHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
+        body: JSON.stringify([row])
+      });
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+    }).catch(function () {
+      if (!liveSyncWarned) {
+        liveSyncWarned = true;
+        toast("Nie udało się zapisać pary na żywo — uruchom supabase-setup.sql (uprawnienia matches)");
+      }
+    });
+  }
+
+  function syncPairLive(pair) {
+    if (demoMode || !pair) return;
+    var label = roundLabel;
+    liveQueue = liveQueue.then(function () { return doSyncPairLive(pair, label); });
+  }
+
+  function resetLiveSync() {
+    var label = liveSavedRound;
+    var wasTouched = liveTouched;
+    liveTouched = false;
+    liveSavedRound = "";
+    if (!wasTouched || !label) return;
+    liveQueue = liveQueue.then(function () {
+      return deletePairingRound(label).catch(function () { /* ignoruj */ });
+    });
+  }
+
   async function drawNextPair() {
     if (isAnimating || revealedCount >= drawPlan.length) return;
     isAnimating = true;
@@ -859,6 +931,7 @@
     }
 
     revealedCount++;
+    syncPairLive(pair);
     launchConfetti(revealedCount >= drawPlan.length ? 110 : 56);
     await sleep(1700);
     isAnimating = false;
@@ -884,6 +957,7 @@
       if (pair.team2) setSlotCard("b", pair.team2, "is-locked", false);
       else setSlotCard("b", null, "is-locked", true);
       revealedCount++;
+      syncPairLive(pair);
       renderPool(pair.team1.id);
       renderPairs();
       syncControls();
@@ -944,6 +1018,8 @@
       });
     }).then(function (res) {
       var count = Number(res.saved_count) || drawPlan.length;
+      liveTouched = false;
+      liveSavedRound = "";
       if (stageBanner) {
         stageBanner.hidden = false;
         stageBanner.className = "stage-banner" + (res.warning ? " is-warn" : "");

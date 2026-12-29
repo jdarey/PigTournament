@@ -404,10 +404,13 @@
 
     var r0Raw = ordered.filter(function (m) { return (m.round_label || "Runda 1") === firstLabel; });
     var pow2 = 1;
-    while (pow2 < r0Raw.length) pow2 *= 2;
-    var totalRounds = 1;
-    var tmp = pow2;
-    while (tmp > 1) { tmp /= 2; totalRounds++; }
+    if (approvedTeams.length >= 2) {
+      var expectedSlots = nextPow2(approvedTeams.length) / 2;
+      pow2 = nextPow2(Math.max(expectedSlots, r0Raw.length));
+    } else {
+      while (pow2 < r0Raw.length) pow2 *= 2;
+    }
+    var totalRounds = roundCountForSize(pow2 * 2);
 
     var rounds = [];
     var r0Matches = [];
