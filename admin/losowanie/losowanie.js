@@ -856,6 +856,23 @@
     });
   }
 
+  /* Automatyczne odświeżenie wiadomości #drabinka przez bezpieczną Edge Function bot-command */
+  var botRefreshTimer = null;
+  function notifyBracketChanged() {
+    if (demoMode || !auth || !supaUrl || !supaKey) return;
+    clearTimeout(botRefreshTimer);
+    botRefreshTimer = setTimeout(function () {
+      ensureFreshSession().then(function (ok) {
+        if (!ok) return;
+        return fetch(supaUrl + "/functions/v1/bot-command", {
+          method: "POST",
+          headers: authHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ action: "refresh_bracket", payload: {} })
+        });
+      }).catch(function () { /* ciche — błąd nie blokuje losowania */ });
+    }, 1500);
+  }
+
   function doSyncPairLive(pair, label) {
     if (!auth || !supaUrl || !supaKey || !pair || !pair.team1) return Promise.resolve();
     var prep = Promise.resolve();
@@ -887,6 +904,7 @@
       });
     }).then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
+      notifyBracketChanged();
     }).catch(function () {
       if (!liveSyncWarned) {
         liveSyncWarned = true;
@@ -1035,6 +1053,7 @@
           : ("Zapisano " + count + " meczów w public.matches (status 'pairing') i wysłano ogłoszenie na Discorda!");
       }
       toast("Zapisano " + count + " meczów!");
+      notifyBracketChanged();
     }).catch(function (err) {
       var msg = (err && err.message) || "Nie udało się zapisać losowania.";
       if (stageBanner) {

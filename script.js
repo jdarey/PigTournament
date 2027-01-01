@@ -6,33 +6,33 @@
 
   var DEFAULT_DATA = {
     badge: "Turniej Counter-Strike 2 · rundy tygodniowe",
-    lead: "PIG TOURNAMENT to turniej Counter-Strike 2. Gramy online w rundach tygodniowych — po losowaniu macie tydzień na ustalenie terminu i rozegranie meczu, a potem startuje kolejna runda. Liczba rund zależy od liczby zgłoszonych drużyn. Zgłoszenia i cała komunikacja są na naszym Discordzie. Zbierz pięciu graczy, wejdź do drabinki i powalcz o tytuł.",
+    lead: "PIG TOURNAMENT to turniej Counter-Strike 2 dla drużyn 5 na 5. Gramy w pełni online w drabince pucharowej: każda runda trwa tydzień, a wszystkie mecze to BO3. Liczba rund zależy od liczby zgłoszonych drużyn. Zapisy i cała komunikacja odbywają się na Discordzie.",
     hero: {
       primary: "Zapisz drużynę na Discordzie", primaryHref: "https://discord.gg/F2PPxBFXDT",
       secondary: "Zobacz drużyny", secondaryHref: "#druzyny"
     },
     sections: {
-      schedule: { label: "Przebieg turnieju", title: "Harmonogram", desc: "Każda runda trwa tydzień. Po losowaniu par macie 7 dni na ustalenie terminu z rywalem i rozegranie meczu BO3. Po tym czasie startuje kolejna runda. Liczba rund zależy od liczby zgłoszonych drużyn." },
-      format: { label: "Zasady gry", title: "Format rozgrywek", desc: "Drabinka pucharowa: pierwsze rundy, półfinały i finał — liczba rund zależy od liczby zgłoszonych drużyn. Każda runda trwa tydzień: macie 7 dni na ustalenie terminu i rozegranie meczu BO3. Przed każdym meczem veto map." },
-      teams: { label: "Lista drużyn", title: "Drużyny", desc: "Zgłoszenia przez bota na Discordzie trafiają na listę po weryfikacji i zatwierdzeniu przez admina. Liczba drużyn zależy od zgłoszeń." },
+      schedule: { label: "Na bieżąco", title: "Mecze i wyniki", desc: "Nadchodzące mecze i ostatnie wyniki pobierane automatycznie z bazy turnieju. Terminy ustalacie z rywalami na kanale #umawianie-terminów." },
+      format: { label: "Zasady gry", title: "Format rozgrywek", desc: "Drabinka pucharowa, wszystkie mecze BO3 z veto map. Liczba rund zależy od liczby zgłoszonych drużyn: im więcej drużyn, tym więcej rund przed finałem." },
+      teams: { label: "Lista startowa", title: "Drużyny", desc: "Zatwierdzone drużyny i ich składy. Kliknij kartę, aby zobaczyć zawodników." },
       prizes: { hidden: true, label: "Gramy o chwałę", title: "Nagrody", desc: "W PIG TOURNAMENT wpisowe wynosi 0 zł, a nagród rzeczowych nie ma. Stawką jest tytuł Mistrza PIG TOURNAMENT, miejsce w historii turnieju i prawo do chwalenia się na Discordzie. Dla nas to nagroda najcenniejsza." },
       hall: { label: "Hall of Fame", title: "Historia zwycięzców", desc: "Każda edycja zostawia po sobie mistrza. Zapisujemy tu zwycięzców, składy i MVP — historia PIG TOURNAMENT rośnie z roku na rok." },
-      faq: { label: "Pytania", title: "Częste pytania", desc: "Najważniejsze pytania o zapisy, wpisowe i przebieg turnieju. Więcej znajdziesz na Discordzie na kanale #regulamin." },
-      signup: { label: "Zapisy", title: "Zbierz skład i wejdź do gry" }
+      faq: { label: "Pytania", title: "Częste pytania", desc: "Najczęstsze pytania o przebieg gry, transmisje i sprawy organizacyjne. Pełny regulamin jest na kanale #regulamin i w zakładce Regulamin." },
+      signup: { label: "Zapisy", title: "Jak się zapisać" }
     },
     notes: {
-      schedule: "Terminy meczów ustalacie na kanale #umawianie-terminów, a aktualny harmonogram rund znajdziesz na kanałach #ogłoszenia i #drabinka na Discordzie.",
-      maps: "W puli jest 8 map: Mirage, Inferno, Ancient, Nuke, Dust2, Anubis, Train i Cache. Veto odbywa się przed każdym meczem.",
-      teams: "Zgłoszenia: przycisk „Zarejestruj drużynę” na kanale #zapisy — wymagane: min. 75 meczów CS2 na FACEIT, maks. 7 LVL FACEIT (także rezerwowi), FACEIT Anti-Cheat, logo drużyny i akceptacja admina.",
-      bracket: "Drabinka powstaje po losowaniu par na oficjalnym live. Wyniki i zmiany śledź na kanale #drabinka."
+      schedule: "Aktualności i komunikaty znajdziesz na kanale #ogłoszenia, a pełną drabinkę z wynikami na #drabinka oraz w zakładce Drabinka.",
+      maps: "Veto map odbywa się przed każdym meczem. Pula map może się zmienić przed startem turnieju.",
+      teams: "Lista aktualizuje się automatycznie po zatwierdzeniu drużyny. Szukasz ekipy? Zajrzyj na kanał #szukam-drużyny na Discordzie.",
+      bracket: "Pełna drabinka z wynikami jest na stronie i na kanale #drabinka."
     },
     facts: { date: "rundy tygodniowe", start: "terminy na Discordzie", format: "5 vs 5", places: "wg zgłoszeń" },
     startAt: "",
     info: [
-      { title: "Counter-Strike 2", text: "Mecze 5 na 5 na serwerach turniejowych. Gramy online w rundach tygodniowych — po losowaniu macie tydzień na rozegranie meczu, potem kolejna runda. Terminy ustalacie z rywalami na Discordzie." },
-      { title: "Drużyny", text: "Drużyny grają 5 na 5: pięciu podstawowych zawodników (w tym kapitan) i do dwóch rezerwowych. Każdy gracz i rezerwowy musi mieć konto FACEIT, min. 75 rozegranych meczów CS2 i maks. 7 LVL FACEIT. Obowiązkowy FACEIT Anti-Cheat i unikalne konta." },
-      { title: "Wstęp wolny", text: "Udział jest darmowy. Liczy się dobra gra, kultura i chęć do zabawy." },
-      { title: "Stream i Discord", text: "Zgłoszenia i komunikacja są na Discordzie. Wybrane mecze komentujemy na żywo na Twitchu i YouTube, gdy są wolni komentatorzy." }
+      { title: "Counter-Strike 2", text: "Turniej Counter-Strike 2 rozgrywany w pełni online. Mecze 5 na 5 na serwerach turniejowych." },
+      { title: "Drużyny", text: "Składy 5 + 2: kapitan, czterech graczy i do dwóch rezerwowych. Warunki dla zawodników znajdziesz w sekcji Wymagania." },
+      { title: "Wstęp wolny", text: "Wpisowe wynosi 0 zł, a nagród rzeczowych nie ma. Gramy o tytuł Mistrza PIG TOURNAMENT i miejsce w historii." },
+      { title: "Stream i Discord", text: "Wybrane mecze komentujemy na żywo na Twitchu i YouTube, gdy są wolni komentatorzy." }
     ],
     schedule: [
       { time: "Etap 1", title: "Losowanie i start rundy", text: "Po losowaniu par macie tydzień (7 dni) na dogadanie terminu z rywalem i rozegranie meczu. Pary od razu trafiają do drabinki.", tag: "Na żywo" },
@@ -41,9 +41,9 @@
       { time: "Etap 4", title: "Finał", text: "Mecz o tytuł PIG TOURNAMENT do dwóch wygranych map, w tygodniu finału. Komentarz na żywo, jeśli komentatorzy są wolni.", tag: "Finał" }
     ],
     format: [
-      { title: "Pierwsze rundy", text: "Każda runda trwa tydzień. W tym czasie ustalacie termin z rywalem i gracie mecz BO3 — wygrywasz i idziesz dalej. Liczba rund zależy od liczby zgłoszonych drużyn.", bo: "BO3" },
-      { title: "Półfinały", text: "Zwycięzcy ćwierćfinałów grają o miejsce w finale. Mecz do dwóch wygranych map.", bo: "BO3" },
-      { title: "Finał", text: "Jeden mecz, tytuł PIG TOURNAMENT i miejsce w historii. Do dwóch wygranych map, z komentarzem na żywo, jeśli komentatorzy są wolni.", bo: "BO3" }
+      { title: "Pierwsze rundy", text: "Pary losujemy na oficjalnym live i od razu trafiają do drabinki. Każda para ma tydzień (7 dni) na ustalenie terminu na #umawianie-terminów i rozegranie meczu.", bo: "BO3" },
+      { title: "Kolejne rundy", text: "Kolejne rundy grają zwycięzcy poprzednich par. Termin każdego meczu ustalacie z rywalem na #umawianie-terminów, a wynik trafia do drabinki.", bo: "BO3" },
+      { title: "Finał", text: "Jeden mecz o tytuł Mistrza PIG TOURNAMENT. Do dwóch wygranych map, z komentarzem na żywo, gdy komentatorzy są wolni.", bo: "BO3" }
     ],
     maps: MAP_POOL.slice(),
     teams: [
@@ -77,20 +77,17 @@
       { edition: "Edycja 01", date: "2027", team: "", players: "", mvp: "" }
     ],
     faq: [
-      { q: "Jak zgłosić drużynę do turnieju?", a: "Wejdź na nasz Discord (discord.gg/F2PPxBFXDT), otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Kapitan wybiera z listy 4 graczy (razem z nim jest 5) i 2 rezerwowych, podaje nazwę, tag i linki Steam. Bot sam sprawdzi konta FACEIT, unikalność graczy i nazwę, a admin zatwierdzi drużynę. Po akceptacji pojawi się ona na stronie i na kanale #lista-drużyn." },
-      { q: "Ile wynosi wpisowe?", a: "0 zł. Udział w turnieju jest darmowy." },
-      { q: "Kto może wziąć udział?", a: "Każdy, kto ma skład pięciu głównych zawodników (w tym kapitan) i opcjonalnie do dwóch rezerwowych. Każdy gracz i rezerwowy musi mieć konto FACEIT, min. 75 rozegranych meczów CS2 na FACEIT i maks. 7 LVL FACEIT. FACEIT Anti-Cheat jest obowiązkowy przed każdym meczem. Zabronione są duplikaty graczy, kont Steam i FACEIT między drużynami." },
-      { q: "Jakie są wymagania wobec drużyny?", a: "Skład 5+2 (5 podstawowych z kapitanem i do 2 rezerwowych), min. 75 meczów CS2 na FACEIT dla każdego gracza, maks. 7 LVL FACEIT (dotyczy też rezerwowych), obowiązkowy FACEIT Anti-Cheat przed każdym meczem, obowiązkowe logo drużyny oraz unikalne konta graczy, Steam i FACEIT. Osoby poniżej 18 lat grają za zgodą rodzica lub opiekuna." },
-      { q: "Jak przekazać wynik meczu?", a: "Wynik meczu rozegranego w Hubie FACEIT pojawia się automatycznie na Discordzie i na stronie turnieju. Jeśli wyniku nie ma lub drużyny się nie dopasowały, zgłoś to administracji na Discordzie. Termin meczu ustalacie z rywalami na Discordzie (komenda /termin-meczu)." },
-      { q: "Jak wygląda drabinka?", a: "Po zamknięciu zapisów robimy oficjalny live z losowania par. Pary od razu trafiają do drabinki. Turniej rozgrywamy w rundach tygodniowych: po losowaniu drużyny mają tydzień na ustalenie terminu i rozegranie meczu BO3. Po tygodniu startuje kolejna runda. Liczba rund zależy od liczby zgłoszonych drużyn." },
-      { q: "Ile czasu mam na rozegranie meczu?", a: "Po losowaniu pary macie tydzień (7 dni) na dogadanie terminu z rywalem na #umawianie-terminów i rozegranie meczu. Po tym czasie zaczyna się kolejna runda. Jeśli nie uda się wam zgrać w terminie, zgłoś to administracji na Discordzie." },
+      { q: "Jak przekazać wynik meczu?", a: "Wynik meczu w Hubie FACEIT pojawia się automatycznie na Discordzie i na stronie turnieju. Jeśli wyniku brakuje lub drużyny się nie dopasowały, zgłoś to administracji na Discordzie. Termin z rywalami ustalacie komendą /termin-meczu." },
+      { q: "Czy gracz może grać w dwóch drużynach?", a: "Nie. Jeden gracz, konto Steam i konto FACEIT mogą należeć tylko do jednej drużyny." },
+      { q: "Czy można zmienić skład po zatwierdzeniu?", a: "Zmiany w składzie lub dodanie rezerwowego po zatwierdzeniu drużyny wymagają zgody administracji." },
       { q: "Czy mogę grać z kamerą?", a: "Kamerka jest opcjonalna — możesz też przesłać własne zdjęcie, żeby stream wyglądał bardziej profesjonalnie. Osoby pełnoletnie decydują o swoim wizerunku samodzielnie. Osoby poniżej 18 lat potrzebują pisemnej zgody rodzica lub opiekuna: rodzic drukuje oświadczenie ze strony, podpisuje je odręcznie i wysyła zdjęcie telefonem. Zgodę można wycofać w każdej chwili." },
-      { q: "Czy mecze są streamowane?", a: "Nie wszystkie. Mecze transmitujemy na Twitchu i YouTube, gdy są wolni komentatorzy." },
-      { q: "Czy spóźnienie oznacza walkower?", a: "Tak. Niezgłoszone spóźnienie powyżej 15 minut oznacza walkower i wykluczenie z turnieju. Podczas gry cała drużyna musi być na swoim kanale głosowym na Discordzie." }
+      { q: "Czy mecze są streamowane?", a: "Nie wszystkie. Wybrane mecze komentujemy na Twitchu i YouTube, gdy są wolni komentatorzy." },
+      { q: "Czy spóźnienie oznacza walkower?", a: "Tak. Niezgłoszone spóźnienie powyżej 15 minut oznacza walkower i wykluczenie z turnieju. Podczas gry cała drużyna musi być na swoim kanale głosowym na Discordzie." },
+      { q: "Czy osoby niepełnoletnie mogą grać?", a: "Tak, za zgodą rodzica lub opiekuna prawnego. Wzór oświadczenia do druku znajdziesz w zakładce Zgoda rodzica." }
     ],
     signup: {
-      url: "https://discord.gg/F2PPxBFXDT", label: "Zapisz drużynę na Discordzie", note: "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie ma cię jeszcze na serwerze? Dołącz: discord.gg/F2PPxBFXDT",
-      lead: "Zgłoszenia przyjmujemy przez bota na Discordzie. Wejdź na kanał #zapisy i kliknij „Zarejestruj drużynę”. Bot poprowadzi cię przez wybór składu, dane drużyny, linki Steam i weryfikację FACEIT.",
+      url: "https://discord.gg/F2PPxBFXDT", label: "Zapisz drużynę na Discordzie", note: "Nie masz jeszcze konta na serwerze? Dołącz: discord.gg/F2PPxBFXDT",
+      lead: "Zgłoszenia przyjmujemy wyłącznie na Discordzie, na kanale #zapisy. Kapitan klika „Zarejestruj drużynę” i przechodzi przez kreator bota.",
       foot: "Gramy wesoło, ale fair. Szacunek dla rywali obowiązuje od pierwszej rundy."
     },
     live: {
@@ -187,10 +184,7 @@
     if (merged.maps.indexOf("Cache") === -1) merged.maps.push("Cache");
     merged.maps.sort(function (a, b) { return MAP_POOL.indexOf(a) - MAP_POOL.indexOf(b); });
     if (merged.notes && typeof merged.notes.maps === "string" && /^W puli jest \d+ map:/i.test(merged.notes.maps)) {
-      var names = merged.maps.slice();
-      var last = names.pop();
-      merged.notes.maps = "W puli jest " + (names.length + 1) + " map: " + names.join(", ") +
-        (last ? " i " + last : "") + ". Veto odbywa się przed każdym meczem.";
+      merged.notes.maps = DEFAULT_DATA.notes.maps;
     }
     if (Array.isArray(merged.info) && merged.info[3]) {
       if (!merged.info[3].title || /do uzupełnienia/i.test(merged.info[3].title)) merged.info[3].title = "Twitch i YouTube";
@@ -227,6 +221,15 @@
       swap(merged.sections.format, "desc",
         "Osiem drużyn i drabinka pucharowa: ćwierćfinały, półfinały i finał. Ćwierćfinały gramy do jednej wygranej mapy (BO1), półfinały i finał do dwóch (BO3). Przed każdym meczem veto map.",
         "Osiem drużyn i drabinka pucharowa: ćwierćfinały, półfinały i finał. Wszystkie mecze gramy do dwóch wygranych map (BO3). Przed każdym meczem veto map.");
+    }
+    if (Array.isArray(merged.format) && merged.format[1]) {
+      swap(merged.format[1], "title", "Półfinały", DEFAULT_DATA.format[1].title);
+      swap(merged.format[1], "text",
+        "Zwycięzcy pierwszych rund grają o miejsce w finale. Termin ustalacie z rywalem na #umawianie-terminów, a wynik trafia do drabinki.",
+        DEFAULT_DATA.format[1].text);
+      swap(merged.format[1], "text",
+        "Zwycięzcy grają dalej, aż zostaną dwie drużyny. Termin każdego meczu ustalacie z rywalem na #umawianie-terminów, a wynik trafia do drabinki.",
+        DEFAULT_DATA.format[1].text);
     }
     if (Array.isArray(merged.format) && merged.format[2]) {
       swap(merged.format[2], "text",
@@ -337,12 +340,6 @@
       merged.schedule = clone(DEFAULT_DATA.schedule);
     }
     if (/^2027-01-16T/.test(merged.startAt || "")) merged.startAt = "";
-    if (Array.isArray(merged.faq)) {
-      merged.faq.forEach(function (item) {
-        if (!item) return;
-        if (item.q === "Jak wygląda drabinka?" && !/tydzień|tygodniow/i.test(item.a || "")) item.a = DEFAULT_DATA.faq.filter(function (f) { return f.q === "Jak wygląda drabinka?"; })[0].a;
-      });
-    }
     if (merged.hero) {
       if (merged.hero.primary === "Zgłoś drużynę") merged.hero.primary = "Zapisz drużynę na Discordzie";
       merged.hero.primaryHref = "https://discord.gg/F2PPxBFXDT";
@@ -358,7 +355,6 @@
     if (Array.isArray(merged.faq)) {
       merged.faq.forEach(function (item) {
         if (!item) return;
-        if (item.q === "Kto może wziąć udział?") item.a = DEFAULT_DATA.faq[2].a;
         if (item.q === "Czy mogę grać z kamerą?") item.a = "Kamerka jest opcjonalna — możesz też przesłać własne zdjęcie, żeby stream wyglądał bardziej profesjonalnie. Osoby pełnoletnie decydują o swoim wizerunku samodzielnie. Osoby poniżej 18 lat potrzebują pisemnej zgody rodzica lub opiekuna: rodzic drukuje oświadczenie ze strony, podpisuje je odręcznie i wysyła zdjęcie telefonem. Zgodę można wycofać w każdej chwili.";
       });
     }
@@ -398,24 +394,65 @@
           item.a = "Skład 5+2 (5 podstawowych z kapitanem i do 2 rezerwowych), min. 75 meczów CS2 na FACEIT dla każdego gracza, maks. 7 LVL FACEIT (dotyczy też rezerwowych), obowiązkowy FACEIT Anti-Cheat przed każdym meczem, obowiązkowe logo drużyny oraz unikalne konta graczy, Steam i FACEIT. Osoby poniżej 18 lat grają za zgodą rodzica lub opiekuna.";
         }
       });
-      var extraFaq = [
-        { q: "Jakie są wymagania wobec drużyny?", a: "Skład 5+2 (5 podstawowych z kapitanem i do 2 rezerwowych), min. 75 meczów CS2 na FACEIT dla każdego gracza, maks. 7 LVL FACEIT (dotyczy też rezerwowych), obowiązkowy FACEIT Anti-Cheat przed każdym meczem, obowiązkowe logo drużyny oraz unikalne konta graczy, Steam i FACEIT. Osoby poniżej 18 lat grają za zgodą rodzica lub opiekuna." },
-        { q: "Jak wygląda drabinka?", a: "Po zamknięciu zapisów robimy oficjalny live z losowania par. Pary od razu trafiają do drabinki. Turniej rozgrywamy w rundach tygodniowych: po losowaniu drużyny mają tydzień na ustalenie terminu i rozegranie meczu BO3. Po tygodniu startuje kolejna runda. Liczba rund zależy od liczby zgłoszonych drużyn." },
-      { q: "Ile czasu mam na rozegranie meczu?", a: "Po losowaniu pary macie tydzień (7 dni) na dogadanie terminu z rywalem na #umawianie-terminów i rozegranie meczu. Po tym czasie zaczyna się kolejna runda. Jeśli nie uda się wam zgrać w terminie, zgłoś to administracji na Discordzie." },
-        { q: "Czy mogę grać z kamerą?", a: "Kamerka jest opcjonalna — możesz też przesłać własne zdjęcie, żeby stream wyglądał bardziej profesjonalnie. Osoby pełnoletnie decydują o swoim wizerunku samodzielnie. Osoby poniżej 18 lat potrzebują pisemnej zgody rodzica lub opiekuna: rodzic drukuje oświadczenie ze strony, podpisuje je odręcznie i wysyła zdjęcie telefonem. Zgodę można wycofać w każdej chwili." },
-        { q: "Czy mecze są streamowane?", a: "Nie wszystkie. Mecze transmitujemy na Twitchu i YouTube, gdy są wolni komentatorzy." },
-        { q: "Czy spóźnienie oznacza walkower?", a: "Tak. Niezgłoszone spóźnienie powyżej 15 minut oznacza walkower i wykluczenie z turnieju. Podczas gry cała drużyna musi być na swoim kanale głosowym na Discordzie." }
-      ];
-      extraFaq.forEach(function (extra) {
-        var has = merged.faq.some(function (item) { return item && item.q === extra.q; });
-        if (!has) merged.faq.push({ q: extra.q, a: extra.a });
+      var oldFaqQuestions = {
+        "Jak zgłosić drużynę do turnieju?": 1,
+        "Ile wynosi wpisowe?": 1,
+        "Kto może wziąć udział?": 1,
+        "Jakie są wymagania wobec drużyny?": 1,
+        "Jak wygląda drabinka?": 1,
+        "Ile czasu mam na rozegranie meczu?": 1
+      };
+      var customFaq = merged.faq.filter(function (item) {
+        return item && !oldFaqQuestions[String(item.q || "").trim()];
+      }).filter(function (item) {
+        return !DEFAULT_DATA.faq.some(function (d) { return d.q === item.q; });
       });
+      merged.faq = clone(DEFAULT_DATA.faq).concat(customFaq);
     }
     if (merged.live) {
       if (!merged.live.youtube || merged.live.youtube === "https://www.youtube.com/@PIGTOURNAMENT")
         merged.live.youtube = DEFAULT_DATA.live.youtube;
       if (!merged.live.instagram) merged.live.instagram = DEFAULT_DATA.live.instagram;
       if (!merged.live.tiktok) merged.live.tiktok = DEFAULT_DATA.live.tiktok;
+    }
+    swap(merged, "lead",
+      "PIG TOURNAMENT to turniej Counter-Strike 2. Gramy online w rundach tygodniowych — po losowaniu macie tydzień na ustalenie terminu i rozegranie meczu, a potem startuje kolejna runda. Liczba rund zależy od liczby zgłoszonych drużyn. Zgłoszenia i cała komunikacja są na naszym Discordzie. Zbierz pięciu graczy, wejdź do drabinki i powalcz o tytuł.",
+      DEFAULT_DATA.lead);
+    if (Array.isArray(merged.info)) {
+      swap(merged.info[0], "text", "Mecze 5 na 5 na serwerach turniejowych. Gramy online w rundach tygodniowych — po losowaniu macie tydzień na rozegranie meczu, potem kolejna runda. Terminy ustalacie z rywalami na Discordzie.", DEFAULT_DATA.info[0].text);
+      swap(merged.info[1], "text", "Drużyny grają 5 na 5: pięciu podstawowych zawodników (w tym kapitan) i do dwóch rezerwowych. Każdy gracz i rezerwowy musi mieć konto FACEIT, min. 75 rozegranych meczów CS2 i maks. 7 LVL FACEIT. Obowiązkowy FACEIT Anti-Cheat i unikalne konta.", DEFAULT_DATA.info[1].text);
+      swap(merged.info[2], "text", "Udział jest darmowy. Liczy się dobra gra, kultura i chęć do zabawy.", DEFAULT_DATA.info[2].text);
+      swap(merged.info[3], "text", "Zgłoszenia i komunikacja są na Discordzie. Wybrane mecze komentujemy na żywo na Twitchu i YouTube, gdy są wolni komentatorzy.", DEFAULT_DATA.info[3].text);
+    }
+    if (merged.sections) {
+      if (merged.sections.schedule) {
+        swap(merged.sections.schedule, "label", "Przebieg turnieju", DEFAULT_DATA.sections.schedule.label);
+        swap(merged.sections.schedule, "title", "Harmonogram", DEFAULT_DATA.sections.schedule.title);
+        swap(merged.sections.schedule, "desc", "Każda runda trwa tydzień. Po losowaniu par macie 7 dni na ustalenie terminu z rywalem i rozegranie meczu BO3. Po tym czasie startuje kolejna runda. Liczba rund zależy od liczby zgłoszonych drużyn.", DEFAULT_DATA.sections.schedule.desc);
+      }
+      if (merged.sections.format) {
+        swap(merged.sections.format, "desc", "Drabinka pucharowa: pierwsze rundy, półfinały i finał — liczba rund zależy od liczby zgłoszonych drużyn. Każda runda trwa tydzień: macie 7 dni na ustalenie terminu i rozegranie meczu BO3. Przed każdym meczem veto map.", DEFAULT_DATA.sections.format.desc);
+        swap(merged.sections.format, "desc", "Drabinka pucharowa: wygrywasz — awansujesz, przegrywasz — odpadasz. Wszystkie mecze to BO3 z veto map. Liczba rund zależy od liczby zgłoszonych drużyn.", DEFAULT_DATA.sections.format.desc);
+        swap(merged.sections.format, "desc", "Drabinka pucharowa: wygrywasz — awansujesz, przegrywasz — odpadasz. Wszystkie mecze to BO3 z veto map. Liczba rund zależy od liczby zgłoszonych drużyn: im więcej drużyn, tym więcej rund przed finałem.", DEFAULT_DATA.sections.format.desc);
+      }
+      if (merged.sections.faq) swap(merged.sections.faq, "desc", "Najważniejsze pytania o zapisy, wpisowe i przebieg turnieju. Więcej znajdziesz na Discordzie na kanale #regulamin.", DEFAULT_DATA.sections.faq.desc);
+      if (merged.sections.teams) swap(merged.sections.teams, "desc", "Zgłoszenia przez bota na Discordzie trafiają na listę po weryfikacji i zatwierdzeniu przez admina. Liczba drużyn zależy od zgłoszeń.", DEFAULT_DATA.sections.teams.desc);
+      if (merged.sections.signup) swap(merged.sections.signup, "title", "Zbierz skład i wejdź do gry", DEFAULT_DATA.sections.signup.title);
+    }
+    if (merged.notes) {
+      swap(merged.notes, "schedule", "Terminy meczów ustalacie na kanale #umawianie-terminów, a aktualny harmonogram rund znajdziesz na kanałach #ogłoszenia i #drabinka na Discordzie.", DEFAULT_DATA.notes.schedule);
+      swap(merged.notes, "teams", "Zgłoszenia: przycisk „Zarejestruj drużynę” na kanale #zapisy — wymagane: min. 75 meczów CS2 na FACEIT, maks. 7 LVL FACEIT (także rezerwowi), FACEIT Anti-Cheat, logo drużyny i akceptacja admina.", DEFAULT_DATA.notes.teams);
+      swap(merged.notes, "bracket", "Drabinka powstaje po losowaniu par na oficjalnym live. Wyniki i zmiany śledź na kanale #drabinka.", DEFAULT_DATA.notes.bracket);
+      if (/^W puli jest \d+ map:/i.test(merged.notes.maps || "")) merged.notes.maps = DEFAULT_DATA.notes.maps;
+    }
+    if (Array.isArray(merged.format)) {
+      swap(merged.format[0], "text", "Każda runda trwa tydzień. W tym czasie ustalacie termin z rywalem i gracie mecz BO3 — wygrywasz i idziesz dalej. Liczba rund zależy od liczby zgłoszonych drużyn.", DEFAULT_DATA.format[0].text);
+      swap(merged.format[1], "text", "Zwycięzcy ćwierćfinałów grają o miejsce w finale. Mecz do dwóch wygranych map.", DEFAULT_DATA.format[1].text);
+      swap(merged.format[2], "text", "Jeden mecz, tytuł PIG TOURNAMENT i miejsce w historii. Do dwóch wygranych map, z komentarzem na żywo, jeśli komentatorzy są wolni.", DEFAULT_DATA.format[2].text);
+    }
+    if (merged.signup) {
+      swap(merged.signup, "lead", "Zgłoszenia przyjmujemy przez bota na Discordzie. Wejdź na kanał #zapisy i kliknij „Zarejestruj drużynę”. Bot poprowadzi cię przez wybór składu, dane drużyny, linki Steam i weryfikację FACEIT.", DEFAULT_DATA.signup.lead);
+      swap(merged.signup, "note", "Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie ma cię jeszcze na serwerze? Dołącz: discord.gg/F2PPxBFXDT", DEFAULT_DATA.signup.note);
     }
     merged = mapStrings(merged, function (s) {
       return s
@@ -629,9 +666,11 @@
       return res.json();
     }).then(function (rows) {
       if (!rows || !rows.length || !rows[0] || !rows[0].data) { saveCloud(); return; }
-      data = normalizeData(merge(clone(DEFAULT_DATA), rows[0].data));
+      var next = normalizeData(merge(clone(DEFAULT_DATA), rows[0].data));
+      var changed = JSON.stringify(next) !== JSON.stringify(data);
+      data = next;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) { /* brak miejsca */ }
-      applyAll();
+      if (changed) applyAll();
       if (auth && admin && !admin.hidden) buildPanel();
       setCloudStatus("Wczytano z chmury");
     }).catch(function () {
@@ -737,6 +776,7 @@
         cloudTeams = nextTeams;
         renderTeams();
         if (cloudMatchesLoaded) renderSchedule();
+        if (admin && !admin.hidden && activeTab === "bot") buildPanel();
       }
     }).catch(function () {
       var wasLoaded = cloudTeamsLoaded;
@@ -756,9 +796,9 @@
       });
     }
     Promise.all([
-      get(cloudUrl + "/rest/v1/matches?select=id,team1_id,team2_id,round_label,scheduled_at,scheduled_label,status,note&status=eq.approved&order=scheduled_at.asc"),
-      get(cloudUrl + "/rest/v1/match_results?select=match_id,team1_id,team2_id,winner_team_id,score1,score2,map_name,faceit_url,created_at&order=created_at.desc&limit=20"),
-      get(cloudUrl + "/rest/v1/teams?select=id,name,tag&limit=1000")
+      get(cloudUrl + "/rest/v1/matches?select=id,team1_id,team2_id,round_label,scheduled_at,scheduled_label,status,note&status=in.(pairing,pending,approved,finished)&order=scheduled_at.asc"),
+      get(cloudUrl + "/rest/v1/match_results?select=match_id,team1_id,team2_id,winner_team_id,score1,score2,map_name,faceit_url,created_at&order=created_at.desc&limit=3"),
+      get(cloudUrl + "/rest/v1/teams?select=id,name,tag&status=eq.approved&limit=1000")
     ]).then(function (out) {
       var matches = Array.isArray(out[0]) ? out[0] : [];
       var results = Array.isArray(out[1]) ? out[1] : [];
@@ -772,9 +812,16 @@
       cloudTeamNames = lookup;
       var now = Date.now();
       matches = matches.filter(function (m) {
+        if (!m || m.status === "rejected") return false;
+        if (m.team1_id === null || m.team1_id === undefined || !lookup[String(m.team1_id)]) return false;
+        if (m.team2_id !== null && m.team2_id !== undefined && !lookup[String(m.team2_id)]) return false;
         if (!m.scheduled_at) return true;
         var t = Date.parse(m.scheduled_at);
         return isNaN(t) || t >= now - 6 * 3600 * 1000;
+      });
+      results = results.filter(function (r) {
+        if (!r || r.team1_id === null || r.team1_id === undefined || r.team2_id === null || r.team2_id === undefined) return false;
+        return !!lookup[String(r.team1_id)] && !!lookup[String(r.team2_id)];
       });
       matches.sort(function (a, b) {
         var ta = a.scheduled_at ? Date.parse(a.scheduled_at) : Infinity;
@@ -797,6 +844,146 @@
       cloudMatchesLoaded = true;
       cloudMatchesError = true;
       if (!wasLoaded) renderSchedule();
+    });
+  }
+
+  /* Bot Discord — wysyłka zadań przez bezpieczną Edge Function bot-command */
+  var botState = { busy: false, id: null, action: "", status: "", error: "", processedAt: "" };
+  var botPollTimer = null;
+
+  function botStatusLabel(status) {
+    if (status === "pending") return "Oczekuje w kolejce";
+    if (status === "processing") return "Bot przetwarza";
+    if (status === "done") return "Gotowe";
+    if (status === "error") return "Błąd";
+    return status || "—";
+  }
+
+  function updateBotStatusUI() {
+    var box = document.getElementById("bot-status");
+    if (!box) return;
+    box.innerHTML = "";
+    if (botState.busy) {
+      box.appendChild(el("p", "bot-status-line", "Wysyłanie zadania do bota…"));
+      return;
+    }
+    if (botState.id === null && !botState.error) {
+      box.appendChild(el("p", "bot-status-hint", "Brak wysłanych zadań."));
+      return;
+    }
+    if (botState.id !== null) {
+      var line = el("p", "bot-status-line");
+      line.appendChild(el("b", null, "Zadanie #" + botState.id + " (" + botState.action + "): "));
+      line.appendChild(document.createTextNode(botStatusLabel(botState.status)));
+      box.appendChild(line);
+      if (botState.status === "error" && botState.error) {
+        box.appendChild(el("p", "bot-status-error", botState.error));
+      } else if (botState.status === "done" && botState.processedAt) {
+        box.appendChild(el("p", "bot-status-hint", "Wykonano: " + botState.processedAt));
+      }
+    } else if (botState.error) {
+      box.appendChild(el("p", "bot-status-error", botState.error));
+    }
+  }
+
+  function updateBotButtonState() {
+    var btn = document.getElementById("bot-send");
+    if (!btn) return;
+    btn.disabled = botState.busy;
+    btn.textContent = botState.busy ? "Wysyłanie…" : "Wyślij do bota Discord";
+  }
+
+  function botEdgeCall(method, query, body) {
+    if (!cloudReady) return Promise.reject(new Error("Brak konfiguracji Supabase."));
+    var url = cloudUrl + "/functions/v1/bot-command" + (query || "");
+    var opts = {
+      method: method,
+      headers: cloudHeaders({ "Content-Type": "application/json" }),
+      cache: "no-store"
+    };
+    if (body !== undefined) opts.body = JSON.stringify(body);
+    return ensureSession().then(function (ok) {
+      if (!ok) throw new Error("Sesja wygasła — zaloguj się ponownie.");
+      return fetch(url, opts).then(function (res) {
+        if (res.status !== 401) return res;
+        return refreshSession().then(function (refreshed) {
+          if (!refreshed) throw new Error("Sesja wygasła — zaloguj się ponownie.");
+          opts.headers = cloudHeaders({ "Content-Type": "application/json" });
+          return fetch(url, opts);
+        });
+      });
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (json) {
+        if (!res.ok) {
+          var msg = (json && (json.error || json.message)) || ("Błąd serwera (" + res.status + ")");
+          if (res.status === 404) msg = "Edge Function bot-command nie jest wdrożona w Supabase.";
+          throw new Error(msg);
+        }
+        return json;
+      });
+    });
+  }
+
+  function stopBotPolling() {
+    clearTimeout(botPollTimer);
+    botPollTimer = null;
+  }
+
+  function startBotPolling(id) {
+    stopBotPolling();
+    var tries = 0;
+    function poll() {
+      botEdgeCall("GET", "?id=" + encodeURIComponent(String(id))).then(function (json) {
+        var cmd = json && json.command ? json.command : null;
+        if (!cmd) return;
+        botState.status = cmd.status || botState.status;
+        botState.error = cmd.error || "";
+        botState.processedAt = cmd.processed_at || "";
+        updateBotStatusUI();
+        if (botState.status === "done" || botState.status === "error") {
+          stopBotPolling();
+          return;
+        }
+        tries++;
+        if (tries < 60) botPollTimer = setTimeout(poll, 2000);
+      }).catch(function () {
+        tries++;
+        if (tries < 60) botPollTimer = setTimeout(poll, 4000);
+      });
+    }
+    botPollTimer = setTimeout(poll, 1500);
+  }
+
+  function sendBotCommand(action, payload) {
+    if (botState.busy) return Promise.reject(new Error("Trwa wysyłanie poprzedniego zadania."));
+    stopBotPolling();
+    botState.busy = true;
+    botState.id = null;
+    botState.action = action;
+    botState.status = "";
+    botState.error = "";
+    botState.processedAt = "";
+    updateBotStatusUI();
+    updateBotButtonState();
+    return botEdgeCall("POST", "", { action: action, payload: payload || {} }).then(function (json) {
+      botState.busy = false;
+      var cmd = json && json.command ? json.command : {};
+      botState.id = cmd.id !== null && cmd.id !== undefined ? cmd.id : null;
+      botState.status = cmd.status || "pending";
+      botState.error = cmd.error || "";
+      botState.processedAt = cmd.processed_at || "";
+      updateBotStatusUI();
+      updateBotButtonState();
+      toast("Zadanie wysłane do bota Discord");
+      if (botState.id !== null) startBotPolling(botState.id);
+      return cmd;
+    }).catch(function (err) {
+      botState.busy = false;
+      botState.error = (err && err.message) || "Nie udało się wysłać zadania.";
+      updateBotStatusUI();
+      updateBotButtonState();
+      toast(botState.error);
+      throw err;
     });
   }
 
@@ -905,11 +1092,19 @@
       return;
     }
     if (upBox) {
-      if (!cloudMatches.length) {
-        empty(upBox, "Brak zaplanowanych meczów. Pary pojawią się tu po zatwierdzeniu terminu.");
+      var resultIds = {};
+      cloudResults.forEach(function (r) {
+        if (r && r.match_id !== null && r.match_id !== undefined) resultIds[String(r.match_id)] = true;
+      });
+      var upcoming = cloudMatches.filter(function (m) {
+        return m && m.status !== "finished" && !resultIds[String(m.id)];
+      }).slice(0, 3);
+      if (!upcoming.length) {
+        empty(upBox, "Brak zaplanowanych meczów. Pary pojawią się tu po wylosowaniu i zatwierdzeniu terminu.");
       } else {
         upBox.innerHTML = "";
-        cloudMatches.forEach(function (m) {
+        var statusLabels = { pairing: "Pary wylosowane", pending: "Oczekuje na zatwierdzenie", approved: "Termin zatwierdzony" };
+        upcoming.forEach(function (m) {
           var row = document.createElement("article");
           row.className = "match-row";
           var meta = document.createElement("div");
@@ -919,6 +1114,12 @@
             rl.className = "match-round";
             rl.textContent = m.round_label;
             meta.appendChild(rl);
+          }
+          if (m.status && statusLabels[m.status]) {
+            var st = document.createElement("span");
+            st.className = "match-status";
+            st.textContent = statusLabels[m.status];
+            meta.appendChild(st);
           }
           var when = document.createElement("span");
           when.className = "match-time";
@@ -955,7 +1156,7 @@
         empty(resBox, "Brak rozegranych meczów. Wyniki pojawią się tutaj automatycznie.");
       } else {
         resBox.innerHTML = "";
-        cloudResults.forEach(function (r) {
+        cloudResults.slice(0, 3).forEach(function (r) {
           var row = document.createElement("article");
           row.className = "match-row match-row--result";
           var meta = document.createElement("div");
@@ -979,6 +1180,9 @@
           var sides = document.createElement("div");
           sides.className = "match-sides";
           var id1 = String(r.team1_id), id2 = String(r.team2_id), win = r.winner_team_id === null || r.winner_team_id === undefined ? "" : String(r.winner_team_id);
+          if (!win && r.score1 !== null && r.score1 !== undefined && r.score2 !== null && r.score2 !== undefined && Number(r.score1) !== Number(r.score2)) {
+            win = Number(r.score1) > Number(r.score2) ? id1 : id2;
+          }
           var n1 = document.createElement("span");
           n1.className = "match-team" + (win && win === id1 ? " is-winner" : "");
           n1.textContent = teamDisplay(byId, r.team1_id);
@@ -1329,7 +1533,10 @@
           h.title = on ? "Ukryj skład" : "Pokaż skład";
         }
         var b = cards[i].querySelector(".team-card-body");
-        if (b) b.setAttribute("aria-hidden", on ? "false" : "true");
+        if (b) {
+          b.hidden = !on;
+          b.setAttribute("aria-hidden", on ? "false" : "true");
+        }
       }
     }
     head.addEventListener("click", toggle);
@@ -1344,6 +1551,7 @@
     var body = document.createElement("div");
     body.className = "team-card-body";
     body.id = bodyId;
+    body.hidden = !isOpen;
     body.setAttribute("aria-hidden", isOpen ? "false" : "true");
     var inner = document.createElement("div");
     inner.className = "team-card-body-in";
@@ -1712,20 +1920,105 @@
     var nw = img.naturalWidth || 0;
     var nh = img.naturalHeight || 0;
     if (nw > 0 && nh > 0) {
-      img.style.width = Math.max(1, Math.round(size * (nw / nh))) + "px";
-      img.style.height = "auto";
-      img.style.maxHeight = size + "px";
+      var box = img.closest ? img.closest(".sponsor-logos") : null;
+      var avail = box && box.clientWidth ? box.clientWidth : 520;
+      var w = Math.min(520, Math.max(1, Math.round(size * (nw / nh))), Math.max(40, avail));
+      var h = Math.max(1, Math.round(w * nh / nw));
+      img.style.width = w + "px";
+      img.style.height = h + "px";
     } else {
+      img.style.width = "";
       img.style.height = size + "px";
     }
+  }
+
+  var sponsorNodes = [];
+
+  function buildSponsorNode(item) {
+    var size = Math.max(16, Math.min(280, Number(item.size) || 40));
+    var name = String(item.name || "").trim();
+    var logo = String(item.logo || "").trim();
+    var node;
+    if (/^(data:image\/|https?:\/\/)/i.test(logo)) {
+      node = el("span", "sponsor-logo sponsor-logo--img");
+      var img = document.createElement("img");
+      img.alt = name || "Logo sponsora";
+      img.decoding = "async";
+      img.setAttribute("data-size", String(size));
+      img.style.height = size + "px";
+      if (/^https:\/\/[a-z0-9-]+\.supabase\.co\//i.test(logo)) img.crossOrigin = "anonymous";
+      img.addEventListener("load", function () {
+        applySponsorImgSize(img, size);
+        if (img.getAttribute("data-trim") === "1") return;
+        img.setAttribute("data-trim", "1");
+        if (/^data:image\/svg\+xml/i.test(logo)) return;
+        try {
+          var dpr = Math.min(3, window.devicePixelRatio || 1);
+          var canvas = trimLogoCanvas(img, 1400, 560);
+          var shownW = Math.min(520, size * (canvas.width / Math.max(1, canvas.height)));
+          var needW = Math.round(shownW * dpr);
+          var nw = canvas.width;
+          var didCrop = canvas.width !== (img.naturalWidth || canvas.width) || canvas.height !== (img.naturalHeight || canvas.height);
+          var didUpscale = false;
+          if (nw > 0 && needW > nw * 1.02) {
+            var f = Math.min(8, needW / nw);
+            var dw = Math.min(1800, Math.round(nw * f));
+            var dh = Math.min(1800, Math.max(1, Math.round(canvas.height * f)));
+            if (dw * dh <= 3000000) {
+              canvas = upscaleCanvas(canvas, dw, dh);
+              didUpscale = true;
+            }
+          }
+          if (!didCrop && !didUpscale) return;
+          var ck = logo + "|" + canvas.width + "x" + canvas.height;
+          var trimmed = sponsorTrimCache[ck];
+          if (!trimmed) {
+            trimmed = logoDataUrl(canvas);
+            sponsorTrimCache[ck] = trimmed;
+          }
+          if (trimmed && trimmed !== img.src) {
+            img.setAttribute("data-original", logo);
+            img.src = trimmed;
+          }
+        } catch (e) { /* bez przycinania */ }
+      });
+      img.addEventListener("error", function () {
+        var original = img.getAttribute("data-original");
+        if (original && img.getAttribute("src") !== original) {
+          img.removeAttribute("data-original");
+          img.src = original;
+          return;
+        }
+        var fb = el("span", "sponsor-logo", name || "Logo");
+        fb.style.height = Math.max(36, size) + "px";
+        if (node.parentNode) node.parentNode.replaceChild(fb, node);
+      });
+      img.src = logo;
+      node.appendChild(img);
+    } else {
+      node = el("span", "sponsor-logo", name || "Logo");
+    }
+    return node;
+  }
+
+  function setSponsorLink(a, item, href) {
+    var name = String(item.name || "").trim();
+    a.className = "sponsor-link";
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.title = (name ? name + " — " : "") + href.replace(/^mailto:/i, "");
+    a.setAttribute("aria-label", name ? "Sponsor: " + name : "Otwórz stronę sponsora");
   }
 
   function renderSponsors() {
     var box = document.getElementById("sponsor-logos");
     if (!box) return;
-    box.innerHTML = "";
     var list = Array.isArray(data.sponsors) ? data.sponsors : [];
     if (!list.length) {
+      box.innerHTML = "";
+      box.removeAttribute("data-sig");
+      sponsorNodes = [];
       var emptyA = document.createElement("a");
       emptyA.className = "sponsor-link";
       emptyA.href = safeHref(data.signup && data.signup.url) || "https://discord.gg/F2PPxBFXDT";
@@ -1736,72 +2029,31 @@
       box.appendChild(emptyA);
       return;
     }
-    list.forEach(function (item) {
-      var size = Math.max(16, Math.min(280, Number(item.size) || 40));
-      var name = String(item.name || "").trim();
-      var logo = String(item.logo || "").trim();
-      var node;
-      if (/^(data:image\/|https?:\/\/)/i.test(logo)) {
-        node = el("span", "sponsor-logo sponsor-logo--img");
-        var img = document.createElement("img");
-        img.alt = name || "Logo sponsora";
-        img.style.height = size + "px";
-        img.decoding = "async";
-        if (/^https:\/\/[a-z0-9-]+\.supabase\.co\//i.test(logo)) img.crossOrigin = "anonymous";
-        img.addEventListener("load", function () {
-          applySponsorImgSize(img, size);
-          if (img.getAttribute("data-trim") === "1") return;
-          img.setAttribute("data-trim", "1");
-          if (/^data:image\/svg\+xml/i.test(logo)) return;
-          try {
-            var dpr = Math.min(3, window.devicePixelRatio || 1);
-            var canvas = trimLogoCanvas(img, 1400, 560);
-            var shownW = Math.min(520, size * (canvas.width / Math.max(1, canvas.height)));
-            var needW = Math.round(shownW * dpr);
-            var nw = canvas.width;
-            var didCrop = canvas.width !== (img.naturalWidth || canvas.width) || canvas.height !== (img.naturalHeight || canvas.height);
-            var didUpscale = false;
-            if (nw > 0 && needW > nw * 1.02) {
-              var f = Math.min(8, needW / nw);
-              var dw = Math.min(1800, Math.round(nw * f));
-              var dh = Math.min(1800, Math.max(1, Math.round(canvas.height * f)));
-              if (dw * dh <= 3000000) {
-                canvas = upscaleCanvas(canvas, dw, dh);
-                didUpscale = true;
-              }
-            }
-            if (!didCrop && !didUpscale) return;
-            var ck = logo + "|" + canvas.width + "x" + canvas.height;
-            var trimmed = sponsorTrimCache[ck];
-            if (!trimmed) {
-              trimmed = logoDataUrl(canvas);
-              sponsorTrimCache[ck] = trimmed;
-            }
-            if (trimmed && trimmed !== img.src) img.src = trimmed;
-          } catch (e) { /* bez przycinania */ }
-        });
-        img.addEventListener("error", function () {
-          var fb = el("span", "sponsor-logo", name || "Logo");
-          fb.style.height = Math.max(36, size) + "px";
-          if (node.parentNode) node.parentNode.replaceChild(fb, node);
-        });
-        img.src = logo;
-        node.appendChild(img);
-      } else {
-        node = el("span", "sponsor-logo", name || "Logo");
-      }
+    var sig = list.map(function (item) {
+      return [item.name || "", item.logo || "", item.size || ""].join("~");
+    }).join("\n");
+    if (box.getAttribute("data-sig") !== sig || sponsorNodes.length !== list.length) {
+      box.innerHTML = "";
+      box.setAttribute("data-sig", sig);
+      sponsorNodes = list.map(buildSponsorNode);
+    }
+    list.forEach(function (item, i) {
+      var node = sponsorNodes[i];
       var href = sponsorHref(item.url);
+      var cur = box.children[i] || null;
       if (href) {
-        var a = document.createElement("a");
-        a.className = "sponsor-link";
-        a.href = href;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.title = (name ? name + " — " : "") + href.replace(/^mailto:/i, "");
-        a.setAttribute("aria-label", name ? "Sponsor: " + name : "Otwórz stronę sponsora");
-        a.appendChild(node);
-        box.appendChild(a);
-      } else {
+        if (cur && cur.tagName === "A") {
+          setSponsorLink(cur, item, href);
+        } else {
+          var a = document.createElement("a");
+          setSponsorLink(a, item, href);
+          a.appendChild(node);
+          if (cur && cur.parentNode === box) box.replaceChild(a, cur);
+          else box.insertBefore(a, box.children[i] || null);
+        }
+      } else if (cur && cur !== node) {
+        box.replaceChild(node, cur);
+      } else if (!cur) {
         box.appendChild(node);
       }
     });
@@ -1943,7 +2195,7 @@
     var g = el("div", "af-grid");
     g.appendChild(field("Etykieta nad logo", "badge", "text"));
     g.appendChild(field("Format", "facts.format", "text"));
-    g.appendChild(field("Data / czas trwania", "facts.date", "text"));
+    g.appendChild(field("Rundy / data", "facts.date", "text"));
     g.appendChild(field("Terminy", "facts.start", "text"));
     g.appendChild(field("Drużyny", "facts.places", "text"));
     g.appendChild(field("Odliczanie (opcjonalnie)", "startAt", "datetime"));
@@ -1974,27 +2226,6 @@
     var total = parts ? Number(parts[1]) * 60 + Number(parts[2]) + minutes : 18 * 60 + minutes;
     total = ((total % 1440) + 1440) % 1440;
     return String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
-  }
-
-  function buildSchedule(sec) {
-    sec.appendChild(groupHead("Harmonogram", "Etapy turnieju — dodaj, usuń lub zmień opis. Każda runda trwa tydzień."));
-    var tools = el("div", "admin-tools");
-    tools.appendChild(toolButton("Uzupełnij etykiety etapów", function () {
-      data.schedule.forEach(function (row, i) { row.time = "Etap " + (i + 1); });
-      structChange();
-      toast("Etykiety etapów uzupełnione");
-    }));
-    sec.appendChild(tools);
-    sec.appendChild(repeatList("schedule", function (box, i) {
-      var g = el("div", "af-grid");
-      g.appendChild(field("Etap", "schedule." + i + ".time", "text"));
-      g.appendChild(field("Etykieta", "schedule." + i + ".tag", "text"));
-      g.appendChild(wide(field("Nazwa", "schedule." + i + ".title", "text")));
-      g.appendChild(wide(field("Opis", "schedule." + i + ".text", "area")));
-      box.appendChild(g);
-    }, function () {
-      return { time: "Etap", title: "Nowy etap", text: "", tag: "Mecze" };
-    }, "+ Dodaj etap"));
   }
 
   function buildFormat(sec) {
@@ -2033,6 +2264,145 @@
       : (cloudTeamsError
         ? "Nie udało się wczytać drużyn z bazy. Odśwież stronę za chwilę."
         : "Zatwierdzonych drużyn: " + count + ". Strona jest tylko do odczytu — drużyny dodaje i zatwierdza bot na Discordzie.")));
+  }
+
+  function botTeamSelect(id) {
+    var wrap = el("label", "af");
+    wrap.appendChild(el("span", "af-label", id === "bot-team1" ? "Drużyna 1" : (id === "bot-team2" ? "Drużyna 2" : "Drużyna do usunięcia")));
+    var sel = el("select");
+    sel.id = id;
+    var teams = displayTeams().filter(function (t) { return t && t.id !== null && t.id !== undefined; });
+    if (!teams.length) {
+      var empty = el("option", null, cloudTeamsLoaded ? "Brak zatwierdzonych drużyn" : "Wczytywanie drużyn…");
+      empty.value = "";
+      sel.appendChild(empty);
+    } else {
+      teams.forEach(function (t) {
+        var opt = el("option", null, (t.tag ? "[" + t.tag + "] " : "") + t.name + " (#" + t.id + ")");
+        opt.value = String(t.id);
+        sel.appendChild(opt);
+      });
+    }
+    wrap.appendChild(sel);
+    return wrap;
+  }
+
+  function buildBot(sec) {
+    sec.appendChild(groupHead("Bot Discord", "Wyślij zadanie do bota. Zadanie trafia do kolejki bot_commands przez zabezpieczoną Edge Function — klucz service_role nigdy nie opuszcza serwera."));
+
+    var actionWrap = el("label", "af");
+    actionWrap.appendChild(el("span", "af-label", "Akcja"));
+    var actionSel = el("select");
+    actionSel.id = "bot-action";
+    [
+      ["sync_teams", "Pełna synchronizacja drużyn (sync_teams)"],
+      ["refresh_bracket", "Odśwież wiadomość #drabinka (refresh_bracket)"],
+      ["create_pairing", "Utwórz parę meczową i kanał (create_pairing)"],
+      ["delete_team", "Usuń drużynę z Discorda i bazy (delete_team)"],
+      ["announce_message", "Wyślij ogłoszenie / embed (announce_message)"]
+    ].forEach(function (pair) {
+      var opt = el("option", null, pair[1]);
+      opt.value = pair[0];
+      actionSel.appendChild(opt);
+    });
+    actionWrap.appendChild(actionSel);
+    sec.appendChild(actionWrap);
+
+    var pairingFields = el("div", "af-grid");
+    pairingFields.appendChild(botTeamSelect("bot-team1"));
+    pairingFields.appendChild(botTeamSelect("bot-team2"));
+    var roundWrap = el("label", "af af--wide");
+    roundWrap.appendChild(el("span", "af-label", "Nazwa rundy (round_label)"));
+    var roundInput = el("input");
+    roundInput.type = "text";
+    roundInput.id = "bot-round-label";
+    roundInput.value = "Ćwierćfinał";
+    roundInput.maxLength = 60;
+    roundWrap.appendChild(roundInput);
+    pairingFields.appendChild(roundWrap);
+    sec.appendChild(pairingFields);
+
+    var deleteFields = el("div", "af-grid");
+    deleteFields.appendChild(botTeamSelect("bot-delete-team"));
+    sec.appendChild(deleteFields);
+
+    var announceFields = el("div", "af-grid");
+    var channelWrap = el("label", "af");
+    channelWrap.appendChild(el("span", "af-label", "Kanał"));
+    var channelSel = el("select");
+    channelSel.id = "bot-channel";
+    [["wyniki", "#wyniki"], ["terminy", "#terminy"], ["zmiany", "#zmiany"]].forEach(function (pair) {
+      var opt = el("option", null, pair[1]);
+      opt.value = pair[0];
+      channelSel.appendChild(opt);
+    });
+    channelWrap.appendChild(channelSel);
+    announceFields.appendChild(channelWrap);
+    var titleWrap = el("label", "af");
+    titleWrap.appendChild(el("span", "af-label", "Tytuł"));
+    var titleInput = el("input");
+    titleInput.type = "text";
+    titleInput.id = "bot-title";
+    titleInput.maxLength = 200;
+    titleWrap.appendChild(titleInput);
+    announceFields.appendChild(titleWrap);
+    var descWrap = el("label", "af af--wide");
+    descWrap.appendChild(el("span", "af-label", "Treść ogłoszenia"));
+    var descInput = el("textarea");
+    descInput.id = "bot-description";
+    descInput.rows = 4;
+    descWrap.appendChild(descInput);
+    announceFields.appendChild(descWrap);
+    sec.appendChild(announceFields);
+
+    function syncBotFields() {
+      var a = actionSel.value;
+      pairingFields.hidden = a !== "create_pairing";
+      deleteFields.hidden = a !== "delete_team";
+      announceFields.hidden = a !== "announce_message";
+    }
+    actionSel.addEventListener("change", syncBotFields);
+    syncBotFields();
+
+    var tools = el("div", "admin-tools");
+    var sendBtn = el("button", "admin-btn admin-btn--primary", "Wyślij do bota Discord");
+    sendBtn.type = "button";
+    sendBtn.id = "bot-send";
+    tools.appendChild(sendBtn);
+    sec.appendChild(tools);
+
+    sendBtn.addEventListener("click", function () {
+      if (botState.busy) return;
+      var action = actionSel.value;
+      var payload = {};
+      if (action === "create_pairing") {
+        var t1 = Number(document.getElementById("bot-team1").value);
+        var t2 = Number(document.getElementById("bot-team2").value);
+        var label = String(document.getElementById("bot-round-label").value || "").trim();
+        if (!t1 || !t2) { toast("Wybierz obie zatwierdzone drużyny"); return; }
+        if (t1 === t2) { toast("Drużyna nie może grać sama ze sobą"); return; }
+        if (!label) { toast("Podaj nazwę rundy"); return; }
+        payload = { team1_id: t1, team2_id: t2, round_label: label };
+      } else if (action === "delete_team") {
+        var tid = Number(document.getElementById("bot-delete-team").value);
+        if (!tid) { toast("Wybierz drużynę do usunięcia"); return; }
+        if (!confirm("Usunąć drużynę #" + tid + " z Discorda i bazy? Tej operacji nie można cofnąć.")) return;
+        payload = { team_id: tid };
+      } else if (action === "announce_message") {
+        var channel = document.getElementById("bot-channel").value;
+        var title = String(document.getElementById("bot-title").value || "").trim();
+        var description = String(document.getElementById("bot-description").value || "").trim();
+        if (!title || !description) { toast("Podaj tytuł i treść ogłoszenia"); return; }
+        payload = { channel: channel, title: title, description: description };
+      }
+      sendBotCommand(action, payload).catch(function () { /* błąd pokazany w statusie i toast */ });
+    });
+
+    var statusBox = el("div", "bot-status");
+    statusBox.id = "bot-status";
+    sec.appendChild(statusBox);
+    updateBotStatusUI();
+    updateBotButtonState();
   }
 
   function buildBracket(sec) {
@@ -2246,7 +2616,7 @@
   function buildSections(sec) {
     sec.appendChild(groupHead("Nagłówki sekcji", "Etykieta, tytuł i opis każdej sekcji strony."));
     [
-      ["schedule", "Harmonogram"],
+      ["schedule", "Mecze i wyniki"],
       ["format", "Format"],
       ["teams", "Drużyny"],
       ["prizes", "Nagrody"],
@@ -2261,9 +2631,9 @@
       sec.appendChild(g);
     });
 
-    sec.appendChild(groupHead("Dopiski pod sekcjami", "Małe notki pod harmonogramem, mapami, drużynami i drabinką."));
+    sec.appendChild(groupHead("Dopiski pod sekcjami", "Małe notki pod sekcją Mecze i wyniki, mapami i drużynami."));
     var n = el("div", "af-grid");
-    n.appendChild(wide(field("Notka pod harmonogramem", "notes.schedule", "area")));
+    n.appendChild(wide(field("Notka pod wynikami", "notes.schedule", "area")));
     n.appendChild(wide(field("Notka pod mapami", "notes.maps", "area")));
     n.appendChild(wide(field("Notka pod drużynami", "notes.teams", "area")));
     n.appendChild(wide(field("Notka pod drabinką", "notes.bracket", "area")));
@@ -2274,10 +2644,10 @@
     { id: "start", label: "Start", build: buildStart },
     { id: "sections", label: "Sekcje", build: buildSections },
     { id: "info", label: "Informacje", build: buildInfo },
-    { id: "schedule", label: "Harmonogram", build: buildSchedule },
     { id: "format", label: "Format", build: buildFormat },
     { id: "teams", label: "Drużyny", build: buildTeams },
     { id: "bracket", label: "Drabinka", build: buildBracket },
+    { id: "bot", label: "Bot Discord", build: buildBot },
     { id: "prizes", label: "Nagrody", build: buildPrizes },
     { id: "sponsors", label: "Sponsorzy", build: buildSponsors },
     { id: "hall", label: "Historia", build: buildHall },
@@ -2464,7 +2834,7 @@
       reader.onload = function () {
         try {
           var parsed = JSON.parse(String(reader.result));
-          data = merge(clone(DEFAULT_DATA), parsed);
+          data = normalizeData(merge(clone(DEFAULT_DATA), parsed));
           persist();
           applyAll();
           buildPanel();
@@ -2624,16 +2994,17 @@
   }
 
   var revealEls = document.querySelectorAll(
-    ".sec-head, .info-panel, .facts, .steps, .timeline, .format-grid, .discord-grid, .rules, .teams, .prizes, .hall, .faq, .signup, .bracket-teaser"
+    ".sec-head, .info-panel, .facts, .req-grid, .format-grid, .discord-grid, .sched-grid, .teams-grid, .prizes, .hall, .faq, .signup, .bracket-teaser"
   );
   if (!reduceMotion && "IntersectionObserver" in window) {
     document.documentElement.classList.add("anim");
     var revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) entry.target.classList.add("is-in");
-        else entry.target.classList.remove("is-in");
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        revealObserver.unobserve(entry.target);
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
     revealEls.forEach(function (node) {
       node.classList.add("reveal-up");
       revealObserver.observe(node);
@@ -2648,13 +3019,77 @@
     window.addEventListener("load", revealNow);
   }
 
+  var scrollAnim = null, scrollToken = 0;
+  function cancelScrollAnim() {
+    scrollToken++;
+    if (scrollAnim) { cancelAnimationFrame(scrollAnim.raf); scrollAnim = null; }
+    document.documentElement.style.scrollBehavior = "";
+  }
+  function animateScrollTo(targetY) {
+    var startY = window.scrollY || window.pageYOffset || 0;
+    var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    var endY = Math.max(0, Math.min(targetY, maxY));
+    var dist = endY - startY;
+    if (!reduceMotion && Math.abs(dist) > 1) {
+      cancelScrollAnim();
+      var token = ++scrollToken;
+      document.documentElement.style.scrollBehavior = "auto";
+      var dur = Math.min(1200, Math.max(500, Math.abs(dist) * 0.42));
+      var t0 = null;
+      var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+      var finish = function () {
+        if (token !== scrollToken) return;
+        scrollAnim = null;
+        document.documentElement.style.scrollBehavior = "";
+      };
+      var step = function (ts) {
+        if (token !== scrollToken) return;
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        window.scrollTo(0, startY + dist * ease(p));
+        if (p < 1) {
+          scrollAnim = { raf: requestAnimationFrame(step) };
+        } else {
+          finish();
+        }
+      };
+      scrollAnim = { raf: requestAnimationFrame(step) };
+      setTimeout(function () {
+        if (token !== scrollToken) return;
+        if (scrollAnim) { cancelAnimationFrame(scrollAnim.raf); scrollAnim = null; }
+        window.scrollTo(0, endY);
+        document.documentElement.style.scrollBehavior = "";
+      }, dur + 120);
+      return;
+    }
+    window.scrollTo(0, endY);
+  }
+  ["wheel", "touchstart", "keydown"].forEach(function (evt) {
+    window.addEventListener(evt, cancelScrollAnim, { passive: true });
+  });
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute("href") || "";
+    if (href.charAt(0) !== "#" || href === "#") return;
+    var target = document.getElementById(href.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    var nav = document.getElementById("nav");
+    var live = document.getElementById("live-bar");
+    var offset = (nav ? nav.getBoundingClientRect().height : 0) + (live && !live.hidden ? live.getBoundingClientRect().height : 0) + 18;
+    animateScrollTo(target.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - offset);
+    if (history.pushState) history.pushState(null, "", href);
+  });
+
   var toTop = document.getElementById("to-top");
   if (toTop) {
     var updateToTop = function () { toTop.hidden = window.scrollY < 600; };
     window.addEventListener("scroll", updateToTop, { passive: true });
     updateToTop();
     toTop.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      animateScrollTo(0);
     });
   }
 
@@ -2979,6 +3414,13 @@
     fetchCloudTeams();
     fetchCloudMatches();
     if (!realtimeWs) connectTeamsRealtime();
+  });
+  window.addEventListener("resize", function () {
+    var imgs = document.querySelectorAll("#sponsor-logos img");
+    for (var i = 0; i < imgs.length; i++) {
+      var sz = Number(imgs[i].getAttribute("data-size"));
+      applySponsorImgSize(imgs[i], Math.max(16, Math.min(280, sz || 40)));
+    }
   });
   window.addEventListener("pagehide", function () {
     flushSave();

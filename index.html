@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PIG TOURNAMENT — turniej Counter-Strike 2</title>
-  <meta name="description" content="PIG TOURNAMENT — wesoły turniej Counter-Strike 2. Harmonogram, format, drużyny, zasady i zapisy.">
+  <meta name="description" content="PIG TOURNAMENT — wesoły turniej Counter-Strike 2. Format, wymagania, zapisy, drużyny, mecze i wyniki.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PIG TOURNAMENT">
   <meta property="og:title" content="PIG TOURNAMENT — turniej Counter-Strike 2">
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261231d">
+  <link rel="stylesheet" href="style.css?v=20261231n">
 </head>
 <body>
 
@@ -60,11 +60,11 @@
     </a>
 
     <nav class="nav-links" id="nav-links" aria-label="Nawigacja główna">
-      <a href="#harmonogram">Harmonogram</a>
       <a href="#format">Format</a>
-      <a href="drabinka.html">Drabinka</a>
+      <a href="#wymagania">Wymagania</a>
       <a href="#druzyny">Drużyny</a>
-      <a href="#nagrody" hidden>Nagrody</a>
+      <a href="#harmonogram">Mecze</a>
+      <a href="drabinka.html">Drabinka</a>
       <a href="#historia">Historia</a>
       <a href="#faq">FAQ</a>
       <a href="#zapisy" class="nav-cta">Zapisy</a>
@@ -94,11 +94,10 @@
       <img class="hero-logo" src="assets/logo.png?v=20261228n" alt="Logo PIG TOURNAMENT — różowa świnka z herbem CS2" width="1536" height="1536" fetchpriority="high">
       <h1>PIG<br><span>TOURNAMENT.</span></h1>
       <p class="lead" data-edit="lead">
-        PIG TOURNAMENT to turniej Counter-Strike 2.
-        Gramy online w rundach tygodniowych — po losowaniu macie tydzień na ustalenie terminu i rozegranie meczu, a potem startuje kolejna runda.
+        PIG TOURNAMENT to turniej Counter-Strike 2 dla drużyn 5 na 5.
+        Gramy w pełni online w drabince pucharowej: każda runda trwa tydzień, a wszystkie mecze to BO3.
         Liczba rund zależy od liczby zgłoszonych drużyn.
-        Zgłoszenia i cała komunikacja są na naszym Discordzie.
-        Zbierz pięciu graczy, wejdź do drabinki i powalcz o tytuł.
+        Zapisy i cała komunikacja odbywają się na Discordzie.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" id="hero-primary" href="https://discord.gg/F2PPxBFXDT" target="_blank" rel="noopener" data-edit-href="hero.primaryHref">
@@ -132,42 +131,122 @@
     <div class="wrap">
       <div class="info-panel">
         <article>
-          <span class="label">Gra</span>
-          <h2 data-edit="info.0.title">Counter-Strike 2</h2>
-          <p data-edit="info.0.text">Mecze 5 na 5 na serwerach turniejowych. Gramy online w rundach tygodniowych — po losowaniu macie tydzień na rozegranie meczu, potem kolejna runda. Terminy ustalacie z rywalami na Discordzie.</p>
+          <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-gamepad"/></svg></span>
+          <div class="info-copy">
+            <span class="label">Gra</span>
+            <h2 data-edit="info.0.title">Counter-Strike 2</h2>
+            <p data-edit="info.0.text">Turniej Counter-Strike 2 rozgrywany w pełni online. Mecze 5 na 5 na serwerach turniejowych.</p>
+          </div>
         </article>
         <article>
           <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
-          <span class="label">Kto gra</span>
-          <h2 data-edit="info.1.title">Drużyny</h2>
-          <p data-edit="info.1.text">Drużyny grają 5 na 5: pięciu podstawowych zawodników (w tym kapitan) i do dwóch rezerwowych. Każdy gracz i rezerwowy musi mieć konto FACEIT, min. 75 rozegranych meczów CS2 i maks. 7 LVL FACEIT. Obowiązkowy FACEIT Anti-Cheat i unikalne konta.</p>
+          <div class="info-copy">
+            <span class="label">Kto gra</span>
+            <h2 data-edit="info.1.title">Drużyny</h2>
+            <p data-edit="info.1.text">Składy 5 + 2: kapitan, czterech graczy i do dwóch rezerwowych. Warunki dla zawodników znajdziesz w sekcji Wymagania.</p>
+          </div>
         </article>
         <article>
           <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></span>
-          <span class="label">Wpisowe</span>
-          <h2 data-edit="info.2.title">Wstęp wolny</h2>
-          <p data-edit="info.2.text">Udział jest darmowy. Liczy się dobra gra, kultura i chęć do zabawy.</p>
+          <div class="info-copy">
+            <span class="label">Wpisowe</span>
+            <h2 data-edit="info.2.title">Wstęp wolny</h2>
+            <p data-edit="info.2.text">Wpisowe wynosi 0 zł, a nagród rzeczowych nie ma. Gramy o tytuł Mistrza PIG TOURNAMENT i miejsce w historii.</p>
+          </div>
         </article>
         <article>
           <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg></span>
-          <span class="label">Transmisja</span>
-          <h2 data-edit="info.3.title">Stream i Discord</h2>
-          <p data-edit="info.3.text">Zgłoszenia i komunikacja są na Discordzie. Wybrane mecze komentujemy na żywo na Twitchu i YouTube, gdy są wolni komentatorzy.</p>
-          <div class="live-links">
-            <a class="live-link" href="https://www.twitch.tv/pig_tournament" data-edit-href="live.twitch" target="_blank" rel="noopener">
-              <svg class="ico" aria-hidden="true"><use href="#i-twitch"/></svg>Twitch
-            </a>
-            <a class="live-link" href="https://www.youtube.com/channel/UC9eTwJLZ7oM3g8M8aooESFw" data-edit-href="live.youtube" target="_blank" rel="noopener">
-              <svg class="ico" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube
-            </a>
-            <a class="live-link" href="https://www.instagram.com/pigtournament/" data-edit-href="live.instagram" target="_blank" rel="noopener">
-              <svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram
-            </a>
-            <a class="live-link" href="https://www.tiktok.com/@pigtournament" data-edit-href="live.tiktok" target="_blank" rel="noopener">
-              <svg class="ico" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok
-            </a>
+          <div class="info-copy">
+            <span class="label">Transmisja</span>
+            <h2 data-edit="info.3.title">Stream i Discord</h2>
+            <p data-edit="info.3.text">Wybrane mecze komentujemy na żywo na Twitchu i YouTube, gdy są wolni komentatorzy.</p>
+            <div class="live-links">
+              <a class="live-link" href="https://www.twitch.tv/pig_tournament" data-edit-href="live.twitch" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-twitch"/></svg>Twitch
+              </a>
+              <a class="live-link" href="https://www.youtube.com/channel/UC9eTwJLZ7oM3g8M8aooESFw" data-edit-href="live.youtube" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube
+              </a>
+              <a class="live-link" href="https://www.instagram.com/pigtournament/" data-edit-href="live.instagram" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram
+              </a>
+              <a class="live-link" href="https://www.tiktok.com/@pigtournament" data-edit-href="live.tiktok" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok
+              </a>
+            </div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="format">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow" data-edit="sections.format.label">Zasady gry</p>
+        <h2 class="sec-title" data-edit="sections.format.title">Format rozgrywek</h2>
+        <p class="sec-desc" data-edit="sections.format.desc">
+          Drabinka pucharowa, wszystkie mecze BO3 z veto map.
+          Liczba rund zależy od liczby zgłoszonych drużyn: im więcej drużyn, tym więcej rund przed finałem.
+        </p>
+      </header>
+
+      <div class="format-grid">
+        <div class="format-main">
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-title">
+                <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span>
+                <h3 data-edit="format.0.title">Pierwsze rundy</h3>
+              </div>
+              <span class="chip" data-edit="format.0.bo">BO3</span>
+            </div>
+            <p data-edit="format.0.text">Pary losujemy na oficjalnym live i od razu trafiają do drabinki. Każda para ma tydzień (7 dni) na ustalenie terminu na #umawianie-terminów i rozegranie meczu.</p>
+          </div>
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-title">
+                <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-branch"/></svg></span>
+                <h3 data-edit="format.1.title">Kolejne rundy</h3>
+              </div>
+              <span class="chip" data-edit="format.1.bo">BO3</span>
+            </div>
+            <p data-edit="format.1.text">Kolejne rundy grają zwycięzcy poprzednich par. Termin każdego meczu ustalacie z rywalem na #umawianie-terminów, a wynik trafia do drabinki.</p>
+          </div>
+          <div class="stage">
+            <div class="stage-top">
+              <div class="stage-title">
+                <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span>
+                <h3 data-edit="format.2.title">Finał</h3>
+              </div>
+              <span class="chip" data-edit="format.2.bo">BO3</span>
+            </div>
+            <p data-edit="format.2.text">Jeden mecz o tytuł Mistrza PIG TOURNAMENT. Do dwóch wygranych map, z komentarzem na żywo, gdy komentatorzy są wolni.</p>
+          </div>
+
+          <div class="mapbox">
+            <span class="label"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Pula map</span>
+            <ul class="maps" id="maps">
+              <li class="todo">Mapa 1</li>
+              <li class="todo">Mapa 2</li>
+              <li class="todo">Mapa 3</li>
+              <li class="todo">Mapa 4</li>
+              <li class="todo">Mapa 5</li>
+              <li class="todo">Mapa 6</li>
+              <li class="todo">Mapa 7</li>
+            </ul>
+            <p class="tiny" data-edit="notes.maps">Veto map odbywa się przed każdym meczem. Pula map może się zmienić przed startem turnieju.</p>
+          </div>
+        </div>
+
+        <aside class="bracket-teaser" id="drabinka" aria-label="Drabinka turnieju">
+          <p class="eyebrow">Drabinka</p>
+          <h3>Od pierwszej rundy do finału</h3>
+          <p class="tiny">Podgląd drabinki od pierwszej rundy do finału, symulator wyników i aktualne pary. Składy i wyniki uzupełniają się na bieżąco.</p>
+          <a class="btn btn-primary" href="drabinka.html">Zobacz drabinkę
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </aside>
       </div>
     </div>
   </section>
@@ -177,7 +256,7 @@
       <header class="sec-head">
         <p class="eyebrow">Zasady zapisów</p>
         <h2 class="sec-title">Wymagania</h2>
-        <p class="sec-desc">Te same zasady obowiązują na Discordzie i na stronie.</p>
+        <p class="sec-desc">Wszystkie warunki sprawdza bot podczas zgłoszenia. Obowiązują każdego gracza — także rezerwowych.</p>
       </header>
       <div class="req-grid">
         <article class="req-card">
@@ -188,7 +267,7 @@
         <article class="req-card">
           <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span>
           <h3>Min. 75 meczów</h3>
-          <p>Każdy gracz ma co najmniej 75 meczów CS2 na FACEIT.</p>
+          <p>Każdy gracz i rezerwowy ma co najmniej 75 meczów CS2 na FACEIT.</p>
         </article>
         <article class="req-card">
           <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span>
@@ -203,242 +282,62 @@
         <article class="req-card">
           <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-image"/></svg></span>
           <h3>Obowiązkowe logo</h3>
-          <p>Logo drużyny jest obowiązkowe.</p>
+          <p>Logo drużyny w formacie PNG, JPG, WEBP lub GIF (maks. 10 MB).</p>
+        </article>
+        <article class="req-card">
+          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-gamepad"/></svg></span>
+          <h3>Unikalne konta</h3>
+          <p>Jeden gracz, konto Steam i konto FACEIT mogą należeć tylko do jednej drużyny.</p>
         </article>
       </div>
-      <p class="note">Zapisy trwają wyłącznie na Discordzie: kanał <b>#╠🎯︱zapisy</b> i przycisk <b>„Zarejestruj drużynę”</b>. <a href="https://discord.gg/F2PPxBFXDT" target="_blank" rel="noopener">Dołącz na Discordzie</a> · <a href="regulamin.html">Pełny regulamin i RODO</a></p>
+      <p class="note">Osoby niepełnoletnie potrzebują zgody rodzica lub opiekuna — <a href="zgoda-rodzica.html">wzór oświadczenia do druku</a>. Pełne zasady znajdują się w <a href="regulamin.html">regulaminie turnieju i serwera</a>.</p>
     </div>
   </section>
 
-  <section class="section" id="droga">
+  <section class="section" id="zapisy">
     <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow">Droga do finału</p>
-        <h2 class="sec-title">Od zgłoszenia do finału</h2>
-        <p class="sec-desc">Od zebrania składu do meczu o tytuł. Każdy krok przybliża was do finału.</p>
-      </header>
-      <ol class="steps">
-        <li class="step">
-          <span class="step-num">01</span>
-          <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
-          <h3>Zbierz skład</h3>
-          <p>Pięciu głównych zawodników (w tym kapitan) i do dwóch rezerwowych. Każdy gracz i rezerwowy musi mieć konto FACEIT, min. 75 meczów CS2 i maks. 7 LVL FACEIT. FACEIT Anti-Cheat jest obowiązkowy przed każdym meczem.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">02</span>
-          <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></span>
-          <h3>Zapisz się na Discordzie</h3>
-          <p>Wejdź na serwer <a href="https://discord.gg/F2PPxBFXDT" target="_blank" rel="noopener">PIG Tournament CS2</a>, otwórz kanał #zapisy i kliknij „Zarejestruj drużynę”. Bot poprowadzi cię krok po kroku.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">03</span>
-          <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-branch"/></svg></span>
-          <h3>Graj rundę po rundzie</h3>
-          <p>Po losowaniu pary grają rundę po rundzie. Każda runda trwa tydzień — macie 7 dni na ustalenie terminu i rozegranie meczu BO3. Wygrywasz — idziesz dalej. Przegrywasz — odpadasz.</p>
-        </li>
-        <li class="step">
-          <span class="step-num">04</span>
-          <span class="ico-tile"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span>
-          <h3>Zagraj finał</h3>
-          <p>Jeden mecz o tytuł PIG TOURNAMENT. Stawką jest miejsce w historii i dobra zabawa.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section" id="harmonogram">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow" data-edit="sections.schedule.label">Przebieg turnieju</p>
-        <h2 class="sec-title" data-edit="sections.schedule.title">Harmonogram</h2>
-        <p class="sec-desc" data-edit="sections.schedule.desc">
-          Każda runda trwa tydzień. Po losowaniu par macie 7 dni na ustalenie terminu z rywalem i rozegranie meczu BO3.
-          Po tym czasie startuje kolejna runda. Liczba rund zależy od liczby zgłoszonych drużyn.
+      <div class="signup">
+        <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg><span data-edit="sections.signup.label">Zapisy</span></p>
+        <h2 class="sec-title" data-edit="sections.signup.title">Jak się zapisać</h2>
+        <p class="lead" data-edit="signup.lead">
+          Zgłoszenia przyjmujemy wyłącznie na Discordzie, na kanale #zapisy. Kapitan klika „Zarejestruj drużynę” i przechodzi przez kreator bota.
         </p>
-      </header>
-
-      <ol class="timeline" id="timeline">
-        <li>
-          <div class="tl-time" data-edit="schedule.0.time">Etap 1</div>
-          <div class="tl-body">
-            <h3 data-edit="schedule.0.title">Losowanie i start rundy</h3>
-            <p data-edit="schedule.0.text">Po losowaniu par macie tydzień (7 dni) na dogadanie terminu z rywalem i rozegranie meczu. Pary od razu trafiają do drabinki.</p>
-          </div>
-          <span class="tl-tag" data-edit="schedule.0.tag">Na żywo</span>
-        </li>
-        <li>
-          <div class="tl-time" data-edit="schedule.1.time">Etap 2</div>
-          <div class="tl-body">
-            <h3 data-edit="schedule.1.title">Mecz w ciągu tygodnia</h3>
-            <p data-edit="schedule.1.text">Termin ustalacie na kanale #umawianie-terminów. Mecz gramy BO3, a wynik trafia do drabinki. Po tygodniu zaczyna się kolejna runda.</p>
-          </div>
-          <span class="tl-tag" data-edit="schedule.1.tag">BO3</span>
-        </li>
-        <li>
-          <div class="tl-time" data-edit="schedule.2.time">Etap 3</div>
-          <div class="tl-body">
-            <h3 data-edit="schedule.2.title">Kolejne rundy</h3>
-            <p data-edit="schedule.2.text">Zwycięzcy awansują do następnej rundy, która znowu trwa tydzień. Liczba rund zależy od liczby zgłoszonych drużyn.</p>
-          </div>
-          <span class="tl-tag" data-edit="schedule.2.tag">BO3</span>
-        </li>
-        <li>
-          <div class="tl-time" data-edit="schedule.3.time">Etap 4</div>
-          <div class="tl-body">
-            <h3 data-edit="schedule.3.title">Finał</h3>
-            <p data-edit="schedule.3.text">Mecz o tytuł PIG TOURNAMENT do dwóch wygranych map, w tygodniu finału. Komentarz na żywo, jeśli komentatorzy są wolni.</p>
-          </div>
-          <span class="tl-tag tl-tag--final" data-edit="schedule.3.tag">Finał</span>
-        </li>
-      </ol>
-
-      <p class="cal-row cal-row--mobile">
-        <a class="cal-link" id="add-to-calendar" href="pig-tournament.ics">
-          <svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span id="add-to-calendar-label">Dodaj do kalendarza</span>
-        </a>
-      </p>
-      <p class="note" data-edit="notes.schedule">Terminy meczów ustalacie na kanale #umawianie-terminów, a aktualny harmonogram rund znajdziesz na kanałach #ogłoszenia i #drabinka na Discordzie.</p>
-
-      <div class="sched-grid" aria-label="Mecze i wyniki z Supabase">
-        <div class="sched-panel">
-          <h3 class="sched-title"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Nadchodzące mecze</h3>
-          <div id="upcoming-list" aria-live="polite">
-            <div class="sched-skel" aria-hidden="true"><span class="skel skel-line skel-line--short"></span><span class="skel skel-line skel-line--wide"></span></div>
-            <div class="sched-skel" aria-hidden="true"><span class="skel skel-line skel-line--short"></span><span class="skel skel-line skel-line--wide"></span></div>
-          </div>
+        <ol class="signup-steps">
+          <li>
+            <span class="sg-num">01</span>
+            <div><b>Kliknij „Zarejestruj drużynę”</b><p>Wejdź na kanał <b>#zapisy</b> i kliknij przycisk. Osoba, która kliknie, zostaje kapitanem drużyny.</p></div>
+          </li>
+          <li>
+            <span class="sg-num">02</span>
+            <div><b>Wybierz skład z listy serwera</b><p>Kapitan wybiera 4 graczy (razem z nim jest 5) i do dwóch rezerwowych.</p></div>
+          </li>
+          <li>
+            <span class="sg-num">03</span>
+            <div><b>Podaj dane drużyny</b><p>Nazwa, tag (2–5 znaków) i linki do profili Steam każdego gracza.</p></div>
+          </li>
+          <li>
+            <span class="sg-num">04</span>
+            <div><b>Poczekaj na weryfikację</b><p>Bot automatycznie sprawdza konta FACEIT, liczbę meczów, poziom, unikalność graczy i nazwę. Wymagania znajdziesz w sekcji powyżej.</p></div>
+          </li>
+          <li>
+            <span class="sg-num">05</span>
+            <div><b>Wyślij logo i odbierz rolę</b><p>Po akceptacji przez admina prześlij logo drużyny. Drużyna trafia na stronę i kanał #lista-drużyn, a gracze dostają rolę i własny kanał głosowy.</p></div>
+          </li>
+        </ol>
+        <div class="signup-actions">
+          <a class="btn btn-primary" id="signup-link" href="https://discord.gg/F2PPxBFXDT" target="_blank" rel="noopener" data-edit="signup.label">Zapisz drużynę na Discordzie</a>
+          <span class="tiny" data-edit="signup.note">Nie masz jeszcze konta na serwerze? Dołącz: discord.gg/F2PPxBFXDT</span>
         </div>
-        <div class="sched-panel">
-          <h3 class="sched-title"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg>Ostatnie wyniki</h3>
-          <div id="results-list" aria-live="polite">
-            <div class="sched-skel" aria-hidden="true"><span class="skel skel-line skel-line--short"></span><span class="skel skel-line skel-line--wide"></span></div>
-            <div class="sched-skel" aria-hidden="true"><span class="skel skel-line skel-line--short"></span><span class="skel skel-line skel-line--wide"></span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="format">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow" data-edit="sections.format.label">Zasady gry</p>
-        <h2 class="sec-title" data-edit="sections.format.title">Format rozgrywek</h2>
-                  <p class="sec-desc" data-edit="sections.format.desc">
-            Drabinka pucharowa: pierwsze rundy, półfinały i finał — liczba rund zależy od liczby zgłoszonych drużyn.
-            Każda runda trwa tydzień: macie 7 dni na ustalenie terminu i rozegranie meczu BO3. Przed każdym meczem veto map.
-          </p>
-      </header>
-
-      <div class="format-grid">
-        <div class="format-main">
-          <div class="stage">
-            <div class="stage-top">
-              <div class="stage-title">
-                <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span>
-                <h3 data-edit="format.0.title">Pierwsze rundy</h3>
-              </div>
-              <span class="chip" data-edit="format.0.bo">BO3</span>
-            </div>
-            <p data-edit="format.0.text">Każda runda trwa tydzień. W tym czasie ustalacie termin z rywalem i gracie mecz BO3 — wygrywasz i idziesz dalej. Liczba rund zależy od liczby zgłoszonych drużyn.</p>
-          </div>
-          <div class="stage">
-            <div class="stage-top">
-              <div class="stage-title">
-                <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-branch"/></svg></span>
-                <h3 data-edit="format.1.title">Półfinały</h3>
-              </div>
-              <span class="chip" data-edit="format.1.bo">BO3</span>
-            </div>
-            <p data-edit="format.1.text">Zwycięzcy ćwierćfinałów grają o miejsce w finale. Mecz do dwóch wygranych map.</p>
-          </div>
-          <div class="stage">
-            <div class="stage-top">
-              <div class="stage-title">
-                <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span>
-                <h3 data-edit="format.2.title">Finał</h3>
-              </div>
-              <span class="chip" data-edit="format.2.bo">BO3</span>
-            </div>
-            <p data-edit="format.2.text">Jeden mecz, tytuł PIG TOURNAMENT i miejsce w historii. Do dwóch wygranych map, z komentarzem na żywo, jeśli komentatorzy są wolni.</p>
-          </div>
-
-          <div class="mapbox">
-            <span class="label"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Pula map</span>
-            <ul class="maps" id="maps">
-              <li class="todo">Mapa 1</li>
-              <li class="todo">Mapa 2</li>
-              <li class="todo">Mapa 3</li>
-              <li class="todo">Mapa 4</li>
-              <li class="todo">Mapa 5</li>
-              <li class="todo">Mapa 6</li>
-              <li class="todo">Mapa 7</li>
-            </ul>
-            <p class="tiny" data-edit="notes.maps">W puli jest 8 map: Mirage, Inferno, Ancient, Nuke, Dust2, Anubis, Train i Cache. Veto odbywa się przed każdym meczem.</p>
-          </div>
-        </div>
-
-        <aside class="bracket-teaser" aria-label="Drabinka turnieju">
-          <p class="eyebrow">Drabinka</p>
-          <h3>Od pierwszej rundy do finału</h3>
-          <p class="tiny">Drabinka od pierwszej rundy po finał — liczba meczów zależy od liczby zgłoszonych drużyn, wszystkie BO3. Każda runda trwa tydzień. Pary ustalamy na oficjalnym live z losowania, a składy i wyniki uzupełniamy na bieżąco. W symulatorze możesz wybrać własnych zwycięzców.</p>
-          <a class="btn btn-primary" href="drabinka.html">Zobacz drabinkę
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p class="signup-note" data-edit="signup.foot">Gramy wesoło, ale fair. Szacunek dla rywali obowiązuje od pierwszej rundy.</p>
+        <p class="cal-row">
+          <a class="cal-link" href="regulamin.html">
+            <svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>Regulamin i RODO
           </a>
-        </aside>
+          <a class="cal-link" href="zgoda-rodzica.html">
+            <svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>Zgoda rodzica (do druku)
+          </a>
+        </p>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="discord">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow">Discord</p>
-        <h2 class="sec-title">Wszystko dzieje się na Discordzie</h2>
-        <p class="sec-desc">Zapisy, regulamin, drabinka i terminy meczów są na serwerze PIG Tournament CS2. Oto kanały, które warto znać.</p>
-      </header>
-      <ul class="discord-grid">
-        <li class="dc-card">
-          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></span>
-          <div><b><span class="dc-hash">#</span>zapisy</b><p>Kliknij „Zarejestruj drużynę” i wybierz skład.</p></div>
-        </li>
-        <li class="dc-card">
-          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>
-          <div><b><span class="dc-hash">#</span>regulamin</b><p>Pełne zasady turnieju i fair play.</p></div>
-        </li>
-        <li class="dc-card">
-          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-branch"/></svg></span>
-          <div><b><span class="dc-hash">#</span>drabinka</b><p>Pary, wyniki i godziny meczów.</p></div>
-        </li>
-        <li class="dc-card">
-          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
-          <div><b><span class="dc-hash">#</span>lista-drużyn</b><p>Zatwierdzone drużyny i ich składy.</p></div>
-        </li>
-        <li class="dc-card">
-          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg></span>
-          <div><b><span class="dc-hash">#</span>ogłoszenia</b><p>Najważniejsze informacje od organizatora.</p></div>
-        </li>
-        <li class="dc-card">
-          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></span>
-          <div><b><span class="dc-hash">#</span>umawianie-terminów</b><p>Ustalacie tu termin swojego meczu.</p></div>
-        </li>
-        <li class="dc-card">
-          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg></span>
-          <div><b>Turniej VC</b><p>Kanał głosowy na odprawę i losowanie par.</p></div>
-        </li>
-        <li class="dc-card">
-          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg></span>
-          <div><b>Kanał głosowy drużyny</b><p>Każda drużyna ma swój kanał — podczas meczu cała ekipa jest na nim.</p></div>
-        </li>
-        <li class="dc-card">
-          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg></span>
-          <div><b><span class="dc-hash">#</span>stremy</b><p>Linki do streama na Twitchu i YouTube.</p></div>
-        </li>
-        <li class="dc-card">
-          <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span>
-          <div><b><span class="dc-hash">#</span>chat</b><p>Pogaduchy, memy i szukanie ekipy do treningu.</p></div>
-        </li>
-      </ul>
-      <p class="note">Dołącz do serwera: <a href="https://discord.gg/F2PPxBFXDT" target="_blank" rel="noopener">discord.gg/F2PPxBFXDT</a> — tam czekają wszystkie kanały. Przeczytaj też <a href="regulamin.html">regulamin turnieju, serwera i RODO</a> oraz <a href="zgoda-rodzica.html">oświadczenie rodzica</a>.</p>
     </div>
   </section>
 
@@ -448,8 +347,7 @@
         <p class="eyebrow" data-edit="sections.teams.label">Lista startowa</p>
         <h2 class="sec-title" data-edit="sections.teams.title">Drużyny</h2>
         <p class="sec-desc" data-edit="sections.teams.desc">
-          Zgłoszenia z Discorda trafiają na listę po weryfikacji
-          i zatwierdzeniu przez admina. Liczba drużyn zależy od zgłoszeń.
+          Zatwierdzone drużyny i ich składy. Kliknij kartę, aby zobaczyć zawodników.
         </p>
       </header>
 
@@ -463,7 +361,109 @@
         </div>
       </div>
       <div class="teams-grid" id="teams" aria-live="polite"></div>
-      <p class="note" data-edit="notes.teams">Zgłoszenia: przycisk „Zarejestruj drużynę” na kanale #zapisy — wymagane: min. 75 meczów CS2 na FACEIT, maks. 7 LVL FACEIT (także rezerwowi), FACEIT Anti-Cheat, logo drużyny i akceptacja admina.</p>
+      <p class="note" data-edit="notes.teams">Lista aktualizuje się automatycznie po zatwierdzeniu drużyny. Szukasz ekipy? Zajrzyj na kanał #szukam-drużyny na Discordzie.</p>
+    </div>
+  </section>
+
+  <section class="section" id="harmonogram">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow" data-edit="sections.schedule.label">Na bieżąco</p>
+        <h2 class="sec-title" data-edit="sections.schedule.title">Mecze i wyniki</h2>
+        <p class="sec-desc" data-edit="sections.schedule.desc">
+          Nadchodzące mecze i ostatnie wyniki pobierane automatycznie z bazy turnieju.
+          Terminy ustalacie z rywalami na kanale #umawianie-terminów.
+        </p>
+      </header>
+
+      <p class="note" data-edit="notes.schedule">Aktualności i komunikaty znajdziesz na kanale #ogłoszenia, a pełną drabinkę z wynikami na #drabinka oraz w zakładce Drabinka.</p>
+
+      <div class="sched-grid" aria-label="Mecze i wyniki z Supabase">
+        <div class="sched-panel">
+          <h3 class="sched-title"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>Nadchodzące mecze</h3>
+          <div id="upcoming-list" aria-live="polite">
+            <div class="sched-skel" aria-hidden="true"><span class="skel skel-line skel-line--short"></span><span class="skel skel-line skel-line--wide"></span></div>
+            <div class="sched-skel" aria-hidden="true"><span class="skel skel-line skel-line--short"></span><span class="skel skel-line skel-line--wide"></span></div>
+          </div>
+          <p class="sched-more"><a class="btn btn-ghost" href="mecze.html">Zobacz wszystkie mecze</a></p>
+        </div>
+        <div class="sched-panel">
+          <h3 class="sched-title"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg>Ostatnie wyniki</h3>
+          <div id="results-list" aria-live="polite">
+            <div class="sched-skel" aria-hidden="true"><span class="skel skel-line skel-line--short"></span><span class="skel skel-line skel-line--wide"></span></div>
+            <div class="sched-skel" aria-hidden="true"><span class="skel skel-line skel-line--short"></span><span class="skel skel-line skel-line--wide"></span></div>
+          </div>
+          <p class="sched-more"><a class="btn btn-ghost" href="wyniki.html">Zobacz wszystkie wyniki</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="discord">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">Discord</p>
+        <h2 class="sec-title">Gdzie co jest na serwerze</h2>
+        <p class="sec-desc">Krótki przewodnik po kanałach: gdzie zapisać drużynę, gdzie sprawdzić wyniki i gdzie znaleźć zasady.</p>
+      </header>
+      <div class="dc-groups">
+        <div class="dc-group">
+          <h3 class="dc-group-title">Turniej</h3>
+          <ul class="discord-grid">
+            <li class="dc-card">
+              <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></span>
+              <div><b><span class="dc-hash">#</span>zapisy</b><p>Kliknij „Zarejestruj drużynę” i wybierz skład.</p></div>
+            </li>
+            <li class="dc-card">
+              <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
+              <div><b><span class="dc-hash">#</span>lista-drużyn</b><p>Zatwierdzone drużyny i ich składy.</p></div>
+            </li>
+            <li class="dc-card">
+              <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-branch"/></svg></span>
+              <div><b><span class="dc-hash">#</span>drabinka</b><p>Pary, wyniki i godziny meczów.</p></div>
+            </li>
+            <li class="dc-card">
+              <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+              <div><b><span class="dc-hash">#</span>umawianie-terminów</b><p>Ustalacie tu termin swojego meczu.</p></div>
+            </li>
+            <li class="dc-card">
+              <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg></span>
+              <div><b>Turniej VC</b><p>Kanał głosowy na odprawę i losowanie par.</p></div>
+            </li>
+            <li class="dc-card">
+              <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg></span>
+              <div><b>Kanał głosowy drużyny</b><p>Każda drużyna ma swój kanał — podczas meczu cała ekipa jest na nim.</p></div>
+            </li>
+          </ul>
+        </div>
+        <div class="dc-group">
+          <h3 class="dc-group-title">Zasady i komunikaty</h3>
+          <ul class="discord-grid">
+            <li class="dc-card">
+              <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span>
+              <div><b><span class="dc-hash">#</span>regulamin</b><p>Pełne zasady turnieju i fair play.</p></div>
+            </li>
+            <li class="dc-card">
+              <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-megaphone"/></svg></span>
+              <div><b><span class="dc-hash">#</span>ogłoszenia</b><p>Najważniejsze informacje od organizatora.</p></div>
+            </li>
+          </ul>
+        </div>
+        <div class="dc-group">
+          <h3 class="dc-group-title">Społeczność</h3>
+          <ul class="discord-grid">
+            <li class="dc-card">
+              <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-radio"/></svg></span>
+              <div><b><span class="dc-hash">#</span>streamy</b><p>Linki do streama na Twitchu i YouTube.</p></div>
+            </li>
+            <li class="dc-card">
+              <span class="ico-tile ico-tile--sm"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span>
+              <div><b><span class="dc-hash">#</span>chat</b><p>Pogaduchy, memy i szukanie ekipy do treningu.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Dołącz do serwera: <a href="https://discord.gg/F2PPxBFXDT" target="_blank" rel="noopener">discord.gg/F2PPxBFXDT</a>. Przeczytaj też <a href="regulamin.html">regulamin turnieju, serwera i RODO</a> oraz <a href="zgoda-rodzica.html">oświadczenie rodzica</a>.</p>
     </div>
   </section>
 
@@ -525,60 +525,11 @@
         <p class="eyebrow" data-edit="sections.faq.label">Pytania</p>
         <h2 class="sec-title" data-edit="sections.faq.title">Częste pytania</h2>
         <p class="sec-desc" data-edit="sections.faq.desc">
-          Najważniejsze pytania o zapisy, wpisowe i przebieg turnieju.
-          Więcej znajdziesz na Discordzie na kanale #regulamin.
+          Najczęstsze pytania o przebieg gry, transmisje i sprawy organizacyjne.
+          Pełny regulamin jest na kanale #regulamin i w zakładce Regulamin.
         </p>
       </header>
       <div class="faq" id="faq-list"></div>
-    </div>
-  </section>
-
-  <section class="section" id="zapisy">
-    <div class="wrap">
-      <div class="signup">
-        <p class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg><span data-edit="sections.signup.label">Zapisy</span></p>
-        <h2 class="sec-title" data-edit="sections.signup.title">Zbierz skład i wejdź do gry</h2>
-        <p class="lead" data-edit="signup.lead">
-          Zgłoszenia przyjmujemy na Discordzie. Wejdź na kanał #zapisy
-          i kliknij „Zarejestruj drużynę”. Poprowadzi cię to przez wybór składu,
-          dane drużyny, linki Steam i weryfikację FACEIT.
-        </p>
-        <ol class="signup-steps">
-          <li>
-            <span class="sg-num">01</span>
-            <div><b>Kliknij „Zarejestruj drużynę”</b><p>Wejdź na kanał <b>#zapisy</b> na Discordzie i kliknij przycisk. Osoba, która kliknie, zostaje kapitanem drużyny.</p></div>
-          </li>
-          <li>
-            <span class="sg-num">02</span>
-            <div><b>Wybierz skład z listy serwera</b><p>Kapitan wybiera 4 graczy (razem z nim jest 5) i dwóch rezerwowych.</p></div>
-          </li>
-          <li>
-            <span class="sg-num">03</span>
-            <div><b>Podaj nazwę, tag i linki Steam</b><p>Nazwa drużyny, tag (2–5 znaków) i linki do profili Steam każdego gracza.</p></div>
-          </li>
-          <li>
-            <span class="sg-num">04</span>
-            <div><b>Weryfikacja zgłoszenia</b><p>Sprawdzamy nazwę, tag, unikalność graczy, kont Steam i FACEIT oraz min. 75 rozegranych meczów CS2 na FACEIT i maks. 7 LVL FACEIT dla każdego gracza i rezerwowego.</p></div>
-          </li>
-          <li>
-            <span class="sg-num">05</span>
-            <div><b>Logo, akceptacja i kanały</b><p>Po weryfikacji prześlesz logo, a admin zatwierdzi drużynę. Od razu pojawia się ona na stronie i na kanale #lista-drużyn, a drużyna dostaje własną rolę i kanały, w tym kanał głosowy.</p></div>
-          </li>
-        </ol>
-        <div class="signup-actions">
-          <a class="btn btn-primary" id="signup-link" href="https://discord.gg/F2PPxBFXDT" target="_blank" rel="noopener" data-edit="signup.label">Zapisz drużynę na Discordzie</a>
-          <span class="tiny" data-edit="signup.note">Przycisk „Zarejestruj drużynę” znajdziesz na kanale #zapisy. Nie ma cię jeszcze na serwerze? Dołącz: discord.gg/F2PPxBFXDT</span>
-        </div>
-        <p class="signup-note" data-edit="signup.foot">Gramy wesoło, ale fair. Szacunek dla rywali obowiązuje od pierwszej rundy.</p>
-        <p class="cal-row">
-          <a class="cal-link" href="regulamin.html">
-            <svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>Regulamin i RODO
-          </a>
-          <a class="cal-link" href="zgoda-rodzica.html">
-            <svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>Zgoda rodzica (do druku)
-          </a>
-        </p>
-      </div>
     </div>
   </section>
 
@@ -589,14 +540,17 @@
     <div class="footer-top">
       <p class="footer-brand" id="secret-brand">PIG TOURNAMENT<span>.</span></p>
       <nav aria-label="Nawigacja w stopce">
-        <a href="#harmonogram">Harmonogram</a>
         <a href="#format">Format</a>
-        <a href="drabinka.html">Drabinka</a>
+        <a href="#wymagania">Wymagania</a>
+        <a href="#zapisy">Zapisy</a>
         <a href="#druzyny">Drużyny</a>
-        <a href="#nagrody" hidden>Nagrody</a>
+        <a href="#harmonogram">Mecze</a>
+        <a href="mecze.html">Nadchodzące</a>
+        <a href="wyniki.html">Wyniki</a>
+        <a href="drabinka.html">Drabinka</a>
+        <a href="#discord">Discord</a>
         <a href="#historia">Historia</a>
         <a href="#faq">FAQ</a>
-        <a href="#zapisy">Zapisy</a>
       </nav>
     </div>
     <div class="sponsor-strip" aria-label="Sponsorzy">
@@ -688,6 +642,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="supabase-config.js"></script>
-  <script src="script.js?v=20261231f"></script>
+  <script src="script.js?v=20261231n"></script>
 </body>
 </html>

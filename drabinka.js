@@ -141,8 +141,8 @@
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return {};
       var d = JSON.parse(raw) || {};
-      if (d.notes && d.notes.bracket === "Drabinka powstaje po zamknięciu zapisów. Wyniki i zmiany śledź na kanale #drabinka.") {
-        d.notes.bracket = "Drabinka powstaje po losowaniu par na oficjalnym live. Wyniki i zmiany śledź na kanale #drabinka.";
+      if (d.notes && /^Drabinka powstaje po /i.test(d.notes.bracket || "")) {
+        d.notes.bracket = "Pełna drabinka z wynikami jest na stronie i na kanale #drabinka.";
       }
       return d;
     } catch (e) { return {}; }
@@ -577,7 +577,7 @@
   function fetchLiveBracketData() {
     if (!cloudReady) return;
     var hdrs = cloudHeaders(null, true);
-    var reqTeams = fetch(cloudUrl + "/rest/v1/teams?select=id,name,tag,logo_url,status,created_at,players(faceit_elo,is_sub)&order=created_at.desc", {
+    var reqTeams = fetch(cloudUrl + "/rest/v1/teams?select=id,name,tag,logo_url,status,created_at,players(faceit_elo,is_sub)&status=eq.approved&order=created_at.desc", {
       headers: hdrs,
       cache: "no-store"
     }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
@@ -631,7 +631,12 @@
       teamsLoaded = true;
       teamsLoading = false;
       teamsError = false;
-      liveMatches = matchesRows;
+      liveMatches = matchesRows.filter(function (m) {
+        if (!m || m.status === "rejected") return false;
+        if (m.team1_id === null || m.team1_id === undefined || !teamById[Number(m.team1_id)]) return false;
+        if (m.team2_id !== null && m.team2_id !== undefined && !teamById[Number(m.team2_id)]) return false;
+        return true;
+      });
       liveResults = resultsRows;
       if (editOn && workingRounds && !hasNamedTeams(workingRounds) && approvedTeams.length >= 2) {
         workingRounds = buildTemplateRounds(approvedTeams.length);
@@ -647,7 +652,7 @@
     fetchLiveBracketData();
   }
 
-  /* Pojedyncza subskrypcja Supabase Realtime (matches + match_results) z debounce 600 ms */
+  /* Pojedyncza subskrypcja Supabase Realtime (teams + players + matches + match_results) z debounce 600 ms */
   function scheduleLiveRefresh() {
     clearTimeout(realtimeRefreshTimer);
     realtimeRefreshTimer = setTimeout(fetchLiveBracketData, 600);
@@ -659,7 +664,7 @@
     try { realtimeWs = new WebSocket(wsUrl); } catch (e) { realtimeWs = null; return; }
 
     realtimeWs.addEventListener("open", function () {
-      ["matches", "match_results"].forEach(function (table) {
+      ["teams", "players", "matches", "match_results"].forEach(function (table) {
         realtimeRef += 1;
         realtimeWs.send(JSON.stringify({
           topic: "realtime:public:" + table,
@@ -1010,6 +1015,56 @@
     return btn;
   }
 
+  function buildPublicBracket(rounds) {
+    var out = { event: "PIG TOURNAMENT", format: "single-elimination", matches: "BO3", rounds: [], champion: null, generatedAt: new Date().toISOString() };
+    (rounds || []).forEach(function (round, r) {
+      var matches = [];
+      (round.matches || []).forEach(function (m, mi) {
+        if (!m) return;
+        if (r === 0 && m.isBye) return;
+        var na = scoreNum(m.sa), nb = scoreNum(m.sb);
+        var a = staticName(r, mi, "a", rounds);
+        var b = staticName(r, mi, "b", rounds);
+        var winA = m.winnerSlot ? m.winnerSlot === "a" : (na !== null && nb !== null && na > nb && !a.todo);
+        var winB = m.winnerSlot ? m.winnerSlot === "b" : (na !== null && nb !== null && nb > na && !b.todo);
+        var cleanScore = function (v) { return v === null || v === undefined || v === "" || v === "—" ? null : String(v); };
+        matches.push({
+          number: mi + 1,
+          teamA: a.todo ? null : a.name,
+          teamB: b.todo ? null : b.name,
+          scoreA: cleanScore(m.sa),
+          scoreB: cleanScore(m.sb),
+          winner: winA ? "A" : (winB ? "B" : null),
+          map: m.mapName || null,
+          scheduled: m.schedLabel || null,
+          faceitUrl: m.faceitUrl && /^https:\/\//i.test(m.faceitUrl) ? m.faceitUrl : null
+        });
+      });
+      out.rounds.push({ number: r + 1, name: String(round.label || ("Runda " + (r + 1))), matches: matches });
+    });
+    var last = out.rounds[out.rounds.length - 1];
+    if (last && last.matches.length === 1) {
+      var f = last.matches[0];
+      if (f.winner === "A" && f.teamA) out.champion = f.teamA;
+      if (f.winner === "B" && f.teamB) out.champion = f.teamB;
+    }
+    return out;
+  }
+
+  function syncBracketJson(rounds) {
+    var el = document.getElementById("bp-json");
+    if (!el) {
+      el = document.createElement("script");
+      el.type = "application/json";
+      el.id = "bp-json";
+      el.hidden = true;
+      var host = document.getElementById("bp-root");
+      if (host && host.parentNode) host.parentNode.insertBefore(el, host.nextSibling);
+      else (document.body || document.documentElement).appendChild(el);
+    }
+    el.textContent = JSON.stringify(buildPublicBracket(rounds));
+  }
+
   function renderBracket() {
     var root = document.getElementById("bp-root");
     if (!root) return;
@@ -1032,6 +1087,7 @@
       emptyBox.appendChild(emptyTitle);
       emptyBox.appendChild(emptyText);
       root.appendChild(emptyBox);
+      syncBracketJson([]);
       return;
     }
 
@@ -1091,6 +1147,8 @@
       matchesData.forEach(function (m, mi) {
         var card = document.createElement("article");
         card.className = "bp-match" + (editOn ? " is-editing" : "");
+        card.setAttribute("data-round", String(r + 1));
+        card.setAttribute("data-match", String(mi + 1));
         var mh = document.createElement("div");
         mh.className = "bp-match-head";
         var no = document.createElement("span");
@@ -1137,6 +1195,11 @@
           var b = staticName(r, mi, "b", rounds);
           var winA = m.winnerSlot ? m.winnerSlot === "a" : (haveScore && na > nb && !a.todo);
           var winB = m.winnerSlot ? m.winnerSlot === "b" : (haveScore && nb > na && !b.todo);
+          card.setAttribute("data-team-a", a.todo ? "" : a.name);
+          card.setAttribute("data-team-b", b.todo ? "" : b.name);
+          card.setAttribute("data-score-a", m.sa === null || m.sa === undefined ? "" : String(m.sa));
+          card.setAttribute("data-score-b", m.sb === null || m.sb === undefined ? "" : String(m.sb));
+          card.setAttribute("data-winner", winA ? "A" : (winB ? "B" : ""));
           card.appendChild(staticRow(a.name, m.sa, winA, a.todo, seedA, m.teamA));
           card.appendChild(staticRow(b.name, m.sb, winB, b.todo, seedB, m.teamB));
         }
@@ -1157,11 +1220,16 @@
     root.appendChild(list);
 
     var note = document.getElementById("bp-note");
-    if (note && info.notes && info.notes.bracket) note.textContent = info.notes.bracket;
+    if (note) {
+      var nb = info.notes && info.notes.bracket;
+      if (!nb || /Drabinka powstaje po (zamknięciu zapisów|losowaniu par)/i.test(nb)) nb = "Pełna drabinka z wynikami jest na stronie i na kanale #drabinka.";
+      note.textContent = nb;
+    }
 
     updateHeroDesc(rounds, info.isLive);
     updateSimUI(rounds, info.isLive);
     syncAdminUI();
+    syncBracketJson(rounds);
   }
 
   var heroDescBase = "";

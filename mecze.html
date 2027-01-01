@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nadchodzące mecze — PIG TOURNAMENT</title>
+  <meta name="description" content="Pełna lista nadchodzących meczów turnieju PIG TOURNAMENT — pary, rundy i terminy.">
+  <meta name="theme-color" content="#070709">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src https://fonts.gstatic.com; connect-src 'self' https://vohszlffpwvnlvwmjglg.supabase.co wss://vohszlffpwvnlvwmjglg.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" href="assets/logo.png?v=20261228n">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261231n">
+</head>
+<body>
+
+<a class="skip" href="#main">Przejdź do treści</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4zM8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3M12 12v4M9 20h6M10 16h4v4h-4z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html" aria-label="PIG TOURNAMENT — strona główna">
+      <img src="assets/logo.png?v=20261228n" alt="" width="44" height="44">
+      <span class="brand-txt">PIG TOURNAMENT.</span>
+    </a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Nawigacja główna">
+      <a href="index.html#harmonogram">Harmonogram</a>
+      <a href="index.html#format">Format</a>
+      <a href="drabinka.html">Drabinka</a>
+      <a href="index.html#druzyny">Drużyny</a>
+      <a href="mecze.html" class="is-active" aria-current="page">Mecze</a>
+      <a href="wyniki.html">Wyniki</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#zapisy" class="nav-cta">Zapisy</a>
+    </nav>
+
+    <button class="nav-burger" id="nav-burger" aria-expanded="false" aria-controls="nav-links" aria-label="Otwórz menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="bp-hero">
+    <div class="wrap">
+      <p class="eyebrow">Na bieżąco z bazy turnieju</p>
+      <h1 class="bp-title">Nadchodzące mecze</h1>
+      <p class="bp-desc">Wszystkie zaplanowane mecze z bazy Supabase: pary, runda, status i termin. Lista aktualizuje się automatycznie.</p>
+    </div>
+  </section>
+
+  <section class="bp-section" aria-label="Lista nadchodzących meczów">
+    <div class="wrap">
+      <p class="wyn-count" id="mec-count"></p>
+      <div class="wyn-list" id="mec-list" aria-live="polite">
+        <div class="sched-skel" aria-hidden="true"><span class="skel skel-line skel-line--short"></span><span class="skel skel-line skel-line--wide"></span></div>
+        <div class="sched-skel" aria-hidden="true"><span class="skel skel-line skel-line--short"></span><span class="skel skel-line skel-line--wide"></span></div>
+      </div>
+      <p class="bp-back"><a class="btn btn-ghost" href="index.html#harmonogram">← Wróć do strony głównej</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-top">
+      <p class="footer-brand" id="secret-brand">PIG TOURNAMENT<span>.</span></p>
+      <nav aria-label="Nawigacja w stopce">
+        <a href="index.html#harmonogram">Harmonogram</a>
+        <a href="index.html#format">Format</a>
+        <a href="drabinka.html">Drabinka</a>
+        <a href="mecze.html">Mecze</a>
+        <a href="wyniki.html">Wyniki</a>
+        <a href="index.html#druzyny">Drużyny</a>
+        <a href="index.html#historia">Historia</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#zapisy">Zapisy</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-info">
+        <p>Kontakt: <a href="mailto:pigtournament@gmail.com">pigtournament@gmail.com</a></p>
+        <p>© <span id="rok">2026</span> PIG TOURNAMENT · <a href="regulamin.html">Regulamin i RODO</a> · <a href="zgoda-rodzica.html">Zgoda rodzica</a></p>
+      </div>
+      <p class="footer-disclaimer">Turniej Pig TOURNAMENT nie jest oficjalnie sponsorowany ani powiązany z firmami Valve Corporation ani FACEIT.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="supabase-config.js"></script>
+<script src="mecze.js?v=20261231a"></script>
+</body>
+</html>
